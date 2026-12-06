@@ -1,0 +1,27 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  flex: none;
+  font-size: var(--text-sm);
+}
+
+.track {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--dialog-bg);
+  border: 2px solid var(--dialog-border);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease-out;
+}

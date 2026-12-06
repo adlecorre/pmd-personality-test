@@ -1,0 +1,10 @@
+.badge {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 2px solid var(--dialog-border);
+  background: var(--dialog-border-inner);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}

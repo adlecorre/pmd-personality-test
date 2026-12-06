@@ -1,0 +1,32 @@
+.panel {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--gap);
+}
+
+.dialog {
+  cursor: default;
+}
+
+.text {
+  font-size: var(--text-md);
+}
+
+.corner {
+  position: absolute;
+  top: -14px;
+  left: 18px;
+  display: flex;
+  gap: 6px;
+}
+
+.menu {
+  align-self: flex-end;
+  min-width: min(100%, 320px);
+  max-width: 100%;
+  transition: opacity 0.2s;
+}
+
+.menu[data-ready='false'] {
+  opacity: 0;
+}

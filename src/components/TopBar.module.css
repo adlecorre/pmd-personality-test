@@ -1,0 +1,48 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  flex: 1;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .button {
+    padding: 4px 8px;
+  }
+}
+
+.button {
+  min-height: 44px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: var(--pixel) solid var(--dialog-border);
+  background: var(--dialog-bg);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button[data-pressed='false'] {
+  color: var(--ink-muted);
+}
+
+.button:hover {
+  background: var(--night);
+}

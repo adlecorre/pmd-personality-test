@@ -1,0 +1,125 @@
+import { MUSIC_SRC, MUSIC_VOLUME } from '../app-config.ts';
+
+export type Sfx = 'move' | 'confirm';
+
+const FADE_IN = 1.2;
+const FADE_OUT = 0.6;
+
+/**
+ * Music and interface sounds behind one on/off switch.
+ *
+ * Browsers block audio until the page receives a user gesture, so nothing plays before
+ * `unlock()` is called from one. Music and effects go through a Web Audio gain node,
+ * which gives smooth fades everywhere (iOS ignores HTMLMediaElement.volume).
+ */
+export class SoundEngine {
+  private context: AudioContext | null = null;
+  private music: HTMLAudioElement | null = null;
+  private musicGain: GainNode | null = null;
+  private stopTimer = 0;
+  private unlocked = false;
+  private enabled: boolean;
+
+  constructor(enabled: boolean) {
+    this.enabled = enabled;
+  }
+
+  /** Call from a user gesture (click, key press, tap). */
+  unlock(): void {
+    if (this.unlocked) return;
+    this.unlocked = true;
+    this.sync();
+  }
+
+  setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    this.sync();
+  }
+
+  playSfx(kind: Sfx): void {
+    if (!this.enabled || !this.unlocked) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    // Two short square-wave blips: a soft tick for moves, a rising chirp for confirms.
+    const notes =
+      kind === 'move'
+        ? [[880, 0, 0.05]]
+        : [
+            [660, 0, 0.06],
+            [990, 0.06, 0.09],
+          ];
+    for (const [freq = 0, start = 0, length = 0] of notes) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + start;
+      osc.type = 'square';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.06, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + length + 0.02);
+    }
+  }
+
+  dispose(): void {
+    window.clearTimeout(this.stopTimer);
+    this.music?.pause();
+    void this.context?.close();
+    this.context = null;
+    this.music = null;
+  }
+
+  private sync(): void {
+    if (this.enabled && this.unlocked) this.fadeMusicIn();
+    else this.fadeMusicOut();
+  }
+
+  private ensureContext(): AudioContext | null {
+    if (!this.context) {
+      try {
+        this.context = new AudioContext();
+      } catch {
+        return null;
+      }
+    }
+    if (this.context.state === 'suspended') void this.context.resume();
+    return this.context;
+  }
+
+  private fadeMusicIn(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (!this.music || !this.musicGain) {
+      this.music = new Audio(MUSIC_SRC);
+      this.music.loop = true;
+      this.musicGain = ctx.createGain();
+      this.musicGain.gain.value = 0;
+      ctx.createMediaElementSource(this.music).connect(this.musicGain).connect(ctx.destination);
+    }
+    window.clearTimeout(this.stopTimer);
+    const gain = this.musicGain.gain;
+    gain.cancelScheduledValues(ctx.currentTime);
+    gain.setValueAtTime(gain.value, ctx.currentTime);
+    gain.linearRampToValueAtTime(MUSIC_VOLUME, ctx.currentTime + FADE_IN);
+    this.music.play().catch(() => {
+      // Autoplay refused or file missing: stay silent rather than break the page.
+    });
+  }
+
+  private fadeMusicOut(): void {
+    const ctx = this.context;
+    const music = this.music;
+    const gainNode = this.musicGain;
+    if (!ctx || !music || !gainNode) return;
+    const gain = gainNode.gain;
+    gain.cancelScheduledValues(ctx.currentTime);
+    gain.setValueAtTime(gain.value, ctx.currentTime);
+    gain.linearRampToValueAtTime(0, ctx.currentTime + FADE_OUT);
+    window.clearTimeout(this.stopTimer);
+    this.stopTimer = window.setTimeout(() => {
+      music.pause();
+    }, FADE_OUT * 1000);
+  }
+}

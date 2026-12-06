@@ -1,0 +1,11 @@
+.text {
+  white-space: pre-wrap;
+}
+
+.em {
+  color: var(--accent);
+}
+
+.hidden {
+  visibility: hidden;
+}
