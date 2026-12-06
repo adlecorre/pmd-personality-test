@@ -25,6 +25,8 @@ describe('App', () => {
     expect(modes.getByRole('radio', { name: 'Full (24 questions)' })).toBeInTheDocument();
     const allStars = modes.getByRole('radio', { name: 'All-Stars (24 questions)' });
     expect(allStars).toHaveAccessibleDescription(/same test, with 335 possible Pokémon/);
+    // A decorative line sets it apart from the games' two tests.
+    expect(allStars.previousElementSibling).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'true');
   });
 

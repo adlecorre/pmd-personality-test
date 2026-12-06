@@ -39,6 +39,8 @@ export function HomeScreen({ onStart }: { onStart: (mode: QuizMode) => void }) {
           t.modeEvery(QUESTION_COUNT.every),
         ]}
         details={[t.modeClassicDetail, t.modeFullDetail, t.modeEveryDetail(EVERY_POOL.length)]}
+        // The games' two tests, then the All-Stars mode apart.
+        separatorBefore={2}
         onConfirm={(index) => {
           onStart(MODES[index] ?? 'classic');
         }}

@@ -55,6 +55,15 @@
   }
 }
 
+/* A dotted pixel line between two groups of choices (home menu). */
+.separator {
+  flex: none;
+  height: 3px;
+  margin: 4px 10px;
+  background: repeating-linear-gradient(90deg, var(--ink-muted) 0 6px, transparent 6px 12px);
+  opacity: 0.7;
+}
+
 /* Row of buttons (result actions): an icon above each label, the selected one framed. */
 .list[data-layout='row'] {
   display: grid;
@@ -95,6 +104,8 @@
 }
 
 .detail {
+  /* A long description wraps instead of widening the menu. */
+  max-width: 26em;
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }

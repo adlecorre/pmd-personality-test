@@ -52,8 +52,8 @@
   }
 }
 
-/* Short screens: no room for the strip. */
-@media (max-height: 700px) {
+/* Short screens, laptops included: no room for the strip. */
+@media (max-height: 820px) {
   .window {
     display: none;
   }

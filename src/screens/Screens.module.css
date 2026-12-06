@@ -8,6 +8,14 @@
   padding: 24px 0;
 }
 
+/* Laptop-height screens: tighter, so the whole home page fits without scrolling. */
+@media (max-height: 860px) {
+  .hero {
+    gap: 10px;
+    padding: 8px 0;
+  }
+}
+
 /*
  * Title screen lettering: a solid pixel outline (eight 3 px copies around the text), then a
  * deeper drop under it for some thickness. It floats gently once it has landed.
@@ -38,6 +46,9 @@
 
 .titleText {
   display: block;
+  /* One line on phones too ("Test de personnalité" is long): it shrinks with the width. */
+  font-size: min(1em, 8.4vw);
+  white-space: nowrap;
   animation: float 3.6s steps(8) 1s infinite;
 }
 
