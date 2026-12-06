@@ -23,7 +23,8 @@ describe('App', () => {
     const modes = within(screen.getByRole('radiogroup'));
     expect(modes.getByRole('radio', { name: 'Classic (8 questions)' })).toBeChecked();
     expect(modes.getByRole('radio', { name: 'Full (24 questions)' })).toBeInTheDocument();
-    expect(modes.getByRole('radio', { name: 'Every Pokémon (24 questions)' })).toBeInTheDocument();
+    const allStars = modes.getByRole('radio', { name: 'All-Stars (24 questions)' });
+    expect(allStars).toHaveAccessibleDescription(/same test, with 335 possible Pokémon/);
     expect(screen.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -116,7 +117,7 @@ describe('App', () => {
     expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Vous serez un \S+/);
   });
 
-  it('opens a shared Every Pokémon result with its portrait and tier', async () => {
+  it('opens a shared All-Stars result with its portrait and tier', async () => {
     const user = userEvent.setup();
     window.history.replaceState(null, '', '/?r=Relaxed-female-slowpoke');
     render(<App />);

@@ -2,7 +2,7 @@
 
 A fan-made web version of the personality quiz that opens the **Pokémon Mystery Dungeon** games: answer a
 few questions, get one of 16 natures, and find out which Pokémon you would be: one of the games' starters,
-or any of 335 Pokémon in the _Every Pokémon_ mode.
+or any of 335 Pokémon in the _All-Stars_ mode.
 
 Built with Vite, React 19 and strict TypeScript. The quiz logic is a pure, seedable, tested domain layer
 that reproduces the reference Python engine game for game.
@@ -26,14 +26,14 @@ that reproduces the reference Python engine game for game.
 ## Features
 
 - **Three modes**: _Classic_ (8 questions, like the games), _Full_ (24 questions, for a steadier result)
-  and _Every Pokémon_ (24 questions, see [below](#every-pokémon-mode)), then the boy/girl question.
+  and _All-Stars_ (24 questions, see [below](#all-stars-mode)), then the boy/girl question.
   Follow-up questions don't count toward the total.
 - **Balanced draw**: question weights are calibrated by simulation so that every nature comes out about
   as often as the others (see [below](#a-balanced-draw)).
 - **Game-like presentation**: typewriter dialogue (skippable), cursor menus, pixel font, an animated
   procedural background, music and sound effects.
 - **Staged reveal**: flash, nature, a two-line portrait of the nature, then a result card with the
-  Pokémon's portrait. A score chart shows the points per nature and explains ties. In the Every Pokémon
+  Pokémon's portrait. A score chart shows the points per nature and explains ties. In the All-Stars
   mode the reveal grows with the Pokémon's rarity tier, from a plain card to a Mythical's suspense,
   shock waves, rainbow and confetti.
 - **Sharing**: `?r=Hardy-male` (or `?r=Relaxed-female-slowpoke`) links open straight on the result; Web
@@ -72,7 +72,7 @@ side by side.
 
 ```
 data/              Quiz data, reference engine and scraper (read-only, never edited)
-docs/              Every Pokémon mode: method, calculations and the pool table
+docs/              All-Stars mode: method, calculations and the pool table
 scripts/           Offline tools: parity fixtures, weight calibration, French text, web font, pool
 src/domain/        Pure logic: parsing, RNG, draw, scoring, sharing. No React, no DOM.
 src/state/         Quiz state machine (a reducer): home → quiz → gender → reveal
@@ -108,7 +108,7 @@ perfect).
 
 Everything random takes a seed, so any game can be replayed exactly in tests.
 
-### Every Pokémon mode
+### All-Stars mode
 
 The pool is the 335 base-stage Pokémon that evolve, legendary and mythical ones included. Each one gets
 a nature from its base stats: every nature raises one stat and lowers another in the main games (Bold:
@@ -160,9 +160,9 @@ Pokémon and Pokémon Mystery Dungeon are trademarks of their respective owners.
 - **Questions**: from the Pokémon Mystery Dungeon games, via the Pokémon Wiki (English) and
   [Pokébip](https://www.pokebip.com/) (French).
 - **Portraits**: [PMD Sprite Repository](https://sprites.pmdcollab.org/), CC BY-NC 4.0. Details in
-  [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md), and per portrait for the Every Pokémon
+  [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md), and per portrait for the All-Stars
   mode in [`public/portraits/every/CREDITS.md`](public/portraits/every/CREDITS.md).
-- **Pokémon data** (Every Pokémon mode): [PokéAPI](https://pokeapi.co/).
+- **Pokémon data** (All-Stars mode): [PokéAPI](https://pokeapi.co/).
 - **Font**: PKMN Mystery Dungeon (Extended) by N0tHumqn, SIL Open Font License.
 - **Icons**: [Font Awesome Free](https://fontawesome.com/), CC BY 4.0.
 
@@ -179,7 +179,7 @@ Claude Code wrote most of the code, step by step, with tests and a build at ever
 links, English and French, keyboard/touch/screen-reader support, music and sound effects, automatic
 deployment.
 
-**Version 1.1** (current): the Every Pokémon mode (335 Pokémon, rarity tiers and tier reveals), a result
+**Version 1.1** (current): the All-Stars mode (335 Pokémon, rarity tiers and tier reveals), a result
 card with an action bar and a score window, and a phone layout pass.
 
 Next:
