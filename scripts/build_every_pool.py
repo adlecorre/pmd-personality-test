@@ -2,12 +2,13 @@
 """Build the review table of the Every Pokémon mode pool.
 
 Pool: base-stage species (no pre-evolution) that evolve into at least one species,
-legendary and mythical included, Ultra Beasts excluded. See docs/every-pokemon-mode.md.
+legendary and mythical included; Ultra Beasts and species that evolve only
+through a regional or specific form excluded. See docs/every-pokemon-mode.md.
 
 For each species, the table gives what the mode will use:
 - base stats, and the natures whose stat changes fit the stat spread best;
 - gender ratio, and which answer of the boy/girl question can lead to it;
-- capture rate, and the share of players it would get from rarity alone;
+- capture rate and egg cycles, and the share of players it would get from rarity alone;
 - whether a PMD Sprite Repository portrait exists.
 
 Sources: PokéAPI (GraphQL), PMDCollab/SpriteCollab tracker.json.
@@ -35,7 +36,7 @@ NEUTRAL_BELOW = 1.0
 
 ULTRA_BEASTS = {"nihilego", "buzzwole", "pheromosa", "xurkitree", "celesteela", "kartana",
                 "guzzlord", "poipole", "stakataka", "blacephalon"}
-# In the pool only because a regional form or a single form evolves; the usual form does not.
+# Excluded: only a regional form or a single form evolves; the usual form does not.
 FORM_ONLY_EVOLUTION = {
     "farfetchd": "Galar form only (Sirfetch'd)",
     "qwilfish": "Hisui form only (Overqwil)",
@@ -65,7 +66,7 @@ TYPE_FR = {"normal": "Normal", "fire": "Feu", "water": "Eau", "grass": "Plante",
            "dark": "Ténèbres", "steel": "Acier", "fairy": "Fée"}
 
 QUERY = """{ species: pokemonspecies(limit: 2000) {
-  id name capture_rate gender_rate is_baby is_legendary is_mythical generation_id evolves_from_species_id
+  id name capture_rate hatch_counter gender_rate is_baby is_legendary is_mythical generation_id evolves_from_species_id
   names: pokemonspeciesnames(where: {language_id: {_eq: 5}}) { name }
   pokemons(where: {is_default: {_eq: true}}) {
     pokemonstats { base_stat stat { name } }
@@ -84,8 +85,10 @@ def fetch(url, data=None):
         except urllib.error.HTTPError as error:
             if error.code != 429:
                 raise
-            time.sleep(20 * (attempt + 1))  # rate limited: back off
-    raise RuntimeError(f"{url}: still rate limited")
+        except (TimeoutError, urllib.error.URLError):
+            pass
+        time.sleep(20 * (attempt + 1))  # rate limited or timed out: back off and retry
+    raise RuntimeError(f"{url}: no answer after 6 attempts")
 
 
 def gender(rate):
@@ -108,7 +111,7 @@ def main():
     tracker = fetch(TRACKER)
     parents = {s["evolves_from_species_id"] for s in species if s["evolves_from_species_id"]}
     pool = [s for s in species
-            if not s["evolves_from_species_id"] and s["id"] in parents and s["name"] not in ULTRA_BEASTS]
+            if not s["evolves_from_species_id"] and s["id"] in parents and s["name"] not in ULTRA_BEASTS | FORM_ONLY_EVOLUTION.keys()]
     pool.sort(key=lambda s: s["id"])
 
     for s in pool:
@@ -135,8 +138,8 @@ def main():
                       *(STAT_FR[k] for k in ["hp", *STATS]), "Total",
                       "Nature 1", "Affinité 1", "Nature 2", "Affinité 2",
                       "Genre", "Garçon", "Fille",
-                      "Taux de capture", "Rareté (1 sur N)",
-                      "Catégorie", "Remarque", "Portrait PMD"])
+                      "Taux de capture", "Cycles d'éclosion", "Rareté (1 sur N)",
+                      "Catégorie", "Portrait PMD"])
         for s in pool:
             (a1, n1), (a2, n2) = s["affinity"][:2]
             neutral = a1 < NEUTRAL_BELOW
@@ -151,8 +154,8 @@ def main():
                 "Équilibré" if neutral else NATURE_FR[n1], f"{a1:.2f}",
                 "" if neutral else NATURE_FR[n2], "" if neutral else f"{a2:.2f}",
                 label, "oui" if boy else "non", "oui" if girl else "non",
-                s["capture_rate"], round(weight_sum / weights[s["id"]]),
-                category, FORM_ONLY_EVOLUTION.get(s["name"], ""), "oui" if portrait else "non",
+                s["capture_rate"], s["hatch_counter"], round(weight_sum / weights[s["id"]]),
+                category, "oui" if portrait else "non",
             ])
 
     print(f"{len(pool)} species written to {os.path.relpath(OUT, ROOT)}")
@@ -161,7 +164,7 @@ def main():
         ((sum(1 for s in pool if s["affinity"][0][0] >= NEUTRAL_BELOW and s["affinity"][0][1] == n), n)
          for n in NATURES), reverse=True))
     print("no portrait:", [s["name"] for s in pool if not has_portrait(tracker, s["id"])])
-    print("form-only check:", [n for n in FORM_ONLY_EVOLUTION if n not in {s["name"] for s in pool}])
+    print("form-only check:", [n for n in FORM_ONLY_EVOLUTION if n not in {s["name"] for s in species}])
     print("max/min rarity:", round(max(weights.values()) / min(weights.values()), 1))
 
 

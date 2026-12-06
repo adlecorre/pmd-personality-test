@@ -1,6 +1,6 @@
 # Every Pokémon mode: weighting and calculations
 
-> **Status: draft, pool decided** (base-stage species that evolve). This document specifies how the mode picks a Pokémon. Every parameter marked
+> **Status: draft.** Decided: the pool (section 1) and the gender filter (section 6.1). This document specifies how the mode picks a Pokémon. Every parameter marked
 > _(to calibrate)_ gets its final value from simulation, and this document is updated with it.
 
 ## Goals
@@ -16,14 +16,19 @@
 **Rule: base-stage species that evolve.** A species is in the pool when it has no pre-evolution and at
 least one species evolves from it. This matches Pokémon Mystery Dungeon, where the hero and the partner
 are always base-stage Pokémon that can evolve. Legendary and mythical species are kept when they meet
-the rule. One exception: **Poipole is excluded** (Ultra Beast).
+the rule.
 
-| Step                                   | Species |
-| -------------------------------------- | ------- |
-| All species                            | 1,025   |
-| Base stage (no `evolves_from_species`) | 541     |
-| … that evolve                          | 340     |
-| … without Poipole: **the pool**        | **339** |
+| Step                                                                    | Species |
+| ----------------------------------------------------------------------- | ------- |
+| All species                                                             | 1,025   |
+| Base stage (no `evolves_from_species`)                                  | 541     |
+| … that evolve                                                           | 340     |
+| … without Poipole (Ultra Beast)                                         | 339     |
+| … without the species that evolve only through a regional or other form | **335** |
+
+The 4 species of the last step are Farfetch'd (only the Galar form evolves, into Sirfetch'd), Qwilfish
+(Hisui form → Overqwil), Corsola (Galar form → Cursola) and Basculin (White-Striped form →
+Basculegion): their usual form does not evolve.
 
 Inside the pool:
 
@@ -31,9 +36,6 @@ Inside the pool:
 - **19 babies** (Pichu, Smoochum, Elekid, …): they evolve, so they are in; Pikachu is not, since it
   evolves from Pichu.
 - **No Paradox Pokémon**: none evolves.
-- **4 species evolve only through one form**; their usual form does not evolve. They stay in the pool
-  for now and are flagged in the table: Farfetch'd (Galar form → Sirfetch'd), Qwilfish (Hisui form →
-  Overqwil), Corsola (Galar form → Cursola), Basculin (White-Striped form → Basculegion).
 
 Left out: 88 base species that never evolve (Lapras, Kangaskhan, Tauros, Aerodactyl, Ditto, Absol, …).
 
@@ -114,11 +116,11 @@ affinity(p, n) = S[p][raised(n)] − S[p][lowered(n)]          (in standard devi
 ```
 
 The two best natures are listed. Below 1.0, no nature stands out and the Pokémon is shown as
-**balanced** (20 of 339). Examples: Onix → Impish 5.71, Bold 5.26; Shellder → Relaxed 3.15; Abra →
-Hasty 3.92, Timid 3.91; Gastly → Rash 4.19.
+**balanced** (21 of 335). Examples: Onix → Impish, Bold; Shellder → Relaxed; Abra → Hasty, Timid;
+Gastly → Rash.
 
-Best nature over the pool: Calm 39, Hasty 33, Relaxed 33, Quiet 33, Lonely 29, Brave 26, Rash 24,
-Naive 22, Impish 21, balanced 20, Timid 20, Sassy 19, Jolly 15, **Bold 5**. Base-stage Pokémon with
+Best nature over the pool: Calm 39, Relaxed 33, Quiet 33, Hasty 32, Lonely 28, Brave 26, Rash 24,
+Impish 21, balanced 21, Timid 20, Naive 20, Sassy 18, Jolly 15, **Bold 5**. Base-stage Pokémon with
 high Defense usually have decent Attack too, so "+Def −Atk" is rare. The calibration (section 7)
 evens out the results, but Bold players will mostly meet the same few Pokémon: worth watching.
 
@@ -151,39 +153,58 @@ Number of questions: 6 to 10 _(to decide)_.
 
 ## 5. Rarity
 
-### 5.1 Source: capture rate
+Rarity relies only on official game data, never on a hand-made list.
 
-The official capture rate (3 to 255; lower is harder to catch) is the only rarity measure available
-for every species. Its limits, measured on the pool:
+### 5.1 Capture rate
 
-- **It is coarse**: 24 distinct values for 339 species.
+The capture rate (3 to 255; lower is harder to catch) exists for every species. Its limits, measured
+on the pool:
+
+- **It is coarse**: 24 distinct values for 335 species.
 - **64 species share 45**, among them every starter, Eevee, Cosmog, Dratini, Larvitar, Bagon and the
-  fossils. Starters and Cosmog are "rare" only because the games give them away.
-- **Only 7 species are below 45**:
+  fossils: it cannot tell a starter from a pseudo-legendary.
+- **Only 6 species are below 45**:
 
 | Rate | Pokémon                                                              |
 | ---- | -------------------------------------------------------------------- |
 | 3    | Beldum, Type: Null (legendary), Meltan (mythical), Kubfu (legendary) |
-| 25   | Mantyke (baby), Basculin                                             |
+| 25   | Mantyke (baby)                                                       |
 | 30   | Murkrow                                                              |
 
-### 5.2 Prior
+### 5.2 Egg cycles
+
+The number of egg cycles needed to hatch the species is also official and set for every species. It
+separates exactly what the capture rate misses:
+
+| Egg cycles | Species                                                                                      |
+| ---------- | -------------------------------------------------------------------------------------------- |
+| 5 to 20    | 274, including every starter (20)                                                            |
+| 25 to 35   | 39, including Eevee (35)                                                                     |
+| 40         | 16: the pseudo-legendary lines (Dratini, Larvitar, Bagon, Beldum, Gible, …) and a few others |
+| 50         | 2: Gimmighoul, Poltchageist                                                                  |
+| 120        | 4: Type: Null, Cosmog, Meltan, Kubfu                                                         |
+
+Wild encounter rates were considered and rejected: PokéAPI has none for generation 9 (0 of 31 species)
+and the rates differ from one game to another.
+
+### 5.3 Prior
+
+**Proposal**, combining both, each with a square root so that neither dominates:
 
 ```
-R(p) = (capture_rate(p) / 255) ^ α
+R(p) = (capture_rate(p) / 255) ^ 0.5 × min(1, 20 / egg_cycles(p)) ^ 0.5
 ```
 
-`α` sets how much rarity counts. Target share of players once calibrated (section 7):
+The `min(1, …)` leaves every species hatching in 20 cycles or less untouched: common Pokémon and
+starters get no bonus or malus from it. Target share of players once calibrated (section 7):
 
-| α       | Caterpie (255) | Pichu (190) | Bulbasaur (45) | Murkrow (30) | Beldum (3)  | Most / least |
-| ------- | -------------- | ----------- | -------------- | ------------ | ----------- | ------------ |
-| 0 (off) | 1 in 339       | 1 in 339    | 1 in 339       | 1 in 339     | 1 in 339    | 1×           |
-| **0.5** | 1 in 262       | 1 in 303    | 1 in 623       | 1 in 763     | 1 in 2,413  | 9×           |
-| 1 (raw) | 1 in 219       | 1 in 294    | 1 in 1,242     | 1 in 1,864   | 1 in 18,637 | 85×          |
+| Formula                  | Caterpie | Bulbasaur | Eevee    | Dratini  | Cosmog     | Beldum     | Type: Null | Most / least |
+| ------------------------ | -------- | --------- | -------- | -------- | ---------- | ---------- | ---------- | ------------ |
+| Capture rate only        | 1 in 260 | 1 in 619  | 1 in 619 | 1 in 619 | 1 in 619   | 1 in 2,398 | 1 in 2,398 | 9×           |
+| **Capture + egg cycles** | 1 in 254 | 1 in 604  | 1 in 799 | 1 in 855 | 1 in 1,480 | 1 in 3,310 | 1 in 5,733 | 23×          |
 
-**Proposal: α = 0.5.** Rare Pokémon feel rare without becoming unreachable. _Open question:_ a manual
-rarity bonus for Cosmog and the pseudo-legendary lines (Dratini, Larvitar, Bagon, …), which the capture
-rate does not single out.
+The review table currently shows the capture-rate-only value; it switches to the chosen formula once
+decided.
 
 ## 6. Final score and pick
 
@@ -199,7 +220,12 @@ females; −1 for genderless). The player's answer to the boy/girl question filt
 - The ratio itself (87.5 % male for the starters) is **not** used as a weight: it would push girls away
   from the starters for no reason the player could understand.
 
-So 329 species can come out for a boy and 335 for a girl.
+So 325 species can come out for a boy and 331 for a girl.
+
+**A third answer leading to genderless Pokémon was rejected.** It would need at least one genderless
+Pokémon per nature profile. The 16 genderless species fit only 6 of the 14 profiles (13 natures plus
+"balanced") as their closest nature, and still miss Bold, Naive and balanced when their second nature
+counts.
 
 ### 6.2 Score
 
@@ -256,14 +282,13 @@ Each result can show how common it is: **"about 1 player in N gets this Pokémon
 ## 9. Data pipeline
 
 `scripts/build_every_pool.py` fetches, for the pool: id, English and French names, generation, types,
-base stats, capture rate, gender rate, legendary, mythical and baby flags (PokéAPI GraphQL), and checks
-the portraits in the PMD Sprite Repository tracker (all 339 have a "Normal" portrait). For now it writes
-the review table [`every-pokemon/pool.csv`](every-pokemon/pool.csv); the JSON file read by the app and
-the per-species portrait credits (CC BY-NC 4.0) will be generated by the same script.
+base stats, capture rate, egg cycles, gender rate, legendary, mythical and baby flags (PokéAPI GraphQL),
+and checks the portraits in the PMD Sprite Repository tracker (all 335 have a "Normal" portrait). For
+now it writes the review table [`every-pokemon/pool.csv`](every-pokemon/pool.csv); the JSON file read by
+the app and the per-species portrait credits (CC BY-NC 4.0) will be generated by the same script.
 
 ## Open questions
 
-1. Keep the 4 species that evolve only through a regional or specific form?
+1. Rarity formula: capture rate only, or capture rate and egg cycles (proposal)?
 2. Number and wording of the type-affinity questions.
 3. Final type families.
-4. Rarity strength `α` (proposal: 0.5), and a manual bonus for Cosmog and the pseudo-legendary lines?

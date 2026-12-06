@@ -1,340 +1,336 @@
-﻿N°,Nom,Name,Gén.,Type 1,Type 2,PV,Atq,Déf,AtqSpé,DéfSpé,Vit,Total,Nature 1,Affinité 1,Nature 2,Affinité 2,Genre,Garçon,Fille,Taux de capture,Rareté (1 sur N),Catégorie,Remarque,Portrait PMD
-1,Bulbizarre,bulbasaur,1,Plante,Poison,45,49,49,65,65,45,318,Calme,1.37,Silencieux,1.30,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-4,Salamèche,charmander,1,Feu,,39,52,43,60,50,65,309,Pressé,1.27,Timide,0.95,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-7,Carapuce,squirtle,1,Eau,,44,48,65,50,64,43,314,Calme,1.37,Effronté,1.29,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-10,Chenipan,caterpie,1,Insecte,,45,30,35,20,20,45,195,Naïf,2.47,Enjoué,2.38,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-13,Aspicot,weedle,1,Insecte,Poison,40,35,30,20,20,50,195,Naïf,2.85,Enjoué,2.77,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-16,Roucool,pidgey,1,Normal,Vol,40,45,40,35,35,56,251,Naïf,1.42,Enjoué,1.34,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-19,Rattata,rattata,1,Normal,,30,56,35,25,35,72,253,Enjoué,3.07,Pressé,2.42,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-21,Piafabec,spearow,1,Normal,Vol,40,60,30,31,31,70,262,Pressé,2.65,Naïf,2.56,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-23,Abo,ekans,1,Poison,,35,60,44,40,54,55,288,Équilibré,0.83,,,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-27,Sabelette,sandshrew,1,Sol,,50,75,85,20,30,40,300,Espiègle,4.02,Relax,2.59,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-29,Nidoran♀,nidoran-f,1,Poison,,55,47,52,40,40,41,275,Équilibré,0.65,,,♀ uniquement,non,oui,235,273,,,oui
-32,Nidoran♂,nidoran-m,1,Poison,,46,57,40,40,40,50,273,Équilibré,0.98,,,♂ uniquement,oui,non,235,273,,,oui
-37,Goupix,vulpix,1,Feu,,38,41,40,50,65,65,299,Calme,1.91,Timide,1.63,♂ 25 % / ♀ 75 %,oui,oui,190,303,,,oui
-41,Nosferapti,zubat,1,Poison,Vol,40,45,35,30,40,55,245,Enjoué,1.72,Pressé,1.47,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-43,Mystherbe,oddish,1,Plante,Poison,45,50,55,75,65,30,320,Silencieux,2.67,Effronté,1.96,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-46,Paras,paras,1,Insecte,Plante,35,70,55,45,55,25,285,Courageux,2.34,Effronté,1.79,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-48,Mimitoss,venonat,1,Insecte,Poison,60,55,50,40,55,45,305,Équilibré,0.74,,,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-50,Taupiqueur,diglett,1,Sol,,10,55,25,35,45,95,265,Pressé,3.99,Enjoué,3.30,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-52,Miaouss,meowth,1,Normal,,40,45,35,40,40,90,290,Pressé,3.18,Naïf,2.80,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-54,Psykokwak,psyduck,1,Eau,,50,52,48,65,50,55,320,Spontané,1.06,Silencieux,0.82,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-56,Férosinge,mankey,1,Combat,,40,80,35,35,45,70,305,Solitaire,2.46,Pressé,2.00,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-58,Caninos,growlithe,1,Feu,,55,70,45,70,50,60,350,Spontané,1.28,Solitaire,1.13,♂ 75 % / ♀ 25 %,oui,oui,190,303,,,oui
-60,Ptitard,poliwag,1,Eau,,40,50,40,40,40,90,300,Pressé,2.78,Naïf,2.73,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-63,Abra,abra,1,Psy,,25,20,15,105,55,90,310,Pressé,3.92,Timide,3.91,♂ 75 % / ♀ 25 %,oui,oui,200,296,,,oui
-66,Machoc,machop,1,Combat,,70,80,50,35,35,35,305,Courageux,2.63,Solitaire,1.84,♂ 75 % / ♀ 25 %,oui,oui,180,312,,,oui
-69,Chétiflor,bellsprout,1,Plante,Poison,50,75,35,70,30,40,300,Spontané,2.91,Solitaire,2.31,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-72,Tentacool,tentacool,1,Eau,Poison,40,40,35,50,100,70,335,Calme,3.86,Effronté,2.05,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-74,Racaillou,geodude,1,Roche,Sol,40,80,100,30,30,20,300,Relax,4.40,Espiègle,4.08,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-77,Ponyta,ponyta,1,Feu,,50,85,55,65,65,90,410,Pressé,1.49,Solitaire,1.10,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-79,Ramoloss,slowpoke,1,Eau,Psy,90,65,65,40,40,15,315,Relax,3.08,Courageux,2.93,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-81,Magnéti,magnemite,1,Électrik,Acier,25,35,70,95,55,45,325,Silencieux,2.89,Spontané,2.43,Asexué,oui,oui,190,303,,,oui
-83,Canarticho,farfetchd,1,Normal,Vol,52,90,55,58,62,60,377,Solitaire,1.50,Courageux,1.14,♂ 50 % / ♀ 50 %,oui,oui,45,623,,Galar form only (Sirfetch'd),oui
-84,Doduo,doduo,1,Normal,Vol,35,85,45,35,35,75,310,Naïf,2.20,Enjoué,2.12,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-86,Otaria,seel,1,Eau,,65,45,55,45,70,45,325,Calme,2.02,Effronté,1.68,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-88,Tadmorv,grimer,1,Poison,,80,80,50,40,50,25,325,Courageux,3.05,Solitaire,1.75,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-90,Kokiyas,shellder,1,Eau,,30,65,100,45,25,40,305,Relax,3.15,Espiègle,2.90,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-92,Fantominus,gastly,1,Spectre,Poison,30,35,30,100,35,80,310,Spontané,4.19,Pressé,2.68,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-95,Onix,onix,1,Roche,Sol,35,45,160,30,45,70,385,Espiègle,5.71,Audacieux,5.26,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-96,Soporifik,drowzee,1,Psy,,60,48,45,43,90,42,328,Calme,3.11,Effronté,3.09,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-98,Krabby,krabby,1,Eau,,30,105,90,25,25,50,325,Espiègle,3.40,Courageux,2.60,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-100,Voltorbe,voltorb,1,Électrik,,40,30,50,55,55,100,330,Timide,3.77,Pressé,2.48,Asexué,oui,oui,190,303,,,oui
-102,Noeunoeuf,exeggcute,1,Plante,Psy,60,40,80,60,45,40,325,Audacieux,2.53,Relax,2.13,♂ 50 % / ♀ 50 %,oui,oui,90,441,,,oui
-104,Osselait,cubone,1,Sol,,50,50,95,40,50,35,320,Relax,3.19,Espiègle,3.00,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-108,Excelangue,lickitung,1,Normal,,90,55,75,60,75,30,385,Effronté,2.38,Relax,2.07,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-109,Smogo,koffing,1,Poison,,40,65,95,60,45,35,340,Relax,2.82,Audacieux,1.71,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-111,Rhinocorne,rhyhorn,1,Sol,Roche,80,85,95,30,30,25,345,Relax,3.77,Espiègle,3.72,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-114,Saquedeneu,tangela,1,Plante,,65,55,115,100,40,60,435,Spontané,2.95,Audacieux,2.70,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-116,Hypotrempe,horsea,1,Eau,,30,40,70,70,25,60,295,Spontané,3.09,Naïf,2.16,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-118,Poissirène,goldeen,1,Eau,,45,67,60,35,50,63,320,Enjoué,1.53,Espiègle,1.32,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-120,Stari,staryu,1,Eau,,30,45,55,70,55,85,340,Timide,2.16,Pressé,1.44,Asexué,oui,oui,225,279,,,oui
-123,Insécateur,scyther,1,Insecte,Vol,70,110,80,55,80,105,500,Enjoué,1.72,Solitaire,0.91,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-129,Magicarpe,magikarp,1,Eau,,20,10,55,15,20,80,200,Timide,5.88,Enjoué,5.23,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-133,Évoli,eevee,1,Normal,,55,55,50,45,65,55,325,Calme,1.03,Effronté,0.75,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-137,Porygon,porygon,1,Normal,,65,60,70,85,75,40,395,Silencieux,2.24,Effronté,1.63,Asexué,oui,oui,45,623,,,oui
-138,Amonita,omanyte,1,Roche,Eau,35,40,100,90,55,35,355,Audacieux,3.10,Relax,2.86,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-140,Kabuto,kabuto,1,Roche,Eau,30,80,90,55,45,55,355,Relax,1.50,Espiègle,1.48,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-147,Minidraco,dratini,1,Dragon,,41,64,45,50,50,50,300,Équilibré,0.96,,,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-152,Germignon,chikorita,2,Plante,,45,49,65,49,65,45,318,Calme,1.37,Effronté,1.23,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-155,Héricendre,cyndaquil,2,Feu,,39,52,43,60,50,65,309,Pressé,1.27,Timide,0.95,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-158,Kaiminus,totodile,2,Eau,,50,65,64,44,48,43,314,Relax,1.06,Espiègle,1.00,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-161,Fouinette,sentret,2,Normal,,35,46,34,35,45,20,215,Effronté,2.18,Courageux,1.80,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-163,Hoothoot,hoothoot,2,Normal,Vol,60,30,30,36,56,50,262,Calme,2.55,Timide,1.74,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-165,Coxy,ledyba,2,Insecte,Vol,40,20,30,40,80,55,265,Calme,4.89,Timide,2.64,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-167,Mimigal,spinarak,2,Insecte,Poison,40,60,40,40,40,30,250,Courageux,1.85,Solitaire,1.31,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-170,Loupio,chinchou,2,Eau,Électrik,75,38,38,56,56,67,330,Timide,1.94,Pressé,1.72,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-172,Pichu,pichu,2,Électrik,,20,40,15,35,35,60,205,Pressé,3.60,Solitaire,1.89,♂ 50 % / ♀ 50 %,oui,oui,190,303,Bébé,,oui
-173,Mélo,cleffa,2,Fée,,50,25,28,45,55,15,218,Effronté,3.85,Calme,3.44,♂ 25 % / ♀ 75 %,oui,oui,150,341,Bébé,,oui
-174,Toudoudou,igglybuff,2,Normal,Fée,90,30,15,40,20,15,210,Silencieux,3.53,Spontané,3.03,♂ 25 % / ♀ 75 %,oui,oui,170,321,Bébé,,oui
-175,Togepi,togepi,2,Fée,,35,20,65,40,65,20,245,Calme,3.97,Audacieux,3.53,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,303,Bébé,,oui
-177,Natu,natu,2,Psy,Vol,40,50,45,70,45,70,320,Spontané,1.66,Pressé,1.37,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-179,Wattouat,mareep,2,Électrik,,55,40,40,65,45,35,280,Silencieux,2.33,Spontané,1.65,♂ 50 % / ♀ 50 %,oui,oui,235,273,,,oui
-187,Granivol,hoppip,2,Plante,Vol,35,35,40,35,55,50,250,Calme,1.95,Timide,1.31,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-190,Capumain,aipom,2,Normal,,55,70,55,40,55,85,360,Enjoué,2.13,Pressé,1.46,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-191,Tournegrin,sunkern,2,Plante,,30,30,30,30,30,30,180,Équilibré,0.36,,,♂ 50 % / ♀ 50 %,oui,oui,235,273,,,oui
-193,Yanma,yanma,2,Insecte,Vol,65,65,45,75,45,95,390,Pressé,2.29,Naïf,2.27,♂ 50 % / ♀ 50 %,oui,oui,75,483,,,oui
-194,Axoloto,wooper,2,Eau,Sol,55,45,45,25,25,15,210,Relax,2.69,Courageux,2.55,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-198,Cornèbre,murkrow,2,Ténèbres,Vol,60,85,42,85,42,91,405,Spontané,2.29,Naïf,2.18,♂ 50 % / ♀ 50 %,oui,oui,30,763,,,oui
-200,Feuforêve,misdreavus,2,Spectre,,60,60,60,85,85,85,435,Calme,1.47,Timide,1.28,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-203,Girafarig,girafarig,2,Normal,Psy,70,80,65,90,65,85,455,Spontané,1.23,Pressé,0.85,♂ 50 % / ♀ 50 %,oui,oui,60,540,,,oui
-204,Pomdepik,pineco,2,Insecte,,50,65,90,35,35,15,290,Relax,4.45,Espiègle,3.39,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-206,Insolourdo,dunsparce,2,Normal,,100,70,70,65,65,45,415,Silencieux,1.04,Relax,1.02,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-207,Scorplane,gligar,2,Sol,Vol,65,75,105,35,65,85,430,Espiègle,2.94,Enjoué,2.14,♂ 50 % / ♀ 50 %,oui,oui,60,540,,,oui
-209,Snubbull,snubbull,2,Fée,,60,80,50,40,40,30,300,Courageux,2.84,Solitaire,1.79,♂ 25 % / ♀ 75 %,oui,oui,190,303,,,oui
-211,Qwilfish,qwilfish,2,Eau,Poison,65,95,85,55,55,85,440,Naïf,1.23,Enjoué,1.15,♂ 50 % / ♀ 50 %,oui,oui,45,623,,Hisui form only (Overqwil),oui
-215,Farfuret,sneasel,2,Ténèbres,Glace,55,95,55,35,75,115,430,Enjoué,3.18,Pressé,2.35,♂ 50 % / ♀ 50 %,oui,oui,60,540,,,oui
-216,Teddiursa,teddiursa,2,Normal,,60,80,50,50,50,40,330,Courageux,1.94,Solitaire,1.56,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-218,Limagma,slugma,2,Feu,,40,40,40,70,40,20,250,Silencieux,3.93,Spontané,2.60,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-220,Marcacrin,swinub,2,Glace,Sol,50,50,40,30,30,50,250,Naïf,1.49,Enjoué,1.41,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-222,Corayon,corsola,2,Eau,Roche,65,55,95,65,95,35,410,Effronté,2.76,Relax,2.40,♂ 25 % / ♀ 75 %,oui,oui,60,540,,Galar form only (Cursola),oui
-223,Rémoraid,remoraid,2,Eau,,35,65,35,65,35,65,300,Spontané,2.08,Naïf,1.75,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-228,Malosse,houndour,2,Ténèbres,Feu,45,60,30,80,50,65,330,Spontané,1.94,Pressé,1.92,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-231,Phanpy,phanpy,2,Sol,,90,60,60,40,40,40,330,Relax,1.13,Espiègle,1.11,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-234,Cerfrousse,stantler,2,Normal,,73,95,62,85,65,85,465,Solitaire,1.12,Spontané,0.98,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-236,Debugant,tyrogue,2,Combat,,35,35,35,35,35,35,210,Équilibré,0.36,,,♂ uniquement,oui,non,75,483,Bébé,,oui
-238,Lippouti,smoochum,2,Glace,Psy,45,30,15,85,65,65,305,Pressé,2.95,Calme,2.59,♀ uniquement,non,oui,45,623,Bébé,,oui
-239,Élekid,elekid,2,Électrik,,45,63,37,65,55,95,360,Pressé,2.73,Naïf,1.75,♂ 75 % / ♀ 25 %,oui,oui,45,623,Bébé,,oui
-240,Magby,magby,2,Feu,,45,75,37,70,55,83,365,Pressé,2.19,Solitaire,1.64,♂ 75 % / ♀ 25 %,oui,oui,45,623,Bébé,,oui
-246,Embrylex,larvitar,2,Roche,Sol,50,64,50,45,50,41,300,Courageux,1.09,Solitaire,0.70,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-252,Arcko,treecko,3,Plante,,40,45,35,65,55,70,310,Pressé,1.97,Timide,1.61,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-255,Poussifeu,torchic,3,Feu,,45,60,40,70,50,45,310,Silencieux,1.70,Spontané,1.41,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-258,Gobou,mudkip,3,Eau,,50,70,50,50,50,40,310,Courageux,1.44,Solitaire,1.02,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-261,Medhyèna,poochyena,3,Ténèbres,,35,55,35,30,30,35,220,Solitaire,1.51,Courageux,1.40,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-263,Zigzaton,zigzagoon,3,Normal,,38,30,41,30,41,60,240,Timide,2.41,Enjoué,2.08,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-265,Chenipotte,wurmple,3,Insecte,,45,45,35,20,30,20,195,Courageux,2.20,Espiègle,1.45,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-270,Nénupiot,lotad,3,Eau,Plante,40,30,30,40,50,30,220,Calme,2.28,Effronté,1.92,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-273,Grainipiot,seedot,3,Plante,,40,40,50,30,30,30,220,Relax,1.55,Espiègle,1.54,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-276,Nirondelle,taillow,3,Normal,Vol,40,55,30,30,30,85,270,Naïf,3.46,Pressé,3.46,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-278,Goélise,wingull,3,Eau,Vol,40,30,30,55,30,85,270,Timide,3.68,Naïf,3.46,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-280,Tarsal,ralts,3,Psy,Fée,28,25,25,45,35,40,198,Timide,1.60,Pressé,1.38,♂ 50 % / ♀ 50 %,oui,oui,235,273,,,oui
-283,Arakdo,surskit,3,Insecte,Eau,40,30,32,50,52,65,269,Timide,2.51,Pressé,2.15,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-285,Balignon,shroomish,3,Plante,,60,40,60,40,60,35,295,Calme,1.82,Effronté,1.76,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-287,Parecool,slakoth,3,Normal,,60,60,60,35,35,30,280,Relax,1.88,Courageux,1.73,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-290,Ningale,nincada,3,Insecte,Sol,31,45,90,30,30,40,266,Espiègle,3.84,Audacieux,3.13,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-293,Chuchmur,whismur,3,Normal,,64,51,23,51,23,28,240,Spontané,2.90,Silencieux,2.29,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-296,Makuhita,makuhita,3,Combat,,72,60,30,20,30,25,237,Courageux,2.96,Solitaire,2.68,♂ 75 % / ♀ 25 %,oui,oui,180,312,,,oui
-298,Azurill,azurill,3,Normal,Fée,50,20,40,20,40,20,190,Calme,2.79,Audacieux,2.41,♂ 25 % / ♀ 75 %,oui,oui,150,341,Bébé,,oui
-299,Tarinor,nosepass,3,Roche,,30,45,135,45,90,30,375,Relax,4.37,Audacieux,4.22,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-300,Skitty,skitty,3,Normal,,50,45,45,35,35,50,260,Naïf,1.03,Enjoué,0.96,♂ 25 % / ♀ 75 %,oui,oui,255,262,,,oui
-304,Galekid,aron,3,Acier,Roche,50,70,100,40,40,30,330,Relax,3.57,Espiègle,3.17,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-307,Méditikka,meditite,3,Combat,Psy,30,40,55,40,55,60,280,Timide,1.46,Calme,1.35,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-309,Dynavolt,electrike,3,Électrik,,40,45,40,65,40,65,295,Spontané,1.81,Pressé,1.50,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-316,Gloupti,gulpin,3,Poison,,70,43,53,43,53,40,302,Calme,1.10,Effronté,0.96,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-318,Carvanha,carvanha,3,Eau,Ténèbres,45,90,20,65,20,65,305,Solitaire,4.01,Spontané,3.15,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-320,Wailmer,wailmer,3,Eau,,130,70,35,70,35,60,400,Spontané,2.38,Solitaire,1.82,♂ 50 % / ♀ 50 %,oui,oui,125,374,,,oui
-322,Chamallot,numel,3,Feu,Sol,60,60,40,65,45,35,305,Silencieux,2.08,Spontané,1.52,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-325,Spoink,spoink,3,Psy,,60,25,35,70,80,60,330,Calme,3.78,Timide,2.28,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-328,Kraknoix,trapinch,3,Sol,,45,100,45,45,45,10,290,Courageux,5.17,Solitaire,3.35,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-331,Cacnea,cacnea,3,Plante,,50,85,40,85,40,35,335,Silencieux,2.94,Spontané,2.87,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-333,Tylton,swablu,3,Normal,Vol,45,40,60,40,75,50,310,Calme,2.62,Effronté,1.71,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-339,Barloche,barboach,3,Eau,Sol,50,48,43,46,41,60,288,Naïf,1.12,Pressé,1.09,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-341,Écrapince,corphish,3,Eau,,43,80,65,50,35,35,308,Courageux,2.25,Relax,1.52,♂ 50 % / ♀ 50 %,oui,oui,205,292,,,oui
-343,Balbuto,baltoy,3,Sol,Psy,40,40,55,40,70,55,300,Calme,2.33,Timide,1.17,Asexué,oui,oui,255,262,,,oui
-345,Lilia,lileep,3,Roche,Plante,66,41,77,61,87,23,355,Effronté,3.51,Calme,3.08,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-347,Anorith,anorith,3,Roche,Insecte,45,95,50,40,50,75,355,Solitaire,2.09,Enjoué,1.67,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-349,Barpau,feebas,3,Eau,,20,15,20,10,55,80,200,Enjoué,5.72,Timide,5.44,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-353,Polichombr,shuppet,3,Spectre,,44,75,35,63,33,45,295,Solitaire,2.30,Spontané,2.20,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-355,Skelénox,duskull,3,Spectre,,20,40,90,30,90,25,295,Effronté,3.83,Calme,3.49,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-360,Okéoké,wynaut,3,Psy,,95,23,48,23,48,23,260,Calme,2.94,Audacieux,2.54,♂ 50 % / ♀ 50 %,oui,oui,125,374,Bébé,,oui
-361,Stalgamin,snorunt,3,Glace,,50,50,50,50,50,50,300,Équilibré,0.36,,,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-363,Obalie,spheal,3,Glace,Eau,70,40,50,55,50,25,290,Silencieux,2.21,Effronté,1.74,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-366,Coquiperl,clamperl,3,Eau,,35,64,85,74,55,32,345,Relax,2.36,Silencieux,2.15,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-371,Draby,bagon,3,Dragon,,45,75,60,40,30,50,300,Naïf,1.34,Courageux,1.26,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-374,Terhal,beldum,3,Acier,Psy,40,55,80,35,60,30,300,Relax,2.70,Espiègle,2.56,Asexué,oui,oui,3,2413,,,oui
-387,Tortipouss,turtwig,4,Plante,,55,68,64,45,55,31,318,Courageux,1.76,Relax,1.69,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-390,Ouisticram,chimchar,4,Feu,,44,58,44,58,44,61,309,Pressé,1.02,Spontané,1.01,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-393,Tiplouf,piplup,4,Eau,,53,51,53,61,56,40,314,Silencieux,1.38,Effronté,0.97,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-396,Étourmi,starly,4,Normal,Vol,40,55,30,30,30,60,245,Pressé,2.17,Naïf,2.13,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-399,Keunotor,bidoof,4,Normal,,59,45,40,35,40,31,250,Équilibré,0.79,,,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-401,Crikzik,kricketot,4,Insecte,,37,25,41,25,41,25,194,Calme,2.10,Audacieux,1.77,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-403,Lixy,shinx,4,Électrik,,45,65,34,40,34,45,263,Solitaire,2.04,Courageux,1.18,♂ 50 % / ♀ 50 %,oui,oui,235,273,,,oui
-406,Rozbouton,budew,4,Plante,Poison,40,30,35,50,70,55,280,Calme,3.18,Timide,1.87,♂ 50 % / ♀ 50 %,oui,oui,255,262,Bébé,,oui
-408,Kranidos,cranidos,4,Roche,,67,125,40,30,30,58,350,Solitaire,4.53,Courageux,3.48,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-410,Dinoclier,shieldon,4,Roche,Acier,30,42,118,42,88,30,350,Relax,3.93,Audacieux,3.86,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-412,Cheniti,burmy,4,Insecte,,40,29,45,29,45,36,224,Calme,1.83,Audacieux,1.54,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-415,Apitrini,combee,4,Insecte,Vol,30,30,42,30,42,70,244,Timide,2.95,Enjoué,2.63,♂ 87.5 % / ♀ 12.5 %,oui,oui,120,382,,,oui
-418,Mustébouée,buizel,4,Eau,,55,65,35,60,30,85,330,Naïf,3.02,Pressé,2.68,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-420,Ceribou,cherubi,4,Plante,,45,35,45,62,53,35,275,Silencieux,2.03,Calme,1.66,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-422,Sancoki,shellos,4,Eau,,76,48,48,57,62,34,325,Effronté,1.81,Silencieux,1.52,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-425,Baudrive,drifloon,4,Spectre,Vol,90,50,34,60,44,70,348,Pressé,2.10,Naïf,1.41,♂ 50 % / ♀ 50 %,oui,oui,125,374,,,oui
-427,Laporeille,buneary,4,Normal,,55,66,44,44,56,85,350,Pressé,2.07,Enjoué,1.94,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-431,Chaglam,glameow,4,Normal,,49,55,42,42,37,85,310,Naïf,2.66,Pressé,2.39,♂ 25 % / ♀ 75 %,oui,oui,190,303,,,oui
-433,Korillon,chingling,4,Psy,,45,30,50,65,50,45,285,Calme,1.70,Silencieux,1.57,♂ 50 % / ♀ 50 %,oui,oui,120,382,Bébé,,oui
-434,Moufouette,stunky,4,Poison,Ténèbres,63,63,47,41,41,74,329,Naïf,1.80,Enjoué,1.72,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-436,Archéomire,bronzor,4,Acier,Psy,57,24,86,24,86,23,300,Calme,4.71,Effronté,4.25,Asexué,oui,oui,255,262,,,oui
-438,Manzaï,bonsly,4,Roche,,50,80,95,10,45,10,290,Espiègle,5.56,Relax,5.05,♂ 50 % / ♀ 50 %,oui,oui,255,262,Bébé,,oui
-439,Mime Jr.,mime-jr,4,Psy,Fée,20,25,45,70,90,60,310,Calme,4.13,Timide,2.18,♂ 50 % / ♀ 50 %,oui,oui,145,347,Bébé,,oui
-440,Ptiravi,happiny,4,Normal,,100,5,5,15,65,30,220,Calme,8.96,Effronté,5.49,♀ uniquement,non,oui,130,367,Bébé,,oui
-443,Griknot,gible,4,Dragon,Sol,58,70,45,40,45,42,300,Courageux,1.49,Solitaire,1.44,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-446,Goinfrex,munchlax,4,Normal,,135,85,40,40,85,5,390,Effronté,4.90,Courageux,4.27,♂ 87.5 % / ♀ 12.5 %,oui,oui,50,591,Bébé,,oui
-447,Riolu,riolu,4,Combat,,40,70,40,35,40,60,285,Solitaire,1.73,Enjoué,1.47,♂ 87.5 % / ♀ 12.5 %,oui,oui,75,483,Bébé,,oui
-449,Hippopotas,hippopotas,4,Sol,,68,72,78,38,42,32,330,Relax,2.46,Espiègle,2.23,♂ 50 % / ♀ 50 %,oui,oui,140,353,,,oui
-451,Rapion,skorupi,4,Poison,Insecte,40,50,90,30,55,65,330,Espiègle,3.15,Audacieux,2.32,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-453,Cradopaud,croagunk,4,Poison,Combat,48,61,40,61,40,50,300,Spontané,1.55,Solitaire,1.11,♂ 50 % / ♀ 50 %,oui,oui,140,353,,,oui
-456,Écayon,finneon,4,Eau,,49,49,56,49,61,66,330,Timide,1.16,Calme,1.07,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-458,Babimanta,mantyke,4,Eau,Vol,45,20,50,60,120,50,345,Calme,6.04,Effronté,4.10,♂ 50 % / ♀ 50 %,oui,oui,25,836,Bébé,,oui
-459,Blizzi,snover,4,Plante,Glace,60,62,50,62,60,40,334,Silencieux,1.35,Effronté,1.15,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-495,Vipélierre,snivy,5,Plante,,45,45,55,45,55,63,308,Timide,1.28,Calme,0.98,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-498,Gruikui,tepig,5,Feu,,65,63,45,45,45,45,308,Équilibré,0.97,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-501,Moustillon,oshawott,5,Eau,,55,55,45,63,45,45,308,Spontané,1.33,Silencieux,1.32,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-504,Ratentif,patrat,5,Normal,,45,55,39,35,39,42,255,Solitaire,1.01,Courageux,0.70,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-506,Ponchiot,lillipup,5,Normal,,45,60,45,25,45,55,275,Enjoué,2.00,Espiègle,1.31,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-509,Chacripan,purrloin,5,Ténèbres,,41,50,37,50,37,66,281,Pressé,1.81,Naïf,1.76,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-511,Feuillajou,pansage,5,Plante,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,303,,,oui
-513,Flamajou,pansear,5,Feu,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,303,,,oui
-515,Flotajou,panpour,5,Eau,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,303,,,oui
-517,Munna,munna,5,Psy,,76,25,45,67,55,24,292,Silencieux,3.31,Calme,2.67,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-519,Poichigeon,pidove,5,Normal,Vol,50,55,50,36,30,43,264,Naïf,1.00,Espiègle,0.83,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-522,Zébibron,blitzle,5,Électrik,,45,60,32,50,32,76,295,Naïf,2.61,Pressé,2.60,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-524,Nodulithe,roggenrola,5,Roche,,55,75,85,25,25,15,280,Relax,4.44,Espiègle,4.05,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-527,Chovsourir,woobat,5,Psy,Vol,65,45,43,55,43,72,323,Timide,1.76,Pressé,1.67,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-529,Rototaupe,drilbur,5,Sol,,60,85,40,30,45,68,328,Solitaire,2.44,Enjoué,2.14,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-532,Charpenti,timburr,5,Combat,,75,80,55,25,35,35,305,Courageux,2.71,Espiègle,1.97,♂ 75 % / ♀ 25 %,oui,oui,180,312,,,oui
-535,Tritonde,tympole,5,Eau,,50,50,40,50,40,64,294,Pressé,1.49,Naïf,1.41,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-540,Larveyette,sewaddle,5,Insecte,Plante,45,53,70,40,60,42,310,Espiègle,1.61,Relax,1.45,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-543,Venipatte,venipede,5,Insecte,Poison,30,45,59,30,39,57,260,Espiègle,1.85,Enjoué,1.73,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-546,Doudouvet,cottonee,5,Plante,Fée,40,27,60,37,50,66,280,Timide,2.68,Audacieux,2.34,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-548,Chlorobule,petilil,5,Plante,,45,35,50,70,50,30,280,Silencieux,2.86,Spontané,1.58,♀ uniquement,non,oui,190,303,,,oui
-550,Bargantua,basculin,5,Eau,,70,92,65,80,55,98,460,Naïf,1.67,Pressé,1.30,♂ 50 % / ♀ 50 %,oui,oui,25,836,,White-Striped form only (Basculegion),oui
-551,Mascaïman,sandile,5,Sol,Ténèbres,50,72,35,35,35,65,292,Solitaire,2.20,Pressé,1.87,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-554,Darumarond,darumaka,5,Feu,,70,90,45,15,45,50,315,Solitaire,2.71,Enjoué,2.36,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-557,Crabicoque,dwebble,5,Insecte,Roche,50,65,85,35,35,55,325,Espiègle,2.71,Relax,1.58,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-559,Baggiguane,scraggy,5,Ténèbres,Combat,50,75,70,35,70,48,348,Espiègle,1.75,Effronté,1.23,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-562,Tutafeh,yamask,5,Spectre,,38,30,85,55,65,30,303,Audacieux,3.41,Relax,2.93,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-564,Carapagos,tirtouga,5,Eau,Roche,54,78,103,53,45,22,355,Relax,3.80,Courageux,2.37,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-566,Arkéapti,archen,5,Roche,Vol,55,112,45,74,45,70,401,Solitaire,2.84,Courageux,1.64,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-568,Miamiasme,trubbish,5,Poison,,50,50,62,40,62,65,329,Enjoué,1.30,Espiègle,1.10,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-570,Zorua,zorua,5,Ténèbres,,40,65,40,80,40,65,330,Spontané,2.52,Pressé,1.37,♂ 87.5 % / ♀ 12.5 %,oui,oui,75,483,,,oui
-572,Chinchidou,minccino,5,Normal,,55,50,40,40,40,75,300,Pressé,2.09,Naïf,2.01,♂ 25 % / ♀ 75 %,oui,oui,255,262,,,oui
-574,Scrutella,gothita,5,Psy,,45,30,50,55,65,45,290,Calme,2.75,Audacieux,1.48,♂ 25 % / ♀ 75 %,oui,oui,200,296,,,oui
-577,Nucléos,solosis,5,Psy,,45,30,40,105,50,20,290,Silencieux,5.80,Spontané,4.04,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-580,Couaneton,ducklett,5,Eau,Vol,62,44,50,44,50,55,305,Équilibré,0.94,,,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-582,Sorbébé,vanillite,5,Glace,,36,50,50,65,60,44,305,Silencieux,1.38,Calme,1.00,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-585,Vivaldaim,deerling,5,Normal,Plante,60,60,50,40,50,75,335,Enjoué,1.80,Pressé,1.36,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-588,Carabing,karrablast,5,Insecte,,50,75,45,40,45,60,315,Solitaire,1.59,Enjoué,1.08,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-590,Trompignon,foongus,5,Plante,Poison,69,55,45,55,55,15,294,Silencieux,2.75,Effronté,2.68,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-592,Viskuse,frillish,5,Eau,Spectre,55,40,50,65,85,40,335,Calme,3.11,Effronté,2.70,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-595,Statitik,joltik,5,Insecte,Électrik,50,47,50,57,50,65,319,Timide,1.25,Pressé,0.87,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-597,Grindur,ferroseed,5,Plante,Acier,44,50,91,24,86,10,305,Effronté,4.58,Relax,4.38,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-599,Tic,klink,5,Acier,,40,55,70,45,60,30,300,Relax,2.11,Effronté,1.77,Asexué,oui,oui,130,367,,,oui
-602,Anchwatt,tynamo,5,Électrik,,35,55,40,45,40,60,275,Pressé,1.28,Naïf,1.19,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-605,Lewsor,elgyem,5,Psy,,55,55,55,85,55,30,335,Silencieux,3.24,Spontané,1.97,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-607,Funécire,litwick,5,Spectre,Feu,50,30,55,65,55,20,275,Silencieux,3.23,Effronté,2.38,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-610,Coupenotte,axew,5,Dragon,,46,87,60,30,40,57,320,Espiègle,1.65,Enjoué,1.56,♂ 50 % / ♀ 50 %,oui,oui,75,483,,,oui
-613,Polarhume,cubchoo,5,Glace,,55,70,40,60,40,40,305,Solitaire,1.69,Courageux,1.53,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-616,Escargaume,shelmet,5,Insecte,,50,40,85,40,65,25,305,Relax,3.33,Audacieux,2.91,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-619,Kungfouine,mienfoo,5,Combat,,45,85,50,55,50,65,350,Solitaire,1.61,Pressé,0.82,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-622,Gringolem,golett,5,Sol,Spectre,59,74,50,35,50,35,303,Courageux,2.12,Solitaire,1.37,Asexué,oui,oui,190,303,,,oui
-624,Scalpion,pawniard,5,Ténèbres,Acier,45,85,70,40,40,60,340,Espiègle,1.47,Naïf,1.12,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-627,Furaiglon,rufflet,5,Normal,Vol,70,83,50,37,50,60,350,Solitaire,1.66,Enjoué,1.24,♂ uniquement,oui,non,190,303,,,oui
-629,Vostourno,vullaby,5,Ténèbres,Vol,70,55,75,45,65,60,370,Espiègle,1.41,Audacieux,1.22,♀ uniquement,non,oui,190,303,,,oui
-633,Solochi,deino,5,Ténèbres,Dragon,52,65,50,45,50,38,300,Courageux,1.33,Solitaire,0.77,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-636,Pyronille,larvesta,5,Insecte,Feu,55,85,55,50,55,60,360,Solitaire,1.36,Courageux,1.01,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-650,Marisson,chespin,6,Plante,,56,61,65,48,45,38,313,Relax,1.42,Courageux,1.02,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-653,Feunnec,fennekin,6,Feu,,40,45,40,62,60,60,307,Calme,1.30,Pressé,1.20,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-656,Grenousse,froakie,6,Eau,,41,56,40,62,44,71,314,Pressé,1.72,Naïf,1.43,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-659,Sapereau,bunnelby,6,Normal,,38,36,38,32,36,57,237,Timide,1.76,Enjoué,1.71,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-661,Passerouge,fletchling,6,Normal,Vol,45,50,43,40,38,62,278,Naïf,1.48,Enjoué,1.25,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-664,Lépidonille,scatterbug,6,Insecte,,38,35,40,27,25,35,200,Espiègle,1.06,Naïf,0.95,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-667,Hélionceau,litleo,6,Feu,Normal,62,50,58,73,54,72,369,Timide,1.34,Spontané,1.17,♂ 12.5 % / ♀ 87.5 %,oui,oui,220,282,,,oui
-669,Flabébé,flabebe,6,Fée,,44,38,39,61,79,42,303,Calme,3.08,Effronté,2.46,♀ uniquement,non,oui,225,279,,,oui
-672,Cabriolaine,skiddo,6,Plante,,66,65,48,62,57,52,350,Équilibré,0.74,,,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-674,Pandespiègle,pancham,6,Combat,,67,82,62,46,48,43,348,Courageux,1.81,Solitaire,0.95,♂ 50 % / ♀ 50 %,oui,oui,220,282,,,oui
-677,Psystigri,espurr,6,Psy,,62,48,54,63,60,68,355,Timide,1.29,Calme,1.02,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-679,Monorpale,honedge,6,Acier,Spectre,45,80,100,35,37,28,325,Relax,3.67,Espiègle,3.49,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-682,Fluvetin,spritzee,6,Fée,,78,52,60,63,65,23,341,Effronté,2.45,Silencieux,2.38,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-684,Sucroquin,swirlix,6,Fée,,62,48,66,59,57,49,341,Audacieux,1.19,Calme,0.88,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-686,Sepiatop,inkay,6,Ténèbres,Psy,53,54,53,37,46,45,288,Équilibré,0.90,,,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-688,Opermine,binacle,6,Roche,Eau,42,52,67,39,56,50,306,Espiègle,1.51,Audacieux,1.06,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-690,Venalgue,skrelp,6,Poison,Eau,50,60,60,60,60,30,320,Silencieux,1.75,Effronté,1.68,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-692,Flingouste,clauncher,6,Eau,,50,53,62,58,63,44,330,Effronté,1.11,Calme,0.98,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-694,Galvaran,helioptile,6,Électrik,Normal,44,38,33,61,43,70,289,Pressé,2.25,Timide,2.16,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-696,Ptyranidur,tyrunt,6,Roche,Dragon,58,89,77,45,45,48,362,Courageux,1.76,Espiègle,1.49,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-698,Amagara,amaura,6,Roche,Glace,77,59,50,67,63,46,362,Silencieux,1.30,Effronté,0.98,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-704,Mucuscule,goomy,6,Dragon,,45,50,35,55,75,40,300,Effronté,2.34,Calme,2.10,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-708,Brocélôme,phantump,6,Spectre,Plante,43,70,48,50,60,38,309,Courageux,1.49,Effronté,1.31,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-710,Pitrouille,pumpkaboo,6,Spectre,Plante,49,66,70,44,55,51,335,Espiègle,1.26,Relax,0.89,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-712,Grelaçon,bergmite,6,Glace,,55,69,85,32,35,28,304,Relax,3.26,Espiègle,3.19,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-714,Sonistrelle,noibat,6,Vol,Dragon,40,30,35,45,40,55,245,Timide,2.06,Pressé,1.47,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-722,Brindibou,rowlet,7,Plante,Vol,68,55,55,50,50,42,320,Équilibré,0.64,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-725,Flamiaou,litten,7,Feu,,45,65,40,60,40,70,320,Pressé,1.67,Naïf,1.63,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-728,Otaquin,popplio,7,Eau,,50,54,54,66,56,40,320,Silencieux,1.64,Effronté,0.91,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-731,Picassaut,pikipek,7,Normal,Vol,35,75,30,30,30,65,265,Solitaire,2.87,Naïf,2.28,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-734,Manglouton,yungoos,7,Normal,,48,70,30,30,30,45,253,Solitaire,2.87,Courageux,1.69,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-736,Larvibule,grubbin,7,Insecte,,47,62,45,55,45,46,300,Équilibré,0.86,,,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-739,Crabagarre,crabrawler,7,Combat,,47,82,57,42,47,63,338,Solitaire,1.17,Enjoué,1.06,♂ 50 % / ♀ 50 %,oui,oui,225,279,,,oui
-742,Bombydou,cutiefly,7,Insecte,Fée,40,45,40,55,40,84,304,Pressé,2.44,Naïf,2.39,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-744,Rocabot,rockruff,7,Roche,,45,65,40,30,40,60,280,Enjoué,1.88,Solitaire,1.48,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-747,Vorastérie,mareanie,7,Poison,Eau,50,53,62,43,52,45,305,Équilibré,0.97,,,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-749,Tiboudet,mudbray,7,Sol,,70,100,70,45,55,45,385,Courageux,2.35,Solitaire,1.33,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-751,Araqua,dewpider,7,Eau,Insecte,38,40,52,40,72,27,269,Effronté,3.20,Calme,2.78,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-753,Mimantis,fomantis,7,Plante,,40,55,35,50,35,35,250,Spontané,1.34,Solitaire,1.30,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-755,Spododo,morelull,7,Plante,Fée,40,35,55,65,75,15,285,Effronté,3.85,Silencieux,3.19,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-757,Tritox,salandit,7,Poison,Feu,48,44,40,71,40,77,320,Spontané,2.10,Pressé,2.03,♂ 87.5 % / ♀ 12.5 %,oui,oui,120,382,,,oui
-759,Nounourson,stufful,7,Normal,Combat,70,75,50,45,50,50,340,Solitaire,1.27,Courageux,1.15,♂ 50 % / ♀ 50 %,oui,oui,140,353,,,oui
-761,Croquine,bounsweet,7,Plante,,42,30,38,30,38,32,210,Calme,1.17,Audacieux,0.93,♀ uniquement,non,oui,235,273,,,oui
-767,Sovkipou,wimpod,7,Insecte,Eau,25,35,40,20,30,80,230,Enjoué,4.24,Naïf,3.46,♂ 50 % / ♀ 50 %,oui,oui,90,441,,,oui
-769,Bacabouh,sandygast,7,Spectre,Sol,55,55,80,70,45,15,320,Relax,3.41,Silencieux,3.23,♂ 50 % / ♀ 50 %,oui,oui,140,353,,,oui
-772,Type:0,type-null,7,Normal,,95,95,95,95,95,59,534,Silencieux,1.33,Effronté,1.26,Asexué,oui,oui,3,2413,Légendaire,,oui
-782,Bébécaille,jangmo-o,7,Dragon,,45,55,65,45,45,45,300,Relax,1.07,Espiègle,1.01,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-789,Cosmog,cosmog,7,Psy,,43,29,31,29,31,37,200,Timide,1.01,Pressé,0.61,Asexué,oui,oui,45,623,Légendaire,,oui
-808,Meltan,meltan,7,Acier,,46,65,65,55,35,34,300,Relax,1.66,Courageux,1.50,Asexué,oui,oui,3,2413,Fabuleux,,oui
-810,Ouistempo,grookey,8,Plante,,50,65,50,40,40,65,310,Naïf,1.42,Enjoué,1.34,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-813,Flambino,scorbunny,8,Feu,,50,71,40,40,40,69,310,Pressé,1.68,Solitaire,1.67,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-816,Larméléon,sobble,8,Eau,,50,40,40,70,40,70,310,Spontané,2.12,Timide,1.95,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-819,Rongourmand,skwovet,8,Normal,,70,55,55,35,35,25,275,Relax,2.01,Courageux,1.86,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-821,Minisange,rookidee,8,Vol,,38,47,35,33,35,57,245,Enjoué,1.59,Pressé,1.59,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-824,Larvadar,blipbug,8,Insecte,,25,20,20,25,45,45,180,Calme,3.09,Timide,2.63,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-827,Goupilou,nickit,8,Ténèbres,,40,28,28,47,52,50,245,Calme,2.32,Timide,1.88,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-829,Tournicoton,gossifleur,8,Plante,,40,40,60,40,60,10,250,Effronté,3.67,Relax,3.29,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-831,Moumouton,wooloo,8,Normal,,42,40,55,40,45,48,270,Audacieux,1.21,Espiègle,0.82,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-833,Khélocrok,chewtle,8,Eau,,50,64,50,38,38,44,284,Courageux,1.04,Solitaire,0.76,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-835,Voltoutou,yamper,8,Électrik,,59,45,50,40,50,26,270,Effronté,1.78,Relax,1.51,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-837,Charbi,rolycoly,8,Roche,,30,40,50,40,50,30,240,Effronté,1.53,Relax,1.27,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-840,Verpom,applin,8,Plante,Dragon,40,40,80,40,40,20,260,Relax,3.89,Audacieux,2.98,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-843,Dunaja,silicobra,8,Sol,,52,57,75,35,50,46,315,Espiègle,2.24,Relax,1.55,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-846,Embrochet,arrokuda,8,Eau,,41,63,40,40,30,66,280,Naïf,2.28,Pressé,1.62,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-848,Toxizap,toxel,8,Électrik,Poison,40,38,35,54,35,40,242,Spontané,1.74,Silencieux,1.37,♂ 50 % / ♀ 50 %,oui,oui,75,483,Bébé,,oui
-850,Grillepattes,sizzlipede,8,Feu,Insecte,50,65,45,50,50,45,305,Solitaire,1.04,Courageux,0.91,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-852,Poulpaf,clobbopus,8,Combat,,50,68,60,50,50,32,310,Courageux,1.73,Relax,1.42,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-854,Théffroi,sinistea,8,Spectre,,40,45,45,74,54,50,308,Silencieux,1.68,Spontané,1.39,Asexué,oui,oui,120,382,,,oui
-856,Bibichut,hatenna,8,Psy,,42,30,45,56,53,39,265,Calme,2.07,Silencieux,1.40,♀ uniquement,non,oui,235,273,,,oui
-859,Grimalin,impidimp,8,Ténèbres,Fée,45,45,30,55,40,50,265,Pressé,1.44,Spontané,1.28,♂ uniquement,oui,non,255,262,,,oui
-868,Crèmy,milcery,8,Fée,,45,40,40,50,61,34,270,Effronté,2.01,Calme,1.98,♀ uniquement,non,oui,200,296,,,oui
-872,Frissonille,snom,8,Glace,Insecte,30,25,35,45,30,20,185,Silencieux,2.71,Spontané,1.79,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-878,Charibari,cufant,8,Acier,,72,80,49,40,49,40,330,Courageux,2.07,Solitaire,1.71,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-884,Duralugon,duraludon,8,Acier,Dragon,70,95,115,120,50,85,535,Spontané,2.75,Silencieux,1.41,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-885,Fantyrm,dreepy,8,Dragon,Spectre,28,60,30,40,30,82,270,Naïf,3.16,Pressé,3.14,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-891,Wushours,kubfu,8,Combat,,60,90,60,53,50,72,385,Solitaire,1.26,Naïf,1.04,♂ 87.5 % / ♀ 12.5 %,oui,oui,3,2413,Légendaire,,oui
-906,Poussacha,sprigatito,9,Plante,,40,61,54,45,45,65,310,Naïf,1.07,Enjoué,0.99,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-909,Chochodile,fuecoco,9,Feu,,67,45,59,63,40,36,310,Silencieux,1.90,Spontané,1.75,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-912,Coiffeton,quaxly,9,Eau,,55,65,45,50,45,50,310,Solitaire,1.04,Courageux,0.64,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,623,,,oui
-915,Gourmelet,lechonk,9,Normal,,54,45,40,35,45,35,254,Équilibré,0.86,,,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-917,Tissenboule,tarountula,9,Insecte,,35,41,45,29,40,20,210,Relax,1.94,Effronté,1.75,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-919,Lilliterelle,nymble,9,Insecte,,33,46,40,21,25,45,210,Enjoué,2.02,Naïf,1.70,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-921,Pohm,pawmi,9,Électrik,,45,50,20,40,25,60,240,Pressé,3.04,Naïf,2.66,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-924,Compagnol,tandemaus,9,Normal,,50,50,45,40,45,75,305,Enjoué,1.89,Pressé,1.73,Asexué,oui,oui,150,341,,,oui
-926,Pâtachiot,fidough,9,Fée,,37,55,70,30,55,65,312,Espiègle,2.20,Enjoué,1.95,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-928,Olivini,smoliv,9,Plante,Normal,41,35,45,58,51,30,260,Silencieux,2.15,Calme,1.58,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-932,Selutin,nacli,9,Roche,,55,55,75,35,35,25,280,Relax,3.15,Espiègle,2.58,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-935,Charbambin,charcadet,9,Feu,,40,50,40,50,40,35,255,Silencieux,1.23,Spontané,0.90,♂ 50 % / ♀ 50 %,oui,oui,90,441,,,oui
-938,Têtampoule,tadbulb,9,Électrik,,61,31,41,59,35,45,272,Spontané,2.09,Silencieux,1.38,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-940,Zapétrel,wattrel,9,Électrik,Vol,40,40,35,55,40,70,280,Pressé,2.16,Timide,2.05,♂ 50 % / ♀ 50 %,oui,oui,180,312,,,oui
-942,Grondogue,maschiff,9,Ténèbres,,60,78,60,40,51,51,340,Courageux,1.20,Espiègle,0.99,♂ 50 % / ♀ 50 %,oui,oui,150,341,,,oui
-944,Gribouraigne,shroodle,9,Poison,Normal,40,65,35,40,35,75,290,Pressé,2.37,Naïf,2.35,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-946,Virovent,bramblin,9,Plante,Spectre,40,65,30,45,35,60,275,Solitaire,2.13,Pressé,1.95,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-948,Terracool,toedscool,9,Sol,Plante,40,40,35,50,100,70,335,Calme,3.86,Effronté,2.05,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-951,Pimito,capsakid,9,Plante,,50,62,40,62,40,50,304,Spontané,1.61,Solitaire,1.16,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-953,Léboulérou,rellor,9,Insecte,,41,50,60,31,58,30,270,Effronté,1.96,Espiègle,1.85,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-955,Flotillon,flittle,9,Psy,,30,35,30,55,30,75,255,Pressé,2.92,Naïf,2.92,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-957,Forgerette,tinkatink,9,Fée,Acier,50,45,45,35,64,58,297,Calme,1.70,Enjoué,1.35,♀ uniquement,non,oui,190,303,,,oui
-960,Taupikeau,wiglett,9,Eau,,10,55,25,35,25,95,245,Naïf,4.36,Pressé,4.29,♂ 50 % / ♀ 50 %,oui,oui,255,262,,,oui
-963,Dofin,finizen,9,Eau,,70,45,40,45,40,75,315,Pressé,2.09,Naïf,2.01,♂ 50 % / ♀ 50 %,oui,oui,200,296,,,oui
-965,Vrombi,varoom,9,Acier,Poison,45,70,63,30,45,47,300,Espiègle,1.93,Courageux,1.11,♂ 50 % / ♀ 50 %,oui,oui,190,303,,,oui
-969,Germéclat,glimmet,9,Roche,Poison,48,35,42,105,60,60,350,Silencieux,2.78,Spontané,2.71,♂ 50 % / ♀ 50 %,oui,oui,70,500,,,oui
-971,Toutombe,greavard,9,Spectre,,50,61,60,30,55,34,290,Espiègle,1.85,Relax,1.46,♂ 50 % / ♀ 50 %,oui,oui,120,382,,,oui
-974,Piétacé,cetoddle,9,Glace,,108,68,45,30,40,43,334,Courageux,1.45,Solitaire,1.42,♂ 50 % / ♀ 50 %,oui,oui,150,341,,,oui
-996,Frigodo,frigibax,9,Dragon,Glace,65,75,45,35,45,55,320,Solitaire,1.66,Enjoué,1.17,♂ 50 % / ♀ 50 %,oui,oui,45,623,,,oui
-999,Mordudor,gimmighoul,9,Spectre,,45,30,70,75,70,10,300,Silencieux,4.00,Effronté,3.59,Asexué,oui,oui,45,623,,,oui
-1012,Poltchageist,poltchageist,9,Plante,Spectre,40,45,45,74,54,50,308,Silencieux,1.68,Spontané,1.39,Asexué,oui,oui,120,382,,,oui
+﻿N°,Nom,Name,Gén.,Type 1,Type 2,PV,Atq,Déf,AtqSpé,DéfSpé,Vit,Total,Nature 1,Affinité 1,Nature 2,Affinité 2,Genre,Garçon,Fille,Taux de capture,Cycles d'éclosion,Rareté (1 sur N),Catégorie,Portrait PMD
+1,Bulbizarre,bulbasaur,1,Plante,Poison,45,49,49,65,65,45,318,Calme,1.36,Silencieux,1.30,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+4,Salamèche,charmander,1,Feu,,39,52,43,60,50,65,309,Pressé,1.26,Timide,0.95,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+7,Carapuce,squirtle,1,Eau,,44,48,65,50,64,43,314,Calme,1.37,Effronté,1.29,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+10,Chenipan,caterpie,1,Insecte,,45,30,35,20,20,45,195,Naïf,2.46,Enjoué,2.38,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+13,Aspicot,weedle,1,Insecte,Poison,40,35,30,20,20,50,195,Naïf,2.84,Enjoué,2.76,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+16,Roucool,pidgey,1,Normal,Vol,40,45,40,35,35,56,251,Naïf,1.41,Enjoué,1.34,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+19,Rattata,rattata,1,Normal,,30,56,35,25,35,72,253,Enjoué,3.06,Pressé,2.41,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+21,Piafabec,spearow,1,Normal,Vol,40,60,30,31,31,70,262,Pressé,2.64,Naïf,2.56,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+23,Abo,ekans,1,Poison,,35,60,44,40,54,55,288,Équilibré,0.82,,,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+27,Sabelette,sandshrew,1,Sol,,50,75,85,20,30,40,300,Espiègle,4.01,Relax,2.59,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+29,Nidoran♀,nidoran-f,1,Poison,,55,47,52,40,40,41,275,Équilibré,0.65,,,♀ uniquement,non,oui,235,20,271,,oui
+32,Nidoran♂,nidoran-m,1,Poison,,46,57,40,40,40,50,273,Équilibré,0.98,,,♂ uniquement,oui,non,235,20,271,,oui
+37,Goupix,vulpix,1,Feu,,38,41,40,50,65,65,299,Calme,1.91,Timide,1.62,♂ 25 % / ♀ 75 %,oui,oui,190,20,301,,oui
+41,Nosferapti,zubat,1,Poison,Vol,40,45,35,30,40,55,245,Enjoué,1.72,Pressé,1.46,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+43,Mystherbe,oddish,1,Plante,Poison,45,50,55,75,65,30,320,Silencieux,2.66,Effronté,1.96,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+46,Paras,paras,1,Insecte,Plante,35,70,55,45,55,25,285,Courageux,2.34,Effronté,1.79,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+48,Mimitoss,venonat,1,Insecte,Poison,60,55,50,40,55,45,305,Équilibré,0.74,,,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+50,Taupiqueur,diglett,1,Sol,,10,55,25,35,45,95,265,Pressé,3.98,Enjoué,3.29,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+52,Miaouss,meowth,1,Normal,,40,45,35,40,40,90,290,Pressé,3.17,Naïf,2.80,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+54,Psykokwak,psyduck,1,Eau,,50,52,48,65,50,55,320,Spontané,1.05,Silencieux,0.82,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+56,Férosinge,mankey,1,Combat,,40,80,35,35,45,70,305,Solitaire,2.46,Pressé,1.99,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+58,Caninos,growlithe,1,Feu,,55,70,45,70,50,60,350,Spontané,1.27,Solitaire,1.12,♂ 75 % / ♀ 25 %,oui,oui,190,20,301,,oui
+60,Ptitard,poliwag,1,Eau,,40,50,40,40,40,90,300,Pressé,2.77,Naïf,2.72,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+63,Abra,abra,1,Psy,,25,20,15,105,55,90,310,Pressé,3.90,Timide,3.89,♂ 75 % / ♀ 25 %,oui,oui,200,20,294,,oui
+66,Machoc,machop,1,Combat,,70,80,50,35,35,35,305,Courageux,2.63,Solitaire,1.83,♂ 75 % / ♀ 25 %,oui,oui,180,20,310,,oui
+69,Chétiflor,bellsprout,1,Plante,Poison,50,75,35,70,30,40,300,Spontané,2.90,Solitaire,2.31,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+72,Tentacool,tentacool,1,Eau,Poison,40,40,35,50,100,70,335,Calme,3.85,Effronté,2.05,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+74,Racaillou,geodude,1,Roche,Sol,40,80,100,30,30,20,300,Relax,4.39,Espiègle,4.07,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+77,Ponyta,ponyta,1,Feu,,50,85,55,65,65,90,410,Pressé,1.49,Solitaire,1.10,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+79,Ramoloss,slowpoke,1,Eau,Psy,90,65,65,40,40,15,315,Relax,3.07,Courageux,2.93,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+81,Magnéti,magnemite,1,Électrik,Acier,25,35,70,95,55,45,325,Silencieux,2.88,Spontané,2.42,Asexué,oui,oui,190,20,301,,oui
+84,Doduo,doduo,1,Normal,Vol,35,85,45,35,35,75,310,Naïf,2.20,Enjoué,2.12,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+86,Otaria,seel,1,Eau,,65,45,55,45,70,45,325,Calme,2.02,Effronté,1.68,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+88,Tadmorv,grimer,1,Poison,,80,80,50,40,50,25,325,Courageux,3.04,Solitaire,1.75,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+90,Kokiyas,shellder,1,Eau,,30,65,100,45,25,40,305,Relax,3.14,Espiègle,2.90,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+92,Fantominus,gastly,1,Spectre,Poison,30,35,30,100,35,80,310,Spontané,4.17,Pressé,2.67,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+95,Onix,onix,1,Roche,Sol,35,45,160,30,45,70,385,Espiègle,5.70,Audacieux,5.24,♂ 50 % / ♀ 50 %,oui,oui,45,25,619,,oui
+96,Soporifik,drowzee,1,Psy,,60,48,45,43,90,42,328,Calme,3.11,Effronté,3.08,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+98,Krabby,krabby,1,Eau,,30,105,90,25,25,50,325,Espiègle,3.39,Courageux,2.60,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+100,Voltorbe,voltorb,1,Électrik,,40,30,50,55,55,100,330,Timide,3.76,Pressé,2.47,Asexué,oui,oui,190,20,301,,oui
+102,Noeunoeuf,exeggcute,1,Plante,Psy,60,40,80,60,45,40,325,Audacieux,2.52,Relax,2.13,♂ 50 % / ♀ 50 %,oui,oui,90,20,438,,oui
+104,Osselait,cubone,1,Sol,,50,50,95,40,50,35,320,Relax,3.18,Espiègle,2.99,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+108,Excelangue,lickitung,1,Normal,,90,55,75,60,75,30,385,Effronté,2.37,Relax,2.07,♂ 50 % / ♀ 50 %,oui,oui,45,20,619,,oui
+109,Smogo,koffing,1,Poison,,40,65,95,60,45,35,340,Relax,2.82,Audacieux,1.71,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+111,Rhinocorne,rhyhorn,1,Sol,Roche,80,85,95,30,30,25,345,Relax,3.76,Espiègle,3.71,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+114,Saquedeneu,tangela,1,Plante,,65,55,115,100,40,60,435,Spontané,2.95,Audacieux,2.69,♂ 50 % / ♀ 50 %,oui,oui,45,20,619,,oui
+116,Hypotrempe,horsea,1,Eau,,30,40,70,70,25,60,295,Spontané,3.08,Naïf,2.16,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+118,Poissirène,goldeen,1,Eau,,45,67,60,35,50,63,320,Enjoué,1.53,Espiègle,1.32,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+120,Stari,staryu,1,Eau,,30,45,55,70,55,85,340,Timide,2.15,Pressé,1.44,Asexué,oui,oui,225,20,277,,oui
+123,Insécateur,scyther,1,Insecte,Vol,70,110,80,55,80,105,500,Enjoué,1.72,Solitaire,0.91,♂ 50 % / ♀ 50 %,oui,oui,45,25,619,,oui
+129,Magicarpe,magikarp,1,Eau,,20,10,55,15,20,80,200,Timide,5.86,Enjoué,5.21,♂ 50 % / ♀ 50 %,oui,oui,255,5,260,,oui
+133,Évoli,eevee,1,Normal,,55,55,50,45,65,55,325,Calme,1.02,Effronté,0.75,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,35,619,,oui
+137,Porygon,porygon,1,Normal,,65,60,70,85,75,40,395,Silencieux,2.23,Effronté,1.63,Asexué,oui,oui,45,20,619,,oui
+138,Amonita,omanyte,1,Roche,Eau,35,40,100,90,55,35,355,Audacieux,3.09,Relax,2.85,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+140,Kabuto,kabuto,1,Roche,Eau,30,80,90,55,45,55,355,Relax,1.50,Espiègle,1.48,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+147,Minidraco,dratini,1,Dragon,,41,64,45,50,50,50,300,Équilibré,0.96,,,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+152,Germignon,chikorita,2,Plante,,45,49,65,49,65,45,318,Calme,1.36,Effronté,1.23,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+155,Héricendre,cyndaquil,2,Feu,,39,52,43,60,50,65,309,Pressé,1.26,Timide,0.95,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+158,Kaiminus,totodile,2,Eau,,50,65,64,44,48,43,314,Relax,1.06,Espiègle,1.00,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+161,Fouinette,sentret,2,Normal,,35,46,34,35,45,20,215,Effronté,2.17,Courageux,1.80,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+163,Hoothoot,hoothoot,2,Normal,Vol,60,30,30,36,56,50,262,Calme,2.55,Timide,1.73,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+165,Coxy,ledyba,2,Insecte,Vol,40,20,30,40,80,55,265,Calme,4.88,Timide,2.63,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+167,Mimigal,spinarak,2,Insecte,Poison,40,60,40,40,40,30,250,Courageux,1.85,Solitaire,1.31,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+170,Loupio,chinchou,2,Eau,Électrik,75,38,38,56,56,67,330,Timide,1.93,Pressé,1.72,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+172,Pichu,pichu,2,Électrik,,20,40,15,35,35,60,205,Pressé,3.59,Solitaire,1.88,♂ 50 % / ♀ 50 %,oui,oui,190,10,301,Bébé,oui
+173,Mélo,cleffa,2,Fée,,50,25,28,45,55,15,218,Effronté,3.85,Calme,3.43,♂ 25 % / ♀ 75 %,oui,oui,150,10,339,Bébé,oui
+174,Toudoudou,igglybuff,2,Normal,Fée,90,30,15,40,20,15,210,Silencieux,3.51,Spontané,3.01,♂ 25 % / ♀ 75 %,oui,oui,170,10,319,Bébé,oui
+175,Togepi,togepi,2,Fée,,35,20,65,40,65,20,245,Calme,3.96,Audacieux,3.51,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,10,301,Bébé,oui
+177,Natu,natu,2,Psy,Vol,40,50,45,70,45,70,320,Spontané,1.65,Pressé,1.37,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+179,Wattouat,mareep,2,Électrik,,55,40,40,65,45,35,280,Silencieux,2.32,Spontané,1.64,♂ 50 % / ♀ 50 %,oui,oui,235,20,271,,oui
+187,Granivol,hoppip,2,Plante,Vol,35,35,40,35,55,50,250,Calme,1.94,Timide,1.31,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+190,Capumain,aipom,2,Normal,,55,70,55,40,55,85,360,Enjoué,2.13,Pressé,1.45,♂ 50 % / ♀ 50 %,oui,oui,45,20,619,,oui
+191,Tournegrin,sunkern,2,Plante,,30,30,30,30,30,30,180,Équilibré,0.36,,,♂ 50 % / ♀ 50 %,oui,oui,235,20,271,,oui
+193,Yanma,yanma,2,Insecte,Vol,65,65,45,75,45,95,390,Pressé,2.28,Naïf,2.27,♂ 50 % / ♀ 50 %,oui,oui,75,20,480,,oui
+194,Axoloto,wooper,2,Eau,Sol,55,45,45,25,25,15,210,Relax,2.68,Courageux,2.54,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+198,Cornèbre,murkrow,2,Ténèbres,Vol,60,85,42,85,42,91,405,Spontané,2.28,Naïf,2.18,♂ 50 % / ♀ 50 %,oui,oui,30,20,758,,oui
+200,Feuforêve,misdreavus,2,Spectre,,60,60,60,85,85,85,435,Calme,1.46,Timide,1.27,♂ 50 % / ♀ 50 %,oui,oui,45,25,619,,oui
+203,Girafarig,girafarig,2,Normal,Psy,70,80,65,90,65,85,455,Spontané,1.22,Pressé,0.85,♂ 50 % / ♀ 50 %,oui,oui,60,20,536,,oui
+204,Pomdepik,pineco,2,Insecte,,50,65,90,35,35,15,290,Relax,4.44,Espiègle,3.39,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+206,Insolourdo,dunsparce,2,Normal,,100,70,70,65,65,45,415,Silencieux,1.03,Relax,1.02,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+207,Scorplane,gligar,2,Sol,Vol,65,75,105,35,65,85,430,Espiègle,2.93,Enjoué,2.13,♂ 50 % / ♀ 50 %,oui,oui,60,20,536,,oui
+209,Snubbull,snubbull,2,Fée,,60,80,50,40,40,30,300,Courageux,2.84,Solitaire,1.79,♂ 25 % / ♀ 75 %,oui,oui,190,20,301,,oui
+215,Farfuret,sneasel,2,Ténèbres,Glace,55,95,55,35,75,115,430,Enjoué,3.17,Pressé,2.35,♂ 50 % / ♀ 50 %,oui,oui,60,20,536,,oui
+216,Teddiursa,teddiursa,2,Normal,,60,80,50,50,50,40,330,Courageux,1.94,Solitaire,1.56,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+218,Limagma,slugma,2,Feu,,40,40,40,70,40,20,250,Silencieux,3.91,Spontané,2.59,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+220,Marcacrin,swinub,2,Glace,Sol,50,50,40,30,30,50,250,Naïf,1.49,Enjoué,1.41,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+223,Rémoraid,remoraid,2,Eau,,35,65,35,65,35,65,300,Spontané,2.08,Naïf,1.74,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+228,Malosse,houndour,2,Ténèbres,Feu,45,60,30,80,50,65,330,Spontané,1.93,Pressé,1.91,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+231,Phanpy,phanpy,2,Sol,,90,60,60,40,40,40,330,Relax,1.12,Espiègle,1.11,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+234,Cerfrousse,stantler,2,Normal,,73,95,62,85,65,85,465,Solitaire,1.12,Spontané,0.98,♂ 50 % / ♀ 50 %,oui,oui,45,20,619,,oui
+236,Debugant,tyrogue,2,Combat,,35,35,35,35,35,35,210,Équilibré,0.36,,,♂ uniquement,oui,non,75,25,480,Bébé,oui
+238,Lippouti,smoochum,2,Glace,Psy,45,30,15,85,65,65,305,Pressé,2.94,Calme,2.58,♀ uniquement,non,oui,45,25,619,Bébé,oui
+239,Élekid,elekid,2,Électrik,,45,63,37,65,55,95,360,Pressé,2.72,Naïf,1.75,♂ 75 % / ♀ 25 %,oui,oui,45,25,619,Bébé,oui
+240,Magby,magby,2,Feu,,45,75,37,70,55,83,365,Pressé,2.18,Solitaire,1.64,♂ 75 % / ♀ 25 %,oui,oui,45,25,619,Bébé,oui
+246,Embrylex,larvitar,2,Roche,Sol,50,64,50,45,50,41,300,Courageux,1.09,Solitaire,0.70,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+252,Arcko,treecko,3,Plante,,40,45,35,65,55,70,310,Pressé,1.96,Timide,1.61,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+255,Poussifeu,torchic,3,Feu,,45,60,40,70,50,45,310,Silencieux,1.69,Spontané,1.40,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+258,Gobou,mudkip,3,Eau,,50,70,50,50,50,40,310,Courageux,1.44,Solitaire,1.02,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+261,Medhyèna,poochyena,3,Ténèbres,,35,55,35,30,30,35,220,Solitaire,1.51,Courageux,1.40,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+263,Zigzaton,zigzagoon,3,Normal,,38,30,41,30,41,60,240,Timide,2.40,Enjoué,2.07,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+265,Chenipotte,wurmple,3,Insecte,,45,45,35,20,30,20,195,Courageux,2.20,Espiègle,1.44,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+270,Nénupiot,lotad,3,Eau,Plante,40,30,30,40,50,30,220,Calme,2.27,Effronté,1.92,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+273,Grainipiot,seedot,3,Plante,,40,40,50,30,30,30,220,Relax,1.55,Espiègle,1.53,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+276,Nirondelle,taillow,3,Normal,Vol,40,55,30,30,30,85,270,Naïf,3.45,Pressé,3.44,♂ 50 % / ♀ 50 %,oui,oui,200,15,294,,oui
+278,Goélise,wingull,3,Eau,Vol,40,30,30,55,30,85,270,Timide,3.67,Naïf,3.45,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+280,Tarsal,ralts,3,Psy,Fée,28,25,25,45,35,40,198,Timide,1.59,Pressé,1.37,♂ 50 % / ♀ 50 %,oui,oui,235,20,271,,oui
+283,Arakdo,surskit,3,Insecte,Eau,40,30,32,50,52,65,269,Timide,2.50,Pressé,2.14,♂ 50 % / ♀ 50 %,oui,oui,200,15,294,,oui
+285,Balignon,shroomish,3,Plante,,60,40,60,40,60,35,295,Calme,1.81,Effronté,1.75,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+287,Parecool,slakoth,3,Normal,,60,60,60,35,35,30,280,Relax,1.88,Courageux,1.73,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+290,Ningale,nincada,3,Insecte,Sol,31,45,90,30,30,40,266,Espiègle,3.83,Audacieux,3.11,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+293,Chuchmur,whismur,3,Normal,,64,51,23,51,23,28,240,Spontané,2.89,Solitaire,2.29,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+296,Makuhita,makuhita,3,Combat,,72,60,30,20,30,25,237,Courageux,2.96,Solitaire,2.67,♂ 75 % / ♀ 25 %,oui,oui,180,20,310,,oui
+298,Azurill,azurill,3,Normal,Fée,50,20,40,20,40,20,190,Calme,2.79,Audacieux,2.40,♂ 25 % / ♀ 75 %,oui,oui,150,10,339,Bébé,oui
+299,Tarinor,nosepass,3,Roche,,30,45,135,45,90,30,375,Relax,4.36,Audacieux,4.21,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+300,Skitty,skitty,3,Normal,,50,45,45,35,35,50,260,Naïf,1.03,Enjoué,0.95,♂ 25 % / ♀ 75 %,oui,oui,255,15,260,,oui
+304,Galekid,aron,3,Acier,Roche,50,70,100,40,40,30,330,Relax,3.56,Espiègle,3.17,♂ 50 % / ♀ 50 %,oui,oui,180,35,310,,oui
+307,Méditikka,meditite,3,Combat,Psy,30,40,55,40,55,60,280,Timide,1.45,Calme,1.34,♂ 50 % / ♀ 50 %,oui,oui,180,20,310,,oui
+309,Dynavolt,electrike,3,Électrik,,40,45,40,65,40,65,295,Spontané,1.81,Pressé,1.49,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+316,Gloupti,gulpin,3,Poison,,70,43,53,43,53,40,302,Calme,1.09,Effronté,0.96,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+318,Carvanha,carvanha,3,Eau,Ténèbres,45,90,20,65,20,65,305,Solitaire,4.00,Spontané,3.14,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+320,Wailmer,wailmer,3,Eau,,130,70,35,70,35,60,400,Spontané,2.37,Solitaire,1.82,♂ 50 % / ♀ 50 %,oui,oui,125,40,371,,oui
+322,Chamallot,numel,3,Feu,Sol,60,60,40,65,45,35,305,Silencieux,2.07,Spontané,1.51,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+325,Spoink,spoink,3,Psy,,60,25,35,70,80,60,330,Calme,3.77,Timide,2.27,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+328,Kraknoix,trapinch,3,Sol,,45,100,45,45,45,10,290,Courageux,5.16,Solitaire,3.35,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+331,Cacnea,cacnea,3,Plante,,50,85,40,85,40,35,335,Silencieux,2.92,Spontané,2.86,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+333,Tylton,swablu,3,Normal,Vol,45,40,60,40,75,50,310,Calme,2.61,Effronté,1.71,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+339,Barloche,barboach,3,Eau,Sol,50,48,43,46,41,60,288,Naïf,1.12,Pressé,1.09,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+341,Écrapince,corphish,3,Eau,,43,80,65,50,35,35,308,Courageux,2.25,Relax,1.52,♂ 50 % / ♀ 50 %,oui,oui,205,15,290,,oui
+343,Balbuto,baltoy,3,Sol,Psy,40,40,55,40,70,55,300,Calme,2.32,Timide,1.16,Asexué,oui,oui,255,20,260,,oui
+345,Lilia,lileep,3,Roche,Plante,66,41,77,61,87,23,355,Effronté,3.51,Calme,3.07,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+347,Anorith,anorith,3,Roche,Insecte,45,95,50,40,50,75,355,Solitaire,2.08,Enjoué,1.67,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+349,Barpau,feebas,3,Eau,,20,15,20,10,55,80,200,Enjoué,5.70,Timide,5.43,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+353,Polichombr,shuppet,3,Spectre,,44,75,35,63,33,45,295,Solitaire,2.30,Spontané,2.19,♂ 50 % / ♀ 50 %,oui,oui,225,25,277,,oui
+355,Skelénox,duskull,3,Spectre,,20,40,90,30,90,25,295,Effronté,3.82,Calme,3.49,♂ 50 % / ♀ 50 %,oui,oui,190,25,301,,oui
+360,Okéoké,wynaut,3,Psy,,95,23,48,23,48,23,260,Calme,2.93,Audacieux,2.53,♂ 50 % / ♀ 50 %,oui,oui,125,20,371,Bébé,oui
+361,Stalgamin,snorunt,3,Glace,,50,50,50,50,50,50,300,Équilibré,0.36,,,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+363,Obalie,spheal,3,Glace,Eau,70,40,50,55,50,25,290,Silencieux,2.20,Effronté,1.73,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+366,Coquiperl,clamperl,3,Eau,,35,64,85,74,55,32,345,Relax,2.35,Silencieux,2.14,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+371,Draby,bagon,3,Dragon,,45,75,60,40,30,50,300,Naïf,1.34,Courageux,1.26,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+374,Terhal,beldum,3,Acier,Psy,40,55,80,35,60,30,300,Relax,2.70,Espiègle,2.56,Asexué,oui,oui,3,40,2398,,oui
+387,Tortipouss,turtwig,4,Plante,,55,68,64,45,55,31,318,Courageux,1.76,Relax,1.68,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+390,Ouisticram,chimchar,4,Feu,,44,58,44,58,44,61,309,Pressé,1.02,Spontané,1.01,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+393,Tiplouf,piplup,4,Eau,,53,51,53,61,56,40,314,Silencieux,1.38,Effronté,0.97,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+396,Étourmi,starly,4,Normal,Vol,40,55,30,30,30,60,245,Pressé,2.16,Naïf,2.13,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+399,Keunotor,bidoof,4,Normal,,59,45,40,35,40,31,250,Équilibré,0.79,,,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+401,Crikzik,kricketot,4,Insecte,,37,25,41,25,41,25,194,Calme,2.09,Audacieux,1.76,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+403,Lixy,shinx,4,Électrik,,45,65,34,40,34,45,263,Solitaire,2.03,Courageux,1.18,♂ 50 % / ♀ 50 %,oui,oui,235,20,271,,oui
+406,Rozbouton,budew,4,Plante,Poison,40,30,35,50,70,55,280,Calme,3.17,Timide,1.86,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,Bébé,oui
+408,Kranidos,cranidos,4,Roche,,67,125,40,30,30,58,350,Solitaire,4.52,Courageux,3.47,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+410,Dinoclier,shieldon,4,Roche,Acier,30,42,118,42,88,30,350,Relax,3.92,Audacieux,3.85,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+412,Cheniti,burmy,4,Insecte,,40,29,45,29,45,36,224,Calme,1.82,Audacieux,1.54,♂ 50 % / ♀ 50 %,oui,oui,120,15,379,,oui
+415,Apitrini,combee,4,Insecte,Vol,30,30,42,30,42,70,244,Timide,2.94,Enjoué,2.62,♂ 87.5 % / ♀ 12.5 %,oui,oui,120,15,379,,oui
+418,Mustébouée,buizel,4,Eau,,55,65,35,60,30,85,330,Naïf,3.02,Pressé,2.67,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+420,Ceribou,cherubi,4,Plante,,45,35,45,62,53,35,275,Silencieux,2.02,Calme,1.65,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+422,Sancoki,shellos,4,Eau,,76,48,48,57,62,34,325,Effronté,1.81,Silencieux,1.52,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+425,Baudrive,drifloon,4,Spectre,Vol,90,50,34,60,44,70,348,Pressé,2.09,Naïf,1.41,♂ 50 % / ♀ 50 %,oui,oui,125,30,371,,oui
+427,Laporeille,buneary,4,Normal,,55,66,44,44,56,85,350,Pressé,2.06,Enjoué,1.94,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+431,Chaglam,glameow,4,Normal,,49,55,42,42,37,85,310,Naïf,2.66,Pressé,2.39,♂ 25 % / ♀ 75 %,oui,oui,190,20,301,,oui
+433,Korillon,chingling,4,Psy,,45,30,50,65,50,45,285,Calme,1.69,Silencieux,1.57,♂ 50 % / ♀ 50 %,oui,oui,120,25,379,Bébé,oui
+434,Moufouette,stunky,4,Poison,Ténèbres,63,63,47,41,41,74,329,Naïf,1.80,Enjoué,1.72,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+436,Archéomire,bronzor,4,Acier,Psy,57,24,86,24,86,23,300,Calme,4.70,Effronté,4.25,Asexué,oui,oui,255,20,260,,oui
+438,Manzaï,bonsly,4,Roche,,50,80,95,10,45,10,290,Espiègle,5.54,Relax,5.04,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,Bébé,oui
+439,Mime Jr.,mime-jr,4,Psy,Fée,20,25,45,70,90,60,310,Calme,4.12,Timide,2.17,♂ 50 % / ♀ 50 %,oui,oui,145,25,345,Bébé,oui
+440,Ptiravi,happiny,4,Normal,,100,5,5,15,65,30,220,Calme,8.94,Effronté,5.49,♀ uniquement,non,oui,130,40,364,Bébé,oui
+443,Griknot,gible,4,Dragon,Sol,58,70,45,40,45,42,300,Courageux,1.49,Solitaire,1.43,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+446,Goinfrex,munchlax,4,Normal,,135,85,40,40,85,5,390,Effronté,4.89,Courageux,4.27,♂ 87.5 % / ♀ 12.5 %,oui,oui,50,40,587,Bébé,oui
+447,Riolu,riolu,4,Combat,,40,70,40,35,40,60,285,Solitaire,1.73,Enjoué,1.46,♂ 87.5 % / ♀ 12.5 %,oui,oui,75,25,480,Bébé,oui
+449,Hippopotas,hippopotas,4,Sol,,68,72,78,38,42,32,330,Relax,2.45,Espiègle,2.22,♂ 50 % / ♀ 50 %,oui,oui,140,30,351,,oui
+451,Rapion,skorupi,4,Poison,Insecte,40,50,90,30,55,65,330,Espiègle,3.15,Audacieux,2.31,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+453,Cradopaud,croagunk,4,Poison,Combat,48,61,40,61,40,50,300,Spontané,1.55,Solitaire,1.11,♂ 50 % / ♀ 50 %,oui,oui,140,10,351,,oui
+456,Écayon,finneon,4,Eau,,49,49,56,49,61,66,330,Timide,1.15,Calme,1.07,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+458,Babimanta,mantyke,4,Eau,Vol,45,20,50,60,120,50,345,Calme,6.02,Effronté,4.09,♂ 50 % / ♀ 50 %,oui,oui,25,25,831,Bébé,oui
+459,Blizzi,snover,4,Plante,Glace,60,62,50,62,60,40,334,Silencieux,1.34,Effronté,1.15,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+495,Vipélierre,snivy,5,Plante,,45,45,55,45,55,63,308,Timide,1.27,Calme,0.98,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+498,Gruikui,tepig,5,Feu,,65,63,45,45,45,45,308,Équilibré,0.97,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+501,Moustillon,oshawott,5,Eau,,55,55,45,63,45,45,308,Spontané,1.33,Silencieux,1.31,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+504,Ratentif,patrat,5,Normal,,45,55,39,35,39,42,255,Solitaire,1.01,Courageux,0.70,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+506,Ponchiot,lillipup,5,Normal,,45,60,45,25,45,55,275,Enjoué,1.99,Espiègle,1.30,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+509,Chacripan,purrloin,5,Ténèbres,,41,50,37,50,37,66,281,Pressé,1.80,Naïf,1.75,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+511,Feuillajou,pansage,5,Plante,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,20,301,,oui
+513,Flamajou,pansear,5,Feu,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,20,301,,oui
+515,Flotajou,panpour,5,Eau,,50,53,48,53,48,64,316,Équilibré,0.94,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,190,20,301,,oui
+517,Munna,munna,5,Psy,,76,25,45,67,55,24,292,Silencieux,3.29,Calme,2.66,♂ 50 % / ♀ 50 %,oui,oui,190,10,301,,oui
+519,Poichigeon,pidove,5,Normal,Vol,50,55,50,36,30,43,264,Équilibré,1.00,,,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+522,Zébibron,blitzle,5,Électrik,,45,60,32,50,32,76,295,Naïf,2.61,Pressé,2.59,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+524,Nodulithe,roggenrola,5,Roche,,55,75,85,25,25,15,280,Relax,4.43,Espiègle,4.04,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+527,Chovsourir,woobat,5,Psy,Vol,65,45,43,55,43,72,323,Timide,1.75,Pressé,1.67,♂ 50 % / ♀ 50 %,oui,oui,190,15,301,,oui
+529,Rototaupe,drilbur,5,Sol,,60,85,40,30,45,68,328,Solitaire,2.44,Enjoué,2.13,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+532,Charpenti,timburr,5,Combat,,75,80,55,25,35,35,305,Courageux,2.70,Espiègle,1.97,♂ 75 % / ♀ 25 %,oui,oui,180,20,310,,oui
+535,Tritonde,tympole,5,Eau,,50,50,40,50,40,64,294,Pressé,1.48,Naïf,1.41,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+540,Larveyette,sewaddle,5,Insecte,Plante,45,53,70,40,60,42,310,Espiègle,1.60,Relax,1.45,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+543,Venipatte,venipede,5,Insecte,Poison,30,45,59,30,39,57,260,Espiègle,1.85,Enjoué,1.72,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+546,Doudouvet,cottonee,5,Plante,Fée,40,27,60,37,50,66,280,Timide,2.67,Audacieux,2.33,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+548,Chlorobule,petilil,5,Plante,,45,35,50,70,50,30,280,Silencieux,2.85,Spontané,1.57,♀ uniquement,non,oui,190,20,301,,oui
+551,Mascaïman,sandile,5,Sol,Ténèbres,50,72,35,35,35,65,292,Solitaire,2.20,Pressé,1.86,♂ 50 % / ♀ 50 %,oui,oui,180,20,310,,oui
+554,Darumarond,darumaka,5,Feu,,70,90,45,15,45,50,315,Solitaire,2.70,Enjoué,2.35,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+557,Crabicoque,dwebble,5,Insecte,Roche,50,65,85,35,35,55,325,Espiègle,2.71,Relax,1.57,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+559,Baggiguane,scraggy,5,Ténèbres,Combat,50,75,70,35,70,48,348,Espiègle,1.75,Effronté,1.23,♂ 50 % / ♀ 50 %,oui,oui,180,15,310,,oui
+562,Tutafeh,yamask,5,Spectre,,38,30,85,55,65,30,303,Audacieux,3.40,Relax,2.93,♂ 50 % / ♀ 50 %,oui,oui,190,25,301,,oui
+564,Carapagos,tirtouga,5,Eau,Roche,54,78,103,53,45,22,355,Relax,3.80,Courageux,2.37,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+566,Arkéapti,archen,5,Roche,Vol,55,112,45,74,45,70,401,Solitaire,2.83,Courageux,1.64,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+568,Miamiasme,trubbish,5,Poison,,50,50,62,40,62,65,329,Enjoué,1.29,Espiègle,1.10,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+570,Zorua,zorua,5,Ténèbres,,40,65,40,80,40,65,330,Spontané,2.51,Pressé,1.36,♂ 87.5 % / ♀ 12.5 %,oui,oui,75,25,480,,oui
+572,Chinchidou,minccino,5,Normal,,55,50,40,40,40,75,300,Pressé,2.09,Naïf,2.01,♂ 25 % / ♀ 75 %,oui,oui,255,15,260,,oui
+574,Scrutella,gothita,5,Psy,,45,30,50,55,65,45,290,Calme,2.74,Audacieux,1.47,♂ 25 % / ♀ 75 %,oui,oui,200,20,294,,oui
+577,Nucléos,solosis,5,Psy,,45,30,40,105,50,20,290,Silencieux,5.78,Spontané,4.02,♂ 50 % / ♀ 50 %,oui,oui,200,20,294,,oui
+580,Couaneton,ducklett,5,Eau,Vol,62,44,50,44,50,55,305,Équilibré,0.93,,,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+582,Sorbébé,vanillite,5,Glace,,36,50,50,65,60,44,305,Silencieux,1.38,Calme,0.99,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+585,Vivaldaim,deerling,5,Normal,Plante,60,60,50,40,50,75,335,Enjoué,1.80,Pressé,1.35,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+588,Carabing,karrablast,5,Insecte,,50,75,45,40,45,60,315,Solitaire,1.58,Enjoué,1.07,♂ 50 % / ♀ 50 %,oui,oui,200,15,294,,oui
+590,Trompignon,foongus,5,Plante,Poison,69,55,45,55,55,15,294,Silencieux,2.74,Effronté,2.67,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+592,Viskuse,frillish,5,Eau,Spectre,55,40,50,65,85,40,335,Calme,3.10,Effronté,2.70,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+595,Statitik,joltik,5,Insecte,Électrik,50,47,50,57,50,65,319,Timide,1.24,Pressé,0.87,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+597,Grindur,ferroseed,5,Plante,Acier,44,50,91,24,86,10,305,Effronté,4.57,Relax,4.37,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+599,Tic,klink,5,Acier,,40,55,70,45,60,30,300,Relax,2.11,Effronté,1.77,Asexué,oui,oui,130,20,364,,oui
+602,Anchwatt,tynamo,5,Électrik,,35,55,40,45,40,60,275,Pressé,1.27,Naïf,1.19,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+605,Lewsor,elgyem,5,Psy,,55,55,55,85,55,30,335,Silencieux,3.23,Spontané,1.96,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+607,Funécire,litwick,5,Spectre,Feu,50,30,55,65,55,20,275,Silencieux,3.22,Effronté,2.37,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+610,Coupenotte,axew,5,Dragon,,46,87,60,30,40,57,320,Espiègle,1.64,Enjoué,1.55,♂ 50 % / ♀ 50 %,oui,oui,75,40,480,,oui
+613,Polarhume,cubchoo,5,Glace,,55,70,40,60,40,40,305,Solitaire,1.68,Courageux,1.53,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+616,Escargaume,shelmet,5,Insecte,,50,40,85,40,65,25,305,Relax,3.32,Audacieux,2.90,♂ 50 % / ♀ 50 %,oui,oui,200,15,294,,oui
+619,Kungfouine,mienfoo,5,Combat,,45,85,50,55,50,65,350,Solitaire,1.60,Pressé,0.82,♂ 50 % / ♀ 50 %,oui,oui,180,25,310,,oui
+622,Gringolem,golett,5,Sol,Spectre,59,74,50,35,50,35,303,Courageux,2.12,Solitaire,1.37,Asexué,oui,oui,190,25,301,,oui
+624,Scalpion,pawniard,5,Ténèbres,Acier,45,85,70,40,40,60,340,Espiègle,1.46,Naïf,1.11,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+627,Furaiglon,rufflet,5,Normal,Vol,70,83,50,37,50,60,350,Solitaire,1.66,Enjoué,1.24,♂ uniquement,oui,non,190,20,301,,oui
+629,Vostourno,vullaby,5,Ténèbres,Vol,70,55,75,45,65,60,370,Espiègle,1.40,Audacieux,1.21,♀ uniquement,non,oui,190,20,301,,oui
+633,Solochi,deino,5,Ténèbres,Dragon,52,65,50,45,50,38,300,Courageux,1.34,Solitaire,0.77,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+636,Pyronille,larvesta,5,Insecte,Feu,55,85,55,50,55,60,360,Solitaire,1.35,Courageux,1.01,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+650,Marisson,chespin,6,Plante,,56,61,65,48,45,38,313,Relax,1.42,Courageux,1.02,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+653,Feunnec,fennekin,6,Feu,,40,45,40,62,60,60,307,Calme,1.29,Pressé,1.19,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+656,Grenousse,froakie,6,Eau,,41,56,40,62,44,71,314,Pressé,1.72,Naïf,1.43,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+659,Sapereau,bunnelby,6,Normal,,38,36,38,32,36,57,237,Timide,1.75,Enjoué,1.71,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+661,Passerouge,fletchling,6,Normal,Vol,45,50,43,40,38,62,278,Naïf,1.47,Enjoué,1.24,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+664,Lépidonille,scatterbug,6,Insecte,,38,35,40,27,25,35,200,Espiègle,1.06,Naïf,0.95,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+667,Hélionceau,litleo,6,Feu,Normal,62,50,58,73,54,72,369,Timide,1.33,Spontané,1.17,♂ 12.5 % / ♀ 87.5 %,oui,oui,220,20,280,,oui
+669,Flabébé,flabebe,6,Fée,,44,38,39,61,79,42,303,Calme,3.07,Effronté,2.46,♀ uniquement,non,oui,225,20,277,,oui
+672,Cabriolaine,skiddo,6,Plante,,66,65,48,62,57,52,350,Équilibré,0.74,,,♂ 50 % / ♀ 50 %,oui,oui,200,20,294,,oui
+674,Pandespiègle,pancham,6,Combat,,67,82,62,46,48,43,348,Courageux,1.81,Solitaire,0.95,♂ 50 % / ♀ 50 %,oui,oui,220,25,280,,oui
+677,Psystigri,espurr,6,Psy,,62,48,54,63,60,68,355,Timide,1.28,Calme,1.01,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+679,Monorpale,honedge,6,Acier,Spectre,45,80,100,35,37,28,325,Relax,3.66,Espiègle,3.48,♂ 50 % / ♀ 50 %,oui,oui,180,20,310,,oui
+682,Fluvetin,spritzee,6,Fée,,78,52,60,63,65,23,341,Effronté,2.44,Silencieux,2.37,♂ 50 % / ♀ 50 %,oui,oui,200,20,294,,oui
+684,Sucroquin,swirlix,6,Fée,,62,48,66,59,57,49,341,Audacieux,1.19,Calme,0.87,♂ 50 % / ♀ 50 %,oui,oui,200,20,294,,oui
+686,Sepiatop,inkay,6,Ténèbres,Psy,53,54,53,37,46,45,288,Équilibré,0.90,,,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+688,Opermine,binacle,6,Roche,Eau,42,52,67,39,56,50,306,Espiègle,1.50,Audacieux,1.06,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+690,Venalgue,skrelp,6,Poison,Eau,50,60,60,60,60,30,320,Silencieux,1.74,Effronté,1.68,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+692,Flingouste,clauncher,6,Eau,,50,53,62,58,63,44,330,Effronté,1.10,Calme,0.97,♂ 50 % / ♀ 50 %,oui,oui,225,15,277,,oui
+694,Galvaran,helioptile,6,Électrik,Normal,44,38,33,61,43,70,289,Pressé,2.25,Timide,2.15,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+696,Ptyranidur,tyrunt,6,Roche,Dragon,58,89,77,45,45,48,362,Courageux,1.76,Espiègle,1.49,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+698,Amagara,amaura,6,Roche,Glace,77,59,50,67,63,46,362,Silencieux,1.29,Effronté,0.98,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,30,619,,oui
+704,Mucuscule,goomy,6,Dragon,,45,50,35,55,75,40,300,Effronté,2.34,Calme,2.10,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+708,Brocélôme,phantump,6,Spectre,Plante,43,70,48,50,60,38,309,Courageux,1.49,Effronté,1.31,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+710,Pitrouille,pumpkaboo,6,Spectre,Plante,49,66,70,44,55,51,335,Espiègle,1.26,Relax,0.89,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+712,Grelaçon,bergmite,6,Glace,,55,69,85,32,35,28,304,Relax,3.25,Espiègle,3.18,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+714,Sonistrelle,noibat,6,Vol,Dragon,40,30,35,45,40,55,245,Timide,2.05,Pressé,1.46,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+722,Brindibou,rowlet,7,Plante,Vol,68,55,55,50,50,42,320,Équilibré,0.64,,,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,15,619,,oui
+725,Flamiaou,litten,7,Feu,,45,65,40,60,40,70,320,Pressé,1.66,Naïf,1.63,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,15,619,,oui
+728,Otaquin,popplio,7,Eau,,50,54,54,66,56,40,320,Silencieux,1.63,Effronté,0.91,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,15,619,,oui
+731,Picassaut,pikipek,7,Normal,Vol,35,75,30,30,30,65,265,Solitaire,2.86,Naïf,2.28,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+734,Manglouton,yungoos,7,Normal,,48,70,30,30,30,45,253,Solitaire,2.86,Courageux,1.69,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+736,Larvibule,grubbin,7,Insecte,,47,62,45,55,45,46,300,Équilibré,0.86,,,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+739,Crabagarre,crabrawler,7,Combat,,47,82,57,42,47,63,338,Solitaire,1.17,Enjoué,1.05,♂ 50 % / ♀ 50 %,oui,oui,225,20,277,,oui
+742,Bombydou,cutiefly,7,Insecte,Fée,40,45,40,55,40,84,304,Pressé,2.43,Naïf,2.38,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+744,Rocabot,rockruff,7,Roche,,45,65,40,30,40,60,280,Enjoué,1.87,Solitaire,1.48,♂ 50 % / ♀ 50 %,oui,oui,190,15,301,,oui
+747,Vorastérie,mareanie,7,Poison,Eau,50,53,62,43,52,45,305,Équilibré,0.97,,,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+749,Tiboudet,mudbray,7,Sol,,70,100,70,45,55,45,385,Courageux,2.35,Solitaire,1.33,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+751,Araqua,dewpider,7,Eau,Insecte,38,40,52,40,72,27,269,Effronté,3.19,Calme,2.77,♂ 50 % / ♀ 50 %,oui,oui,200,15,294,,oui
+753,Mimantis,fomantis,7,Plante,,40,55,35,50,35,35,250,Spontané,1.34,Solitaire,1.30,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+755,Spododo,morelull,7,Plante,Fée,40,35,55,65,75,15,285,Effronté,3.85,Silencieux,3.18,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+757,Tritox,salandit,7,Poison,Feu,48,44,40,71,40,77,320,Spontané,2.09,Pressé,2.02,♂ 87.5 % / ♀ 12.5 %,oui,oui,120,20,379,,oui
+759,Nounourson,stufful,7,Normal,Combat,70,75,50,45,50,50,340,Solitaire,1.27,Courageux,1.15,♂ 50 % / ♀ 50 %,oui,oui,140,15,351,,oui
+761,Croquine,bounsweet,7,Plante,,42,30,38,30,38,32,210,Calme,1.16,Audacieux,0.93,♀ uniquement,non,oui,235,20,271,,oui
+767,Sovkipou,wimpod,7,Insecte,Eau,25,35,40,20,30,80,230,Enjoué,4.23,Naïf,3.45,♂ 50 % / ♀ 50 %,oui,oui,90,20,438,,oui
+769,Bacabouh,sandygast,7,Spectre,Sol,55,55,80,70,45,15,320,Relax,3.40,Silencieux,3.22,♂ 50 % / ♀ 50 %,oui,oui,140,15,351,,oui
+772,Type:0,type-null,7,Normal,,95,95,95,95,95,59,534,Silencieux,1.33,Effronté,1.26,Asexué,oui,oui,3,120,2398,Légendaire,oui
+782,Bébécaille,jangmo-o,7,Dragon,,45,55,65,45,45,45,300,Relax,1.07,Espiègle,1.01,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+789,Cosmog,cosmog,7,Psy,,43,29,31,29,31,37,200,Timide,1.00,Pressé,0.61,Asexué,oui,oui,45,120,619,Légendaire,oui
+808,Meltan,meltan,7,Acier,,46,65,65,55,35,34,300,Relax,1.66,Courageux,1.50,Asexué,oui,oui,3,120,2398,Fabuleux,oui
+810,Ouistempo,grookey,8,Plante,,50,65,50,40,40,65,310,Naïf,1.42,Enjoué,1.34,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+813,Flambino,scorbunny,8,Feu,,50,71,40,40,40,69,310,Pressé,1.68,Solitaire,1.67,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+816,Larméléon,sobble,8,Eau,,50,40,40,70,40,70,310,Spontané,2.11,Timide,1.94,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+819,Rongourmand,skwovet,8,Normal,,70,55,55,35,35,25,275,Relax,2.01,Courageux,1.86,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+821,Minisange,rookidee,8,Vol,,38,47,35,33,35,57,245,Enjoué,1.58,Pressé,1.58,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+824,Larvadar,blipbug,8,Insecte,,25,20,20,25,45,45,180,Calme,3.09,Timide,2.62,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+827,Goupilou,nickit,8,Ténèbres,,40,28,28,47,52,50,245,Calme,2.31,Timide,1.87,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+829,Tournicoton,gossifleur,8,Plante,,40,40,60,40,60,10,250,Effronté,3.67,Relax,3.28,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+831,Moumouton,wooloo,8,Normal,,42,40,55,40,45,48,270,Audacieux,1.21,Espiègle,0.82,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+833,Khélocrok,chewtle,8,Eau,,50,64,50,38,38,44,284,Courageux,1.04,Solitaire,0.76,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+835,Voltoutou,yamper,8,Électrik,,59,45,50,40,50,26,270,Effronté,1.78,Relax,1.51,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+837,Charbi,rolycoly,8,Roche,,30,40,50,40,50,30,240,Effronté,1.53,Relax,1.26,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+840,Verpom,applin,8,Plante,Dragon,40,40,80,40,40,20,260,Relax,3.88,Audacieux,2.97,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+843,Dunaja,silicobra,8,Sol,,52,57,75,35,50,46,315,Espiègle,2.24,Relax,1.55,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+846,Embrochet,arrokuda,8,Eau,,41,63,40,40,30,66,280,Naïf,2.28,Pressé,1.62,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+848,Toxizap,toxel,8,Électrik,Poison,40,38,35,54,35,40,242,Spontané,1.73,Silencieux,1.36,♂ 50 % / ♀ 50 %,oui,oui,75,25,480,Bébé,oui
+850,Grillepattes,sizzlipede,8,Feu,Insecte,50,65,45,50,50,45,305,Solitaire,1.04,Courageux,0.91,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+852,Poulpaf,clobbopus,8,Combat,,50,68,60,50,50,32,310,Courageux,1.73,Relax,1.42,♂ 50 % / ♀ 50 %,oui,oui,180,25,310,,oui
+854,Théffroi,sinistea,8,Spectre,,40,45,45,74,54,50,308,Silencieux,1.67,Spontané,1.38,Asexué,oui,oui,120,20,379,,oui
+856,Bibichut,hatenna,8,Psy,,42,30,45,56,53,39,265,Calme,2.06,Silencieux,1.39,♀ uniquement,non,oui,235,20,271,,oui
+859,Grimalin,impidimp,8,Ténèbres,Fée,45,45,30,55,40,50,265,Pressé,1.43,Spontané,1.28,♂ uniquement,oui,non,255,20,260,,oui
+868,Crèmy,milcery,8,Fée,,45,40,40,50,61,34,270,Effronté,2.01,Calme,1.97,♀ uniquement,non,oui,200,20,294,,oui
+872,Frissonille,snom,8,Glace,Insecte,30,25,35,45,30,20,185,Silencieux,2.70,Spontané,1.78,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+878,Charibari,cufant,8,Acier,,72,80,49,40,49,40,330,Courageux,2.07,Solitaire,1.70,♂ 50 % / ♀ 50 %,oui,oui,190,25,301,,oui
+884,Duralugon,duraludon,8,Acier,Dragon,70,95,115,120,50,85,535,Spontané,2.74,Silencieux,1.40,♂ 50 % / ♀ 50 %,oui,oui,45,30,619,,oui
+885,Fantyrm,dreepy,8,Dragon,Spectre,28,60,30,40,30,82,270,Naïf,3.15,Pressé,3.13,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+891,Wushours,kubfu,8,Combat,,60,90,60,53,50,72,385,Solitaire,1.26,Naïf,1.03,♂ 87.5 % / ♀ 12.5 %,oui,oui,3,120,2398,Légendaire,oui
+906,Poussacha,sprigatito,9,Plante,,40,61,54,45,45,65,310,Naïf,1.07,Enjoué,0.99,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+909,Chochodile,fuecoco,9,Feu,,67,45,59,63,40,36,310,Silencieux,1.89,Spontané,1.74,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+912,Coiffeton,quaxly,9,Eau,,55,65,45,50,45,50,310,Solitaire,1.04,Courageux,0.64,♂ 87.5 % / ♀ 12.5 %,oui,oui,45,20,619,,oui
+915,Gourmelet,lechonk,9,Normal,,54,45,40,35,45,35,254,Équilibré,0.86,,,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+917,Tissenboule,tarountula,9,Insecte,,35,41,45,29,40,20,210,Relax,1.94,Effronté,1.75,♂ 50 % / ♀ 50 %,oui,oui,255,15,260,,oui
+919,Lilliterelle,nymble,9,Insecte,,33,46,40,21,25,45,210,Enjoué,2.02,Naïf,1.70,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+921,Pohm,pawmi,9,Électrik,,45,50,20,40,25,60,240,Pressé,3.03,Naïf,2.66,♂ 50 % / ♀ 50 %,oui,oui,190,15,301,,oui
+924,Compagnol,tandemaus,9,Normal,,50,50,45,40,45,75,305,Enjoué,1.88,Pressé,1.72,Asexué,oui,oui,150,10,339,,oui
+926,Pâtachiot,fidough,9,Fée,,37,55,70,30,55,65,312,Espiègle,2.19,Enjoué,1.94,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+928,Olivini,smoliv,9,Plante,Normal,41,35,45,58,51,30,260,Silencieux,2.14,Calme,1.58,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+932,Selutin,nacli,9,Roche,,55,55,75,35,35,25,280,Relax,3.15,Espiègle,2.58,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+935,Charbambin,charcadet,9,Feu,,40,50,40,50,40,35,255,Silencieux,1.23,Spontané,0.89,♂ 50 % / ♀ 50 %,oui,oui,90,35,438,,oui
+938,Têtampoule,tadbulb,9,Électrik,,61,31,41,59,35,45,272,Spontané,2.08,Silencieux,1.37,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+940,Zapétrel,wattrel,9,Électrik,Vol,40,40,35,55,40,70,280,Pressé,2.16,Timide,2.04,♂ 50 % / ♀ 50 %,oui,oui,180,20,310,,oui
+942,Grondogue,maschiff,9,Ténèbres,,60,78,60,40,51,51,340,Courageux,1.20,Espiègle,0.99,♂ 50 % / ♀ 50 %,oui,oui,150,20,339,,oui
+944,Gribouraigne,shroodle,9,Poison,Normal,40,65,35,40,35,75,290,Pressé,2.36,Naïf,2.34,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+946,Virovent,bramblin,9,Plante,Spectre,40,65,30,45,35,60,275,Solitaire,2.12,Pressé,1.94,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+948,Terracool,toedscool,9,Sol,Plante,40,40,35,50,100,70,335,Calme,3.85,Effronté,2.05,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+951,Pimito,capsakid,9,Plante,,50,62,40,62,40,50,304,Spontané,1.60,Solitaire,1.16,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+953,Léboulérou,rellor,9,Insecte,,41,50,60,31,58,30,270,Effronté,1.96,Espiègle,1.85,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+955,Flotillon,flittle,9,Psy,,30,35,30,55,30,75,255,Naïf,2.91,Pressé,2.91,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+957,Forgerette,tinkatink,9,Fée,Acier,50,45,45,35,64,58,297,Calme,1.69,Enjoué,1.35,♀ uniquement,non,oui,190,20,301,,oui
+960,Taupikeau,wiglett,9,Eau,,10,55,25,35,25,95,245,Naïf,4.35,Pressé,4.28,♂ 50 % / ♀ 50 %,oui,oui,255,20,260,,oui
+963,Dofin,finizen,9,Eau,,70,45,40,45,40,75,315,Pressé,2.09,Naïf,2.01,♂ 50 % / ♀ 50 %,oui,oui,200,40,294,,oui
+965,Vrombi,varoom,9,Acier,Poison,45,70,63,30,45,47,300,Espiègle,1.93,Courageux,1.11,♂ 50 % / ♀ 50 %,oui,oui,190,20,301,,oui
+969,Germéclat,glimmet,9,Roche,Poison,48,35,42,105,60,60,350,Silencieux,2.77,Spontané,2.69,♂ 50 % / ♀ 50 %,oui,oui,70,30,496,,oui
+971,Toutombe,greavard,9,Spectre,,50,61,60,30,55,34,290,Espiègle,1.84,Relax,1.46,♂ 50 % / ♀ 50 %,oui,oui,120,20,379,,oui
+974,Piétacé,cetoddle,9,Glace,,108,68,45,30,40,43,334,Courageux,1.45,Solitaire,1.42,♂ 50 % / ♀ 50 %,oui,oui,150,25,339,,oui
+996,Frigodo,frigibax,9,Dragon,Glace,65,75,45,35,45,55,320,Solitaire,1.66,Enjoué,1.17,♂ 50 % / ♀ 50 %,oui,oui,45,40,619,,oui
+999,Mordudor,gimmighoul,9,Spectre,,45,30,70,75,70,10,300,Silencieux,3.98,Effronté,3.58,Asexué,oui,oui,45,50,619,,oui
+1012,Poltchageist,poltchageist,9,Plante,Spectre,40,45,45,74,54,50,308,Silencieux,1.67,Spontané,1.38,Asexué,oui,oui,120,50,379,,oui
