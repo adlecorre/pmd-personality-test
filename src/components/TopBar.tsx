@@ -1,3 +1,6 @@
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faVolumeHigh, faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
 import { useSound } from '../audio/SoundContext.tsx';
 import { useI18n } from '../i18n/I18nContext.tsx';
@@ -30,12 +33,14 @@ export function TopBar({ children, actions }: TopBarProps) {
         </ToolbarButton>
         <ToolbarButton
           pressed={enabled}
+          icon={enabled ? faVolumeHigh : faVolumeXmark}
+          text="hidden"
+          hint={enabled ? t.soundOn : t.soundOff}
           onClick={() => {
             setEnabled(!enabled);
           }}
-          label={t.sound}
         >
-          {enabled ? t.soundOn : t.soundOff}
+          {t.sound}
         </ToolbarButton>
       </div>
     </header>
@@ -43,7 +48,8 @@ export function TopBar({ children, actions }: TopBarProps) {
 }
 
 interface ToolbarButtonProps {
-  children: ReactNode;
+  /** The button's text, and its accessible name unless `label` is given. */
+  children: string;
   onClick: () => void;
   /** Toggle buttons expose their state; plain buttons leave it undefined. */
   pressed?: boolean;
@@ -51,9 +57,24 @@ interface ToolbarButtonProps {
   label?: string;
   /** Language of the label, when it differs from the page's. */
   lang?: string;
+  icon?: IconDefinition;
+  /** With an icon, the text can be kept for screen readers only, always or on narrow screens. */
+  text?: 'visible' | 'narrow-hidden' | 'hidden';
+  /** Tooltip. Defaults to the text when the text is not shown. */
+  hint?: string;
 }
 
-export function ToolbarButton({ children, onClick, pressed, label, lang }: ToolbarButtonProps) {
+export function ToolbarButton({
+  children,
+  onClick,
+  pressed,
+  label,
+  lang,
+  icon,
+  text = 'visible',
+  hint,
+}: ToolbarButtonProps) {
+  const textClass = { visible: undefined, 'narrow-hidden': styles.narrowHidden, hidden: 'sr-only' };
   return (
     <button
       type="button"
@@ -62,9 +83,11 @@ export function ToolbarButton({ children, onClick, pressed, label, lang }: Toolb
       aria-pressed={pressed}
       aria-label={label}
       lang={lang}
+      title={hint ?? (text === 'visible' ? undefined : children)}
       data-pressed={pressed}
     >
-      {children}
+      {icon && <FontAwesomeIcon icon={icon} className={styles.icon} />}
+      <span className={textClass[text]}>{children}</span>
     </button>
   );
 }

@@ -1,3 +1,4 @@
+import { faEye, faEyeSlash, faHouse, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from 'motion/react';
 import { STORAGE_KEYS } from '../app-config.ts';
 import { GameBadges } from '../components/GameBadge.tsx';
@@ -43,17 +44,22 @@ export function QuizScreen({ state, onAnswer, onGender, onRestart, onHome }: Qui
           <>
             {question && (
               <ToolbarButton
-                pressed={showBadges}
-                label={t.tagsLabel}
+                icon={showBadges ? faEyeSlash : faEye}
+                text="narrow-hidden"
+                hint={t.gamesHint}
                 onClick={() => {
                   setShowBadges(!showBadges);
                 }}
               >
-                {t.tags}
+                {showBadges ? t.hideGames : t.showGames}
               </ToolbarButton>
             )}
-            <ToolbarButton onClick={onRestart}>{t.restart}</ToolbarButton>
-            <ToolbarButton onClick={onHome}>{t.home}</ToolbarButton>
+            <ToolbarButton icon={faRotateLeft} text="narrow-hidden" onClick={onRestart}>
+              {t.restart}
+            </ToolbarButton>
+            <ToolbarButton icon={faHouse} text="narrow-hidden" onClick={onHome}>
+              {t.home}
+            </ToolbarButton>
           </>
         }
       >

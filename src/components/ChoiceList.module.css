@@ -37,11 +37,11 @@
   visibility: hidden;
 }
 
-.choice[aria-checked='true'] {
+.choice[data-selected='true'] {
   background: rgb(255 255 255 / 8%);
 }
 
-.choice[aria-checked='true'] .cursor {
+.choice[data-selected='true'] .cursor {
   visibility: visible;
   animation: nudge 0.7s steps(2, jump-none) infinite;
 }

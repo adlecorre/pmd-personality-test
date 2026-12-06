@@ -18,8 +18,10 @@ export interface Messages {
   /** Visible text of the language switch: the language it switches to. */
   switchLanguage: string;
   switchLanguageLabel: string;
-  tags: string;
-  tagsLabel: string;
+  /** Toggle for the game chips: an action, named after what it will do. */
+  showGames: string;
+  hideGames: string;
+  gamesHint: string;
   restart: string;
   home: string;
   progress: string;
@@ -49,6 +51,9 @@ export interface Messages {
   creditsFont: string;
   creditsQuestions: string;
   creditsPortraits: string;
+  creditsIcons: string;
+  credits: string;
+  actions: string;
 }
 
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
@@ -68,8 +73,9 @@ const en: Messages = {
   soundOff: 'Sound off',
   switchLanguage: 'FR',
   switchLanguageLabel: 'Passer en français',
-  tags: 'Tags',
-  tagsLabel: 'Show the game each question comes from',
+  showGames: 'Show game',
+  hideGames: 'Hide game',
+  gamesHint: 'Which game each question comes from',
   restart: 'Restart',
   home: 'Home',
   progress: 'Progress',
@@ -111,6 +117,9 @@ const en: Messages = {
     'Questions from the Pokémon Mystery Dungeon games, via the Pokémon Wiki (English) and Pokébip (French).',
   creditsPortraits:
     'Portraits: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Original art by Spike Chunsoft, with contributions by Emboarger, Emmuffin and Fearless-Quit.',
+  creditsIcons: 'Icons: Font Awesome Free, CC BY 4.0.',
+  credits: 'Credits & legal',
+  actions: 'What next?',
 };
 
 const fr: Messages = {
@@ -128,8 +137,9 @@ const fr: Messages = {
   soundOff: 'Son coupé',
   switchLanguage: 'EN',
   switchLanguageLabel: 'Switch to English',
-  tags: 'Origine',
-  tagsLabel: 'Afficher le jeu d’origine de chaque question',
+  showGames: 'Afficher le jeu',
+  hideGames: 'Masquer le jeu',
+  gamesHint: 'Le jeu dont vient chaque question',
   restart: 'Recommencer',
   home: 'Accueil',
   progress: 'Progression',
@@ -171,6 +181,9 @@ const fr: Messages = {
   creditsQuestions:
     'Questions issues des jeux Pokémon Donjon Mystère, via Pokébip (français) et le Pokémon Wiki (anglais).',
   creditsPortraits: `Portraits${NB}: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Dessins originaux de Spike Chunsoft, avec des contributions d’Emboarger, Emmuffin et Fearless-Quit.`,
+  creditsIcons: `Icônes${NB}: Font Awesome Free, CC BY 4.0.`,
+  credits: 'Crédits et mentions légales',
+  actions: `Et maintenant${NB}?`,
 };
 
 export const MESSAGES: Readonly<Record<Locale, Messages>> = { en, fr };

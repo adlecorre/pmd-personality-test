@@ -4,13 +4,9 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App.tsx';
 
-/** Turns the reveal's pages with Enter until the action buttons show up. */
+/** Turns the reveal's pages with Enter until the action menu shows up. */
 async function readReveal(user: ReturnType<typeof userEvent.setup>) {
-  for (
-    let i = 0;
-    i < 10 && !screen.queryByRole('button', { name: /play again|take the test/i });
-    i++
-  ) {
+  for (let i = 0; i < 10 && !screen.queryByRole('menu'); i++) {
     await user.keyboard('{Enter}');
   }
 }
@@ -47,7 +43,33 @@ describe('App', () => {
     expect(screen.getByRole('status', { name: '' })).toHaveTextContent(/Result: \w+ nature/);
     expect(window.location.search).toMatch(/^\?r=[A-Za-z]+-male$/);
     await readReveal(user);
-    expect(screen.getByRole('button', { name: 'Score details' })).toBeInTheDocument();
+    const menu = within(screen.getByRole('menu', { name: 'What next?' }));
+    expect(menu.getByRole('menuitem', { name: 'Score details' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(menu.getByRole('menuitem', { name: 'Back' })).toHaveFocus();
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}'); // Play again
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('names the game of each question and can hide it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.keyboard('{Enter}');
+    expect(screen.getByText(/^From /)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Hide game' }));
+    expect(screen.queryByText(/^From /)).not.toBeInTheDocument();
+    expect(window.localStorage.getItem('pmd-test.game-badge')).toBe('false');
+    expect(screen.getByRole('button', { name: 'Show game' })).toBeInTheDocument();
+  });
+
+  it('keeps the credits folded until asked', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const credits = screen.getByText('Credits & legal');
+    expect(screen.getByText(/CC BY-NC 4\.0/)).not.toBeVisible();
+    await user.click(credits);
+    expect(screen.getByText(/CC BY-NC 4\.0/)).toBeVisible();
   });
 
   it('opens a shared result straight on the reveal', async () => {
@@ -57,8 +79,8 @@ describe('App', () => {
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Result: Quiet nature.');
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('You will be a Chikorita!');
     await readReveal(user);
-    expect(screen.getByRole('button', { name: 'Take the test' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Score details' })).not.toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Take the test' })).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: 'Score details' })).not.toBeInTheDocument();
   });
 
   it('switches to French and remembers it', async () => {

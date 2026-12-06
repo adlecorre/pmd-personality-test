@@ -6,16 +6,28 @@ interface ChoiceListProps {
   choices: readonly string[];
   onConfirm: (index: number) => void;
   /** Id of the element naming the group (the question). */
-  labelledBy: string;
+  labelledBy?: string;
+  /** Accessible name, when no element names the group. */
+  label?: string;
   /** False while the question is still being typed: choices are shown but inert. */
   active: boolean;
+  /** An answer to pick (radio group, the default) or a list of commands (menu). */
+  kind?: 'radiogroup' | 'menu';
 }
 
 /**
- * Answer menu with a triangular cursor. Arrow keys move the cursor, Enter or Space
- * confirms; a click or tap confirms directly. Exposed as a radio group.
+ * Menu with a triangular cursor, as in the games. Arrow keys move the cursor, Enter or
+ * Space confirms; a click or tap confirms directly. Exposed as a radio group for answers,
+ * or as a menu for commands.
  */
-export function ChoiceList({ choices, onConfirm, labelledBy, active }: ChoiceListProps) {
+export function ChoiceList({
+  choices,
+  onConfirm,
+  labelledBy,
+  label,
+  active,
+  kind = 'radiogroup',
+}: ChoiceListProps) {
   const [selected, setSelected] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const { playSfx } = useSound();
@@ -66,8 +78,9 @@ export function ChoiceList({ choices, onConfirm, labelledBy, active }: ChoiceLis
 
   return (
     <div
-      role="radiogroup"
+      role={kind}
       aria-labelledby={labelledBy}
+      aria-label={label}
       className={styles.list}
       data-active={active}
       onKeyDown={onKeyDown}
@@ -79,8 +92,9 @@ export function ChoiceList({ choices, onConfirm, labelledBy, active }: ChoiceLis
             refs.current[index] = el;
           }}
           type="button"
-          role="radio"
-          aria-checked={index === selected}
+          role={kind === 'menu' ? 'menuitem' : 'radio'}
+          aria-checked={kind === 'menu' ? undefined : index === selected}
+          data-selected={index === selected}
           tabIndex={index === selected ? 0 : -1}
           aria-disabled={!active}
           className={styles.choice}

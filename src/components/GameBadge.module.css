@@ -1,10 +1,30 @@
+/* Each game gets the colours of its box art. White text keeps AA contrast on every stop. */
 .badge {
   display: inline-block;
-  padding: 0 8px;
+  padding: 0 10px;
   border-radius: 6px;
   border: 2px solid var(--dialog-border);
-  background: var(--dialog-border-inner);
-  color: var(--ink);
+  color: #fff;
   font-size: var(--text-sm);
   line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Red/Blue Rescue Team: the two versions side by side. */
+.badge[data-game='RBRT'] {
+  background: linear-gradient(115deg, #b91c1c 50%, #1e40af 50%);
+}
+
+/* Explorers of Time (blue) / Darkness (purple). */
+.badge[data-game='EoTD'] {
+  background: linear-gradient(115deg, #1d4ed8 50%, #7e22ce 50%);
+}
+
+/* Explorers of Sky. */
+.badge[data-game='EoS'] {
+  background: #0e7490;
+}
+
+.badge[data-game='EoTD+EoS'] {
+  background: linear-gradient(115deg, #1d4ed8 33%, #7e22ce 33% 66%, #0e7490 66%);
 }

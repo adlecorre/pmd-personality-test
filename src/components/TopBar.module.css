@@ -10,8 +10,13 @@
   display: flex;
   align-items: center;
   gap: var(--gap);
-  flex: 1;
+  /* The progress bar takes its own line rather than shrinking to nothing. */
+  flex: 1 1 180px;
   min-width: 0;
+}
+
+.main:empty {
+  flex-basis: 0;
 }
 
 .actions {
@@ -29,6 +34,11 @@
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  justify-content: center;
   min-height: 44px;
   padding: 4px 12px;
   border-radius: 10px;
@@ -45,4 +55,21 @@
 
 .button:hover {
   background: var(--night);
+}
+
+.icon {
+  font-size: 18px;
+}
+
+/* Icon only on narrow screens; the text stays for screen readers. */
+@media (max-width: 600px) {
+  .narrowHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

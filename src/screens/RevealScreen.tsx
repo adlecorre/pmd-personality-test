@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DialogBox } from '../components/DialogBox.tsx';
 import { Portrait } from '../components/Portrait.tsx';
-import { ToolbarButton, TopBar } from '../components/TopBar.tsx';
+import { ChoiceList } from '../components/ChoiceList.tsx';
+import { TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
 import type { QuizMode } from '../domain/config.ts';
 import type { QuizResult, Score } from '../domain/scoring.ts';
@@ -15,6 +16,7 @@ import type { Locale } from '../i18n/locale.ts';
 import type { Messages } from '../i18n/messages.ts';
 import { pokemonName } from '../i18n/names.ts';
 import { NATURE_TEXT } from '../i18n/natures-text.ts';
+import { Credits } from './Credits.tsx';
 import { ScoreChart } from './ScoreChart.tsx';
 import styles from './Screens.module.css';
 
@@ -56,7 +58,6 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   const { count, done, finish } = useTypewriter(plainText(segments), reduced);
   const lastPage = page === pages.length - 1;
   const finished = lastPage && done;
-  const firstAction = useRef<HTMLDivElement>(null);
 
   const advance = () => {
     if (!done) finish();
@@ -78,10 +79,6 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
     };
   }, [finished, done, finish, pages.length]);
 
-  useEffect(() => {
-    if (finished) firstAction.current?.querySelector('button')?.focus();
-  }, [finished]);
-
   const share = async () => {
     const url = urlWithResult(window.location.href, result);
     const text = t.shareText(nature, pokemon);
@@ -101,6 +98,36 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   };
 
   const fullText = pages.map(plainText).join(' ');
+
+  const actions: { label: string; run: () => void }[] = [
+    ...(score
+      ? [
+          {
+            label: view === 'scores' ? t.back : t.scoreDetails,
+            run: () => {
+              setView(view === 'scores' ? 'story' : 'scores');
+            },
+          },
+        ]
+      : []),
+    {
+      label: t.share,
+      run: () => {
+        void share();
+      },
+    },
+    ...(mode
+      ? [
+          {
+            label: t.playAgain,
+            run: () => {
+              onReplay(mode);
+            },
+          },
+          { label: t.changeMode, run: onHome },
+        ]
+      : [{ label: t.takeTest, run: onHome }]),
+  ];
 
   return (
     <>
@@ -133,59 +160,38 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
         )}
       </div>
 
-      {view === 'story' && (
-        <DialogBox
-          className={styles.revealDialog}
-          showNext={!finished}
-          onClick={finished ? undefined : advance}
-          aria-hidden="true"
-        >
-          <p>
-            <TypedText segments={segments} count={count} />
-          </p>
-        </DialogBox>
-      )}
-
-      {finished && (
-        <div className={styles.actions} ref={firstAction} data-keep-keys>
-          {score && (
-            <ToolbarButton
-              pressed={view === 'scores'}
-              label={t.scoreDetails}
-              onClick={() => {
-                setView(view === 'scores' ? 'story' : 'scores');
-              }}
-            >
-              {view === 'scores' ? t.back : t.scoreDetails}
-            </ToolbarButton>
-          )}
-          <ToolbarButton
-            onClick={() => {
-              void share();
-            }}
+      <div className={styles.revealPanel}>
+        {view === 'story' && (
+          <DialogBox
+            className={styles.revealDialog}
+            showNext={!finished}
+            onClick={finished ? undefined : advance}
+            aria-hidden="true"
           >
-            {t.share}
-          </ToolbarButton>
-          {mode ? (
-            <>
-              <ToolbarButton
-                onClick={() => {
-                  onReplay(mode);
-                }}
-              >
-                {t.playAgain}
-              </ToolbarButton>
-              <ToolbarButton onClick={onHome}>{t.changeMode}</ToolbarButton>
-            </>
-          ) : (
-            <ToolbarButton onClick={onHome}>{t.takeTest}</ToolbarButton>
-          )}
-          <span role="status" className={styles.shareStatus}>
-            {shareStatus === 'copied' && t.linkCopied}
-            {shareStatus === 'failed' && t.shareFailed}
-          </span>
-        </div>
-      )}
+            <p>
+              <TypedText segments={segments} count={count} />
+            </p>
+          </DialogBox>
+        )}
+        {finished && (
+          <DialogBox variant="menu" className={styles.revealMenu}>
+            <ChoiceList
+              kind="menu"
+              label={t.actions}
+              active
+              choices={actions.map((action) => action.label)}
+              onConfirm={(index) => {
+                actions[index]?.run();
+              }}
+            />
+            <p role="status" className={styles.shareStatus}>
+              {shareStatus === 'copied' && t.linkCopied}
+              {shareStatus === 'failed' && t.shareFailed}
+            </p>
+          </DialogBox>
+        )}
+      </div>
+      <Credits />
     </>
   );
 }

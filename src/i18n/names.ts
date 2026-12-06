@@ -83,3 +83,25 @@ export const GAME_NAMES: Readonly<Record<Locale, Readonly<Record<GameId, string>
     EoS: 'Explorateurs du Ciel',
   },
 };
+
+/**
+ * Short, readable game names for the chips. Questions shared by Explorers of
+ * Time/Darkness and its remake Explorers of Sky get a single chip, so that the
+ * corner of the dialog never needs two lines.
+ */
+export const GAME_CHIPS = {
+  en: {
+    RBRT: 'Rescue Team',
+    EoTD: 'Time & Darkness',
+    EoS: 'Explorers of Sky',
+    'EoTD+EoS': 'Time, Darkness & Sky',
+  },
+  fr: {
+    RBRT: 'Équipe de Secours',
+    EoTD: 'Temps & Ombre',
+    EoS: 'Explorateurs du Ciel',
+    'EoTD+EoS': 'Temps, Ombre & Ciel',
+  },
+} as const satisfies Readonly<Record<Locale, Readonly<Record<string, string>>>>;
+
+export type GameChipId = keyof (typeof GAME_CHIPS)['en'];
