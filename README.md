@@ -6,7 +6,21 @@ few questions, get one of 16 natures, and find out which Pokémon you would be.
 Built with Vite, React 19 and strict TypeScript. The quiz logic is a pure, seedable, tested domain layer
 that reproduces the reference Python engine game for game.
 
-> **Status:** playable locally, not deployed yet. See [Roadmap](#roadmap).
+**Play it:** https://adlecorre.github.io/pmd-personality-test/
+
+## Tech stack
+
+| Area          | Tools                                                                        |
+| ------------- | ---------------------------------------------------------------------------- |
+| Language      | TypeScript 6, strict mode (`noUncheckedIndexedAccess`, exact optional types) |
+| UI            | React 19, CSS Modules, Motion (animations), Font Awesome (icons)             |
+| Graphics      | WebGL fragment shader (procedural background)                                |
+| Audio         | Web Audio API (music fades, synthesised sound effects)                       |
+| Build         | Vite 8                                                                       |
+| Tests         | Vitest, Testing Library, jsdom; Python reference engine for parity           |
+| Code quality  | ESLint (typescript-eslint strict, React Hooks rules), Prettier               |
+| CI / hosting  | GitHub Actions, GitHub Pages                                                 |
+| Offline tools | Python (parity fixtures, French texts, web font), tsx (weight calibration)   |
 
 ## Features
 
@@ -124,7 +138,6 @@ Pokémon and Pokémon Mystery Dungeon are trademarks of their respective owners.
   [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md).
 - **Font**: PKMN Mystery Dungeon (Extended) by N0tHumqn, SIL Open Font License.
 - **Icons**: [Font Awesome Free](https://fontawesome.com/), CC BY 4.0.
-- **Music**: royalty-free track, named after the original theme it pays tribute to.
 
 ## How this was built
 
@@ -135,15 +148,17 @@ Claude Code wrote most of the code, step by step, with tests and a build at ever
 
 ## Roadmap
 
-To finish the version 1:
+**Version 1.0** (current): both quiz modes with a balanced draw, staged reveal and score chart, shareable
+links, English and French, keyboard/touch/screen-reader support, music and sound effects, automatic
+deployment.
 
-- [ ] Add a `LICENSE` for the code.
-- [ ] Publish the repository and deploy to GitHub Pages from CI.
+Next:
+
 - [ ] End-to-end tests with Playwright, run in CI.
 - [ ] Accessibility audit (axe) and Lighthouse score ≥ 90 in every category.
 - [ ] Favicon, social preview image, screenshots in this README.
-
-Ideas for later:
-
-- [ ] Share the result as an image (portrait and dialog box, PNG).
-- [ ] A mode open to every base-stage Pokémon, based on the stats each nature raises and lowers.
+- [ ] Share the result as an image: the portrait and the final dialog box, as a PNG.
+- [ ] **Every Pokémon mode**: any of the 453 base-stage, non-legendary Pokémon as a result. Each nature
+      raises one stat and lowers another in the main games (Bold: +Defense, −Attack); the nature scores
+      would become a stat profile, matched against each Pokémon's base stats, with a few new questions on
+      type affinity and a random pick among the closest matches.
