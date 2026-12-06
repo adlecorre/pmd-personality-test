@@ -1,12 +1,11 @@
 /*
- * PKMN Mystery Dungeon (Extended), © N0tHumqn 2022, Open Font License.
- * The glyphs sit on a 9 px-per-em grid: sizes that are multiples of 9 px render crisp.
+ * PKMN Mystery Dungeon (Extended), © N0tHumqn 2022, Open Font License. WOFF2 built from the
+ * OTF by scripts/build_font.py (adds the no-break space). The glyphs sit on a 9 px-per-em grid:
+ * sizes that are multiples of 9 px render crisp.
  */
 @font-face {
   font-family: 'PMD';
-  src:
-    url('/fonts/pkmn-mystery-dungeon-extended.woff2') format('woff2'),
-    url('/fonts/pkmn-mystery-dungeon-extended.otf') format('opentype');
+  src: url('/fonts/pkmn-mystery-dungeon-extended.woff2') format('woff2');
   font-display: swap;
 }
 
