@@ -34,7 +34,7 @@ describe('French questions', () => {
     const translated = Object.entries(frQuestions.origin)
       .filter(([, origin]) => origin.includes('translation'))
       .map(([id]) => id);
-    expect(translated).toEqual(['Q059', 'Q075', 'Q090']);
+    expect(translated).toEqual(['Q059', 'Q075', 'Q090', 'Q168']);
   });
 
   it('only use characters the font can draw', () => {

@@ -48,10 +48,12 @@ TRANSLATIONS = {
     # Missing from Pokébip.
     "Q075": {"text": "Avez-vous déjà vexé un ami alors que vous vouliez juste plaisanter ?",
              "answers": ["Oui.", "Non."]},
-    # Pokébip asks "Does noise bother you?" while the points reward "Yes" for not being bothered:
-    # phrased like the English question so the answers keep their meaning.
-    "Q090": {"text": "Le bruit et l'agitation autour de vous ne vous dérangent pas, n'est-ce pas ?",
+    # Pokébip asks "Does it bother you?" while the points reward "Yes" for not being bothered
+    # (Bold/Relaxed) and "Not at all!" for being bothered (Hasty/Lonely), as in the English
+    # "Doesn't it bother you?". Rephrased so that "Oui !" means "I don't mind".
+    "Q090": {"text": "Le bruit et l'agitation autour de vous, ça vous est égal ?",
              "answers": None},
+    "Q168": {"text": "Un ami est un peu en retard. Ça vous est égal ?", "answers": None},
 }
 # Typos and transcription artefacts in Pokébip's text: (our id, wrong, right).
 FIXES = [

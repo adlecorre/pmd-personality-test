@@ -173,7 +173,7 @@
     "Q165": "EoS",
     "Q166": "EoS",
     "Q167": "EoS",
-    "Q168": "EoS",
+    "Q168": "EoS+translation",
     "Q169": "EoS",
     "Q170": "EoS",
     "Q171": "EoS"
@@ -580,7 +580,7 @@
       "answers": ["Je fonce !", "Je n'ose pas y aller."]
     },
     "Q090": {
-      "text": "Le bruit et l'agitation autour de vous ne vous dérangent pas, n'est-ce pas ?",
+      "text": "Le bruit et l'agitation autour de vous, ça vous est égal ?",
       "answers": ["Oui !", "Pas du tout !"]
     },
     "Q091": {
@@ -992,7 +992,7 @@
       "answers": ["Beurk !", "J'esquisse un sourire.", "Hmm, un vrai régal…"]
     },
     "Q168": {
-      "text": "Un ami est un peu en retard. Ça vous agace ?",
+      "text": "Un ami est un peu en retard. Ça vous est égal ?",
       "answers": ["Oui.", "Pas du tout !"]
     },
     "Q169": {
