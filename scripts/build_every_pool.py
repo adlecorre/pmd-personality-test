@@ -130,7 +130,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
-        out = csv.writer(f)
+        out = csv.writer(f, lineterminator="\n")
         out.writerow(["N°", "Nom", "Name", "Gén.", "Type 1", "Type 2",
                       *(STAT_FR[k] for k in ["hp", *STATS]), "Total",
                       "Nature 1", "Affinité 1", "Nature 2", "Affinité 2",
