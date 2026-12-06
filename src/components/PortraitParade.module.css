@@ -1,0 +1,60 @@
+/* Under the title: the results' portraits scroll by, fading out at both ends. */
+.window {
+  width: min(100%, 720px);
+  overflow: hidden;
+  padding: 10px 0 6px;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.strip {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+}
+
+.strip[data-moving='true'] {
+  animation: scroll 60s linear infinite;
+}
+
+/* The strip holds two copies of the list: moving by one copy loops seamlessly. */
+@keyframes scroll {
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
+}
+
+/* 40 px portraits at 2x (an integer factor keeps the pixels square), in a small frame. */
+.portrait {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  border: var(--pixel) solid var(--dialog-border);
+  box-shadow:
+    inset 0 0 0 var(--pixel) var(--dialog-border-inner),
+    0 4px 0 rgb(0 0 0 / 18%);
+  background: var(--dialog-bg);
+  image-rendering: pixelated;
+}
+
+.strip[data-moving='true'] .portrait {
+  animation: hop 2.7s steps(6) infinite;
+}
+
+@keyframes hop {
+  0%,
+  20%,
+  100% {
+    transform: translateY(0);
+  }
+  10% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Short screens: no room for the strip. */
+@media (max-height: 700px) {
+  .window {
+    display: none;
+  }
+}

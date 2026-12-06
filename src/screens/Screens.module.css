@@ -1,11 +1,19 @@
 .hero {
   flex: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
   padding: 24px 0;
 }
 
+/*
+ * Title screen lettering: a solid pixel outline (eight 3 px copies around the text), then a
+ * deeper drop under it for some thickness. It floats gently once it has landed.
+ */
 .title {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,15 +23,88 @@
   line-height: 1.1;
   color: var(--ink);
   text-shadow:
+    3px 0 0 var(--night),
+    -3px 0 0 var(--night),
+    0 3px 0 var(--night),
+    0 -3px 0 var(--night),
     3px 3px 0 var(--night),
     -3px 3px 0 var(--night),
     3px -3px 0 var(--night),
-    -3px -3px 0 var(--night);
+    -3px -3px 0 var(--night),
+    0 9px 0 var(--night),
+    3px 9px 0 var(--night),
+    -3px 9px 0 var(--night);
+}
+
+.titleText {
+  display: block;
+  animation: float 3.6s steps(8) 1s infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .kicker {
   font-size: var(--text-md);
   color: var(--accent);
+}
+
+/* Two pixel stars twinkling beside the title. */
+.title::before,
+.title::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 6px 100% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 100% 6px no-repeat;
+  filter: drop-shadow(0 0 3px var(--night));
+  animation: twinkle 2.2s steps(4) infinite;
+}
+
+.title::before {
+  top: -6px;
+  left: -22px;
+}
+
+.title::after {
+  right: -24px;
+  bottom: 4px;
+  animation-delay: 1.1s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 720px) {
+  .title {
+    font-size: 63px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleText,
+  .title::before,
+  .title::after {
+    animation: none;
+  }
 }
 
 .credits {
