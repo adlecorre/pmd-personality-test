@@ -186,23 +186,27 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
             </p>
           </DialogBox>
         )}
-        {finished && (
-          <DialogBox variant="menu" className={styles.revealMenu}>
-            <ChoiceList
-              kind="menu"
-              label={t.actions}
-              active
-              choices={actions.map((action) => action.label)}
-              onConfirm={(index) => {
-                actions[index]?.run();
-              }}
-            />
-            <p role="status" className={styles.shareStatus}>
-              {shareStatus === 'copied' && t.linkCopied}
-              {shareStatus === 'failed' && t.shareFailed}
-            </p>
-          </DialogBox>
-        )}
+        {/* Always laid out, shown once the text is done: nothing moves when it appears. */}
+        <DialogBox
+          variant="menu"
+          className={`${styles.revealMenu} ${finished ? '' : styles.waitingMenu}`}
+          aria-hidden={!finished}
+          inert={!finished}
+        >
+          <ChoiceList
+            kind="menu"
+            label={t.actions}
+            active={finished}
+            choices={actions.map((action) => action.label)}
+            onConfirm={(index) => {
+              actions[index]?.run();
+            }}
+          />
+          <p role="status" className={styles.shareStatus}>
+            {shareStatus === 'copied' && t.linkCopied}
+            {shareStatus === 'failed' && t.shareFailed}
+          </p>
+        </DialogBox>
       </div>
       <Credits />
     </>

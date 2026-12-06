@@ -57,6 +57,25 @@
   box-sizing: border-box;
 }
 
+/* Quick clicks through the dialogs would select text: a game UI, so no selection, except the credits. */
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+details,
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+summary {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 html,
 body,
 #root {
