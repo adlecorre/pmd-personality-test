@@ -1,6 +1,7 @@
 import { QUESTIONS_BY_ID, QUIZ } from './quiz-data.ts';
 import { NATURES, type Answer, type Gender, type Nature, type Question } from './types.ts';
 import { pick, type Rng } from './rng.ts';
+import type { EveryPokemon } from './every-pool.ts';
 
 /**
  * Points per nature. Keys are in the order each nature first scored, like Python's
@@ -37,7 +38,10 @@ export function leaders(score: Score): Nature[] {
 export interface QuizResult {
   readonly nature: Nature;
   readonly gender: Gender;
+  /** English name; from the results grid, or of `every` in the Every Pokémon mode. */
   readonly pokemon: string;
+  /** The Pokémon picked from the pool, in the Every Pokémon mode only. */
+  readonly every?: EveryPokemon;
 }
 
 /** The nature with the highest total (random among ties) and the matching Pokémon. */

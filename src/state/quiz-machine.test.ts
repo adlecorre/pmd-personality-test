@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { QUESTION_COUNT } from '../domain/config.ts';
+import { candidates } from '../domain/every-pool.ts';
 import { QUESTIONS_BY_ID } from '../domain/quiz-data.ts';
 import { leaders } from '../domain/scoring.ts';
 import type { QuestionId } from '../domain/types.ts';
@@ -19,7 +20,7 @@ const answer = (index: number): QuizAction => ({ type: 'answer', index });
 describe('quizReducer', () => {
   it('starts at home and draws the right number of questions per mode', () => {
     expect(initialState.phase).toBe('home');
-    for (const mode of ['classic', 'full'] as const) {
+    for (const mode of ['classic', 'full', 'every'] as const) {
       const state = quizReducer(initialState, { type: 'start', mode, seed: 1 });
       if (state.phase !== 'quiz') throw new Error('expected quiz');
       expect(state.drawn).toHaveLength(QUESTION_COUNT[mode]);
@@ -97,16 +98,36 @@ describe('quizReducer', () => {
     expect(run(startQuiz('full', 1), { type: 'home' })).toBe(initialState);
   });
 
-  it('plays a whole game to the end in both modes', () => {
-    for (const mode of ['classic', 'full'] as const) {
-      let state = quizReducer(initialState, { type: 'start', mode, seed: 42 });
-      let steps = 0;
-      while (state.phase === 'quiz' && steps++ < 100) {
-        const count = QUESTIONS_BY_ID.get(state.current)?.answers.length ?? 1;
-        state = quizReducer(state, answer(steps % count));
-      }
-      state = quizReducer(state, { type: 'chooseGender', gender: 'male' });
+  const playToReveal = (
+    mode: 'classic' | 'full' | 'every',
+    seed: number,
+    gender: 'male' | 'female',
+  ) => {
+    let state = quizReducer(initialState, { type: 'start', mode, seed });
+    let steps = 0;
+    while (state.phase === 'quiz' && steps++ < 100) {
+      const count = QUESTIONS_BY_ID.get(state.current)?.answers.length ?? 1;
+      state = quizReducer(state, answer(steps % count));
+    }
+    return quizReducer(state, { type: 'chooseGender', gender });
+  };
+
+  it('plays a whole game to the end in every mode', () => {
+    for (const mode of ['classic', 'full', 'every'] as const) {
+      const state = playToReveal(mode, 42, 'male');
       expect(state.phase).toBe('reveal');
+      if (state.phase === 'reveal') expect(state.result.every === undefined).toBe(mode !== 'every');
+    }
+  });
+
+  it('picks the Every Pokémon result among the candidates for the nature and gender', () => {
+    for (let seed = 0; seed < 20; seed++) {
+      const state = playToReveal('every', seed, 'female');
+      if (state.phase !== 'reveal') throw new Error('not revealed');
+      const { nature, gender, every, pokemon } = state.result;
+      expect(every && candidates(nature, gender)).toContain(every);
+      expect(pokemon).toBe(every?.name.en);
+      expect(playToReveal('every', seed, 'female')).toEqual(state);
     }
   });
 });

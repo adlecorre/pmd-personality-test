@@ -1,7 +1,8 @@
 import { drawQuestions } from '../domain/balanced.ts';
 import { QUESTION_COUNT, type QuizMode } from '../domain/config.ts';
 import { QUESTIONS_BY_ID } from '../domain/quiz-data.ts';
-import { createRng } from '../domain/rng.ts';
+import { pickEvery } from '../domain/every-pool.ts';
+import { createRng, type Rng } from '../domain/rng.ts';
 import { addAnswer, followUp, resolve, type QuizResult, type Score } from '../domain/scoring.ts';
 import type { Gender, Question, QuestionId } from '../domain/types.ts';
 
@@ -90,15 +91,30 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
 
     case 'chooseGender': {
       if (state.phase !== 'gender') return state;
-      const rng = createRng(state.seed ^ TIE_STREAM);
       return {
         phase: 'reveal',
-        result: resolve(state.score, action.gender, rng),
+        result: finalResult(
+          state.mode,
+          state.score,
+          action.gender,
+          createRng(state.seed ^ TIE_STREAM),
+        ),
         mode: state.mode,
         score: state.score,
       };
     }
   }
+}
+
+/**
+ * The nature (random among ties) and the Pokémon: from the results grid, or, in the Every
+ * Pokémon mode, picked from the pool with the same random stream, after the tie-break.
+ */
+function finalResult(mode: QuizMode, score: Score, gender: Gender, rng: Rng): QuizResult {
+  const result = resolve(score, gender, rng);
+  if (mode !== 'every') return result;
+  const every = pickEvery(result.nature, gender, rng);
+  return { ...result, pokemon: every.name.en, every };
 }
 
 /** The question on screen during the quiz phase. */
