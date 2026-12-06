@@ -29,8 +29,23 @@ POKEAPI = "https://graphql.pokeapi.co/v1beta2"
 TRACKER = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/tracker.json"
 USER_AGENT = "pmd-personality-test-data-script"
 
-# Rarity strength: R = (capture_rate / 255) ** ALPHA.
-ALPHA = 0.5
+# Rarity weight, from official data only (docs/every-pokemon-mode.md, section 5):
+# R = (capture_rate / 255) ** 0.5 * min(1, 20 / egg_cycles) ** 0.5
+def rarity(capture_rate, egg_cycles):
+    return (capture_rate / 255) ** 0.5 * min(1, 20 / egg_cycles) ** 0.5
+
+
+# Tiers: legendary and mythical by their official status, the others by their rarity weight.
+TIER_THRESHOLDS = [(0.33, "Épique"), (0.45, "Rare"), (0.80, "Peu commun")]
+
+
+def tier(species, weight):
+    if species["is_mythical"]:
+        return "Mythique"
+    if species["is_legendary"]:
+        return "Légendaire"
+    return next((name for limit, name in TIER_THRESHOLDS if weight < limit), "Commun")
+
 # Below this affinity (in standard deviations), no nature stands out: the species is "balanced".
 NEUTRAL_BELOW = 1.0
 
@@ -128,7 +143,7 @@ def main():
         z = {k: (s["shape"][k] - mean[k]) / sd[k] for k in STATS}
         s["affinity"] = sorted(((z[up] - z[down], n) for n, (up, down) in NATURES.items()), reverse=True)
 
-    weights = {s["id"]: (s["capture_rate"] / 255) ** ALPHA for s in pool}
+    weights = {s["id"]: rarity(s["capture_rate"], s["hatch_counter"]) for s in pool}
     weight_sum = sum(weights.values())
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -138,7 +153,7 @@ def main():
                       *(STAT_FR[k] for k in ["hp", *STATS]), "Total",
                       "Nature 1", "Affinité 1", "Nature 2", "Affinité 2",
                       "Genre", "Garçon", "Fille",
-                      "Taux de capture", "Cycles d'éclosion", "Rareté (1 sur N)",
+                      "Taux de capture", "Cycles d'éclosion", "Rareté (1 sur N)", "Palier",
                       "Catégorie", "Portrait PMD"])
         for s in pool:
             (a1, n1), (a2, n2) = s["affinity"][:2]
@@ -154,7 +169,7 @@ def main():
                 "Équilibré" if neutral else NATURE_FR[n1], f"{a1:.2f}",
                 "" if neutral else NATURE_FR[n2], "" if neutral else f"{a2:.2f}",
                 label, "oui" if boy else "non", "oui" if girl else "non",
-                s["capture_rate"], s["hatch_counter"], round(weight_sum / weights[s["id"]]),
+                s["capture_rate"], s["hatch_counter"], round(weight_sum / weights[s["id"]]), tier(s, weights[s["id"]]),
                 category, "oui" if portrait else "non",
             ])
 
