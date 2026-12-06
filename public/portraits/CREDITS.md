@@ -30,5 +30,8 @@ species' `credits.txt`. Community contributors listed for these portraits:
 | shinx.png      | 0403 | Spike Chunsoft                                   |
 | riolu.png      | 0447 | Spike Chunsoft; Fearless-Quit                    |
 
+The site icon, `../favicon.png`, is `pikachu.png` unchanged; `../apple-touch-icon.png` is the same
+picture scaled 4x with square pixels.
+
 This is a non-commercial fan project, not affiliated with or endorsed by the artists, the PMD
 Sprite Repository, Nintendo, Creatures, GAME FREAK, Spike Chunsoft or The Pokémon Company.
