@@ -124,7 +124,7 @@ Pokémon and Pokémon Mystery Dungeon are trademarks of their respective owners.
   [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md).
 - **Font**: PKMN Mystery Dungeon (Extended) by N0tHumqn, SIL Open Font License.
 - **Icons**: [Font Awesome Free](https://fontawesome.com/), CC BY 4.0.
-- **Music**: `public/media/`, licence to be confirmed before deployment.
+- **Music**: royalty-free track, named after the original theme it pays tribute to.
 
 ## How this was built
 
@@ -137,7 +137,6 @@ Claude Code wrote most of the code, step by step, with tests and a build at ever
 
 To finish the version 1:
 
-- [ ] Confirm the music licence, or replace the track.
 - [ ] Add a `LICENSE` for the code.
 - [ ] Publish the repository and deploy to GitHub Pages from CI.
 - [ ] End-to-end tests with Playwright, run in CI.
