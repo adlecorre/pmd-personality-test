@@ -23,7 +23,8 @@ export function TopBar({ children, actions }: TopBarProps) {
       <div className={styles.actions}>
         {actions}
         <ToolbarButton
-          label={t.switchLanguageLabel}
+          // The accessible name starts with the visible text ("FR"), as voice control expects.
+          label={`${t.switchLanguage}, ${t.switchLanguageLabel}`}
           lang={locale === 'en' ? 'fr' : 'en'}
           onClick={() => {
             setLocale(locale === 'en' ? 'fr' : 'en');

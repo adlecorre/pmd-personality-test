@@ -91,12 +91,12 @@ describe('App', () => {
   it('switches to French and remembers it', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Passer en français' }));
+    await user.click(screen.getByRole('button', { name: 'FR, Passer en français' }));
     expect(screen.getByRole('heading', { name: /test de personnalité/i })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Classique (8 questions)' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
     expect(window.localStorage.getItem('pmd-test.locale')).toBe('"fr"');
-    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    await user.click(screen.getByRole('button', { name: 'EN, Switch to English' }));
     expect(document.documentElement.lang).toBe('en');
   });
 
