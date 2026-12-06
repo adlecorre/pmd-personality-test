@@ -2,11 +2,12 @@ import { motion } from 'motion/react';
 import { useReducedMotion } from '../hooks/useReducedMotion.ts';
 import styles from './Portrait.module.css';
 
-/**
- * Framed portrait of the Pokémon. Placeholder until the portrait files are added:
- * shows the name's initial in the frame.
- */
-export function Portrait({ pokemon }: { pokemon: string }) {
+/** Portrait file of a Pokémon of the result grid (public/portraits/, see CREDITS.md there). */
+export const portraitSrc = (pokemon: string) =>
+  `${import.meta.env.BASE_URL}portraits/${pokemon.toLowerCase()}.png`;
+
+/** Framed 40×40 pixel portrait, scaled up crisply, popping in with a spring. */
+export function Portrait({ pokemon, name }: { pokemon: string; name: string }) {
   const reduced = useReducedMotion();
   return (
     <motion.figure
@@ -15,10 +16,8 @@ export function Portrait({ pokemon }: { pokemon: string }) {
       animate={{ scale: 1, opacity: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 16 }}
     >
-      <div className={styles.picture} aria-hidden="true">
-        {pokemon.charAt(0)}
-      </div>
-      <figcaption className={styles.caption}>{pokemon}</figcaption>
+      <img className={styles.picture} src={portraitSrc(pokemon)} alt="" width={40} height={40} />
+      <figcaption className={styles.caption}>{name}</figcaption>
     </motion.figure>
   );
 }

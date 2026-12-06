@@ -5,11 +5,16 @@ import { Portrait } from '../components/Portrait.tsx';
 import { ToolbarButton, TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
 import type { QuizMode } from '../domain/config.ts';
-import { NATURE_TEXT } from '../domain/natures-text.ts';
 import type { QuizResult, Score } from '../domain/scoring.ts';
 import { urlWithResult } from '../domain/share.ts';
 import { useReducedMotion } from '../hooks/useReducedMotion.ts';
 import { useTypewriter } from '../hooks/useTypewriter.ts';
+import { natureName } from '../i18n/content.ts';
+import { useI18n } from '../i18n/I18nContext.tsx';
+import type { Locale } from '../i18n/locale.ts';
+import type { Messages } from '../i18n/messages.ts';
+import { pokemonName } from '../i18n/names.ts';
+import { NATURE_TEXT } from '../i18n/natures-text.ts';
 import { ScoreChart } from './ScoreChart.tsx';
 import styles from './Screens.module.css';
 
@@ -22,14 +27,12 @@ interface RevealScreenProps {
   onHome: () => void;
 }
 
-const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
-
 /** The pages of the reveal, typed one after the other. */
-function pagesFor({ nature, pokemon }: QuizResult): TextSegment[][] {
+function pagesFor({ nature, pokemon }: QuizResult, locale: Locale, t: Messages): TextSegment[][] {
   return [
-    [{ text: 'You seem to be... the ' }, { text: nature, em: true }, { text: ' type.' }],
-    ...NATURE_TEXT[nature].map((line) => [{ text: line }]),
-    [{ text: `...You will be ${article(pokemon)} ` }, { text: pokemon, em: true }, { text: '!' }],
+    t.revealNature(natureName(nature, locale)),
+    ...NATURE_TEXT[locale][nature].map((line) => [{ text: line }]),
+    t.revealPokemon(pokemonName(pokemon, locale)),
   ];
 }
 
@@ -42,7 +45,10 @@ type Status = 'idle' | 'shared' | 'copied' | 'failed';
  */
 export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealScreenProps) {
   const reduced = useReducedMotion();
-  const pages = pagesFor(result);
+  const { locale, t } = useI18n();
+  const pages = pagesFor(result, locale, t);
+  const nature = natureName(result.nature, locale);
+  const pokemon = pokemonName(result.pokemon, locale);
   const [page, setPage] = useState(0);
   const [view, setView] = useState<'story' | 'scores'>('story');
   const [shareStatus, setShareStatus] = useState<Status>('idle');
@@ -78,10 +84,10 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
 
   const share = async () => {
     const url = urlWithResult(window.location.href, result);
-    const text = `I took the Pokémon Mystery Dungeon personality test: I'm the ${result.nature} type, so I'd be ${article(result.pokemon)} ${result.pokemon}!`;
+    const text = t.shareText(nature, pokemon);
     try {
       if (typeof navigator.share === 'function') {
-        await navigator.share({ title: 'PMD Personality Test', text, url });
+        await navigator.share({ title: t.shareTitle, text, url });
         setShareStatus('shared');
       } else {
         await navigator.clipboard.writeText(url);
@@ -101,7 +107,7 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
       <TopBar />
       {/* Everything at once for screen readers; the typed dialog is decorative for them. */}
       <p role="status" className="sr-only">
-        Result: {result.nature} nature. {fullText}
+        {t.resultStatus(nature)} {fullText}
       </p>
 
       {!reduced && (
@@ -116,7 +122,9 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
 
       <div className={styles.revealStage}>
         <AnimatePresence>
-          {lastPage && view === 'story' && <Portrait key="portrait" pokemon={result.pokemon} />}
+          {lastPage && view === 'story' && (
+            <Portrait key="portrait" pokemon={result.pokemon} name={pokemon} />
+          )}
         </AnimatePresence>
         {view === 'scores' && score && (
           <DialogBox className={styles.scores}>
@@ -143,12 +151,12 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
           {score && (
             <ToolbarButton
               pressed={view === 'scores'}
-              label="Score details"
+              label={t.scoreDetails}
               onClick={() => {
                 setView(view === 'scores' ? 'story' : 'scores');
               }}
             >
-              {view === 'scores' ? 'Back' : 'Score details'}
+              {view === 'scores' ? t.back : t.scoreDetails}
             </ToolbarButton>
           )}
           <ToolbarButton
@@ -156,7 +164,7 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
               void share();
             }}
           >
-            Share
+            {t.share}
           </ToolbarButton>
           {mode ? (
             <>
@@ -165,16 +173,16 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
                   onReplay(mode);
                 }}
               >
-                Play again
+                {t.playAgain}
               </ToolbarButton>
-              <ToolbarButton onClick={onHome}>Change mode</ToolbarButton>
+              <ToolbarButton onClick={onHome}>{t.changeMode}</ToolbarButton>
             </>
           ) : (
-            <ToolbarButton onClick={onHome}>Take the test</ToolbarButton>
+            <ToolbarButton onClick={onHome}>{t.takeTest}</ToolbarButton>
           )}
           <span role="status" className={styles.shareStatus}>
-            {shareStatus === 'copied' && 'Link copied!'}
-            {shareStatus === 'failed' && 'Could not share the link.'}
+            {shareStatus === 'copied' && t.linkCopied}
+            {shareStatus === 'failed' && t.shareFailed}
           </span>
         </div>
       )}

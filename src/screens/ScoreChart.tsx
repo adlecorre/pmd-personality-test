@@ -2,6 +2,8 @@ import { motion } from 'motion/react';
 import { leaders, type Score } from '../domain/scoring.ts';
 import { NATURES, type Nature } from '../domain/types.ts';
 import { useReducedMotion } from '../hooks/useReducedMotion.ts';
+import { natureName } from '../i18n/content.ts';
+import { useI18n } from '../i18n/I18nContext.tsx';
 import styles from './ScoreChart.module.css';
 
 /**
@@ -11,6 +13,7 @@ import styles from './ScoreChart.module.css';
  */
 export function ScoreChart({ score, winner }: { score: Score; winner: Nature }) {
   const reduced = useReducedMotion();
+  const { locale, t } = useI18n();
   // Highest first; among equal scores the winner leads, then the usual nature order.
   const rank = (nature: Nature) => (nature === winner ? -1 : NATURES.indexOf(nature));
   const rows = NATURES.map((nature) => ({ nature, points: score.get(nature) ?? 0 })).sort(
@@ -22,17 +25,13 @@ export function ScoreChart({ score, winner }: { score: Score; winner: Nature }) 
   return (
     <table className={styles.chart}>
       <caption className={styles.caption}>
-        Points per nature
-        {tied.length > 1 && (
-          <span className={styles.note}>
-            {tied.length}-way tie at the top: your nature was picked at random among them.
-          </span>
-        )}
+        {t.chartCaption}
+        {tied.length > 1 && <span className={styles.note}>{t.chartTie(tied.length)}</span>}
       </caption>
       <thead className="sr-only">
         <tr>
-          <th scope="col">Nature</th>
-          <th scope="col">Points</th>
+          <th scope="col">{t.columnNature}</th>
+          <th scope="col">{t.columnPoints}</th>
         </tr>
       </thead>
       <tbody>
@@ -41,8 +40,8 @@ export function ScoreChart({ score, winner }: { score: Score; winner: Nature }) 
           return (
             <tr key={nature} className={isWinner ? styles.winner : undefined}>
               <th scope="row" className={styles.name}>
-                {nature}
-                {isWinner && <span className={styles.tag}> (you)</span>}
+                {natureName(nature, locale)}
+                {isWinner && <span className={styles.tag}> {t.you}</span>}
               </th>
               <td className={styles.cell}>
                 <span className={styles.track} aria-hidden="true">

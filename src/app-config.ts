@@ -9,4 +9,5 @@ export const MUSIC_VOLUME = 0.45;
 export const STORAGE_KEYS = {
   sound: 'pmd-test.sound',
   gameBadge: 'pmd-test.game-badge',
+  locale: 'pmd-test.locale',
 } as const;

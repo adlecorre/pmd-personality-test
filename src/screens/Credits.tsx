@@ -1,16 +1,15 @@
+import { useI18n } from '../i18n/I18nContext.tsx';
 import styles from './Screens.module.css';
 
 export function Credits() {
+  const { t } = useI18n();
   return (
     <footer className={styles.credits}>
+      <p>{t.creditsDisclaimer}</p>
       <p>
-        Fan project, not affiliated with Nintendo, Creatures, Game Freak, Spike Chunsoft or The
-        Pokémon Company. Pokémon names are trademarks of their owners.
+        {t.creditsFont} {t.creditsQuestions}
       </p>
-      <p>
-        Font: PKMN Mystery Dungeon (Extended) by N0tHumqn, Open Font License. Questions from the
-        Pokémon Mystery Dungeon games, via the Pokémon Wiki.
-      </p>
+      <p>{t.creditsPortraits}</p>
     </footer>
   );
 }

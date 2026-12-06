@@ -3,6 +3,7 @@ import { SoundProvider } from './audio/SoundContext.tsx';
 import { Background } from './background/Background.tsx';
 import { randomSeed } from './domain/rng.ts';
 import { resultFromUrl, urlWithResult } from './domain/share.ts';
+import { I18nProvider } from './i18n/I18nContext.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { QuizScreen } from './screens/QuizScreen.tsx';
 import { RevealScreen } from './screens/RevealScreen.tsx';
@@ -33,36 +34,38 @@ export function App() {
   };
 
   return (
-    <SoundProvider>
-      <Background />
-      <main className={styles.layout}>
-        {state.phase === 'home' && <HomeScreen onStart={start} />}
-        {(state.phase === 'quiz' || state.phase === 'gender') && (
-          <QuizScreen
-            state={state}
-            onAnswer={(index) => {
-              dispatch({ type: 'answer', index });
-            }}
-            onGender={(gender) => {
-              dispatch({ type: 'chooseGender', gender });
-            }}
-            onRestart={() => {
-              start(state.mode);
-            }}
-            onHome={home}
-          />
-        )}
-        {state.phase === 'reveal' && (
-          <RevealScreen
-            key={`${state.result.nature}-${state.result.gender}`}
-            result={state.result}
-            mode={state.mode}
-            score={state.score}
-            onReplay={start}
-            onHome={home}
-          />
-        )}
-      </main>
-    </SoundProvider>
+    <I18nProvider>
+      <SoundProvider>
+        <Background />
+        <main className={styles.layout}>
+          {state.phase === 'home' && <HomeScreen onStart={start} />}
+          {(state.phase === 'quiz' || state.phase === 'gender') && (
+            <QuizScreen
+              state={state}
+              onAnswer={(index) => {
+                dispatch({ type: 'answer', index });
+              }}
+              onGender={(gender) => {
+                dispatch({ type: 'chooseGender', gender });
+              }}
+              onRestart={() => {
+                start(state.mode);
+              }}
+              onHome={home}
+            />
+          )}
+          {state.phase === 'reveal' && (
+            <RevealScreen
+              key={`${state.result.nature}-${state.result.gender}`}
+              result={state.result}
+              mode={state.mode}
+              score={state.score}
+              onReplay={start}
+              onHome={home}
+            />
+          )}
+        </main>
+      </SoundProvider>
+    </I18nProvider>
   );
 }

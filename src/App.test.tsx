@@ -17,6 +17,7 @@ async function readReveal(user: ReturnType<typeof userEvent.setup>) {
 
 afterEach(() => {
   window.history.replaceState(null, '', '/');
+  window.localStorage.clear();
 });
 
 describe('App', () => {
@@ -58,6 +59,34 @@ describe('App', () => {
     await readReveal(user);
     expect(screen.getByRole('button', { name: 'Take the test' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Score details' })).not.toBeInTheDocument();
+  });
+
+  it('switches to French and remembers it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Passer en français' }));
+    expect(screen.getByRole('heading', { name: /test de personnalité/i })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Classique (8 questions)' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('fr');
+    expect(window.localStorage.getItem('pmd-test.locale')).toBe('"fr"');
+    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('plays in French up to a French reveal', async () => {
+    window.localStorage.setItem('pmd-test.locale', '"fr"');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.keyboard('{Enter}');
+    for (let i = 0; i < 20 && !screen.queryByRole('radio', { name: 'Une fille.' }); i++) {
+      await user.keyboard('{Enter}');
+    }
+    expect(
+      screen.getByRole('radiogroup', { name: 'Êtes-vous un garçon ou une fille\u00a0?' }),
+    ).toBeInTheDocument();
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Résultat\s*: type \S+\./);
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Vous serez un \S+/);
   });
 
   it('ignores a malformed shared result', () => {

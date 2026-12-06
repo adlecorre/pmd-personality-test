@@ -1,0 +1,1011 @@
+{
+  "source": {
+    "EoS": "https://www.pokebip.com/page/jeux-video/pokemon-donjon-mystere-explorateurs-du-ciel/questions-starter",
+    "EoTD": "https://www.pokebip.com/page/jeux-video/pokemon-donjon-mystere-explorateurs-ombre-temps/quizz",
+    "RBRT": "https://www.pokebip.com/page/jeux-video/pokemon-donjon-mystere-equipe-de-secours-rouge-bleue/quizz"
+  },
+  "generatedBy": "scripts/build_questions_fr.py",
+  "origin": {
+    "Q001": "RBRT",
+    "Q002": "RBRT",
+    "Q003": "RBRT",
+    "Q004": "RBRT",
+    "Q005": "RBRT",
+    "Q006": "RBRT",
+    "Q007": "RBRT",
+    "Q008": "RBRT",
+    "Q009": "RBRT",
+    "Q010": "RBRT",
+    "Q011": "RBRT",
+    "Q012": "RBRT",
+    "Q013": "RBRT",
+    "Q014": "RBRT",
+    "Q015": "RBRT",
+    "Q016": "RBRT",
+    "Q017": "RBRT",
+    "Q018": "RBRT",
+    "Q019": "RBRT",
+    "Q020": "RBRT",
+    "Q021": "RBRT",
+    "Q022": "RBRT",
+    "Q023": "RBRT",
+    "Q024": "RBRT",
+    "Q025": "RBRT",
+    "Q026": "RBRT",
+    "Q027": "RBRT",
+    "Q028": "RBRT",
+    "Q029": "RBRT",
+    "Q030": "RBRT",
+    "Q031": "RBRT",
+    "Q032": "RBRT",
+    "Q033": "RBRT",
+    "Q034": "RBRT",
+    "Q035": "RBRT",
+    "Q036": "RBRT",
+    "Q037": "RBRT",
+    "Q038": "RBRT",
+    "Q039": "RBRT",
+    "Q040": "RBRT",
+    "Q041": "RBRT",
+    "Q042": "RBRT",
+    "Q043": "RBRT",
+    "Q044": "RBRT",
+    "Q045": "RBRT",
+    "Q046": "RBRT",
+    "Q047": "RBRT",
+    "Q048": "RBRT",
+    "Q049": "RBRT",
+    "Q050": "RBRT",
+    "Q051": "RBRT",
+    "Q052": "RBRT",
+    "Q053": "RBRT",
+    "Q054": "RBRT",
+    "Q055": "RBRT",
+    "Q056": "RBRT",
+    "Q057": "EoTD",
+    "Q058": "EoTD",
+    "Q059": "EoTD+translation",
+    "Q060": "EoTD",
+    "Q061": "EoTD",
+    "Q062": "EoTD",
+    "Q063": "EoTD",
+    "Q064": "EoTD",
+    "Q065": "EoTD",
+    "Q066": "EoTD",
+    "Q067": "EoTD",
+    "Q068": "EoTD",
+    "Q069": "EoTD",
+    "Q070": "EoTD",
+    "Q071": "EoTD",
+    "Q072": "EoTD",
+    "Q073": "EoTD",
+    "Q074": "EoTD",
+    "Q075": "translation",
+    "Q076": "EoTD",
+    "Q077": "EoTD",
+    "Q078": "EoS",
+    "Q079": "EoTD",
+    "Q080": "EoTD",
+    "Q081": "EoTD",
+    "Q082": "EoS",
+    "Q083": "EoTD",
+    "Q084": "EoTD",
+    "Q085": "EoTD",
+    "Q086": "EoTD",
+    "Q087": "EoTD",
+    "Q088": "EoTD",
+    "Q089": "EoTD",
+    "Q090": "EoTD+translation",
+    "Q091": "EoTD",
+    "Q092": "EoS",
+    "Q093": "EoS",
+    "Q094": "EoTD",
+    "Q095": "EoTD",
+    "Q096": "EoTD",
+    "Q097": "EoS",
+    "Q098": "EoTD",
+    "Q099": "EoS",
+    "Q100": "EoTD",
+    "Q101": "EoTD",
+    "Q102": "EoTD",
+    "Q103": "EoS",
+    "Q104": "EoTD",
+    "Q105": "EoS",
+    "Q106": "EoTD",
+    "Q107": "EoTD",
+    "Q108": "EoS",
+    "Q109": "EoTD",
+    "Q110": "EoS",
+    "Q111": "EoTD",
+    "Q112": "EoS",
+    "Q113": "EoTD",
+    "Q114": "EoS",
+    "Q115": "EoTD",
+    "Q116": "EoTD",
+    "Q117": "EoTD",
+    "Q118": "EoS",
+    "Q119": "EoTD",
+    "Q120": "EoTD",
+    "Q121": "EoS",
+    "Q122": "EoS",
+    "Q123": "EoS",
+    "Q124": "EoS",
+    "Q125": "EoS",
+    "Q126": "EoS",
+    "Q127": "EoS",
+    "Q128": "EoS",
+    "Q129": "EoS",
+    "Q130": "EoS",
+    "Q131": "EoS",
+    "Q132": "EoS",
+    "Q133": "EoS",
+    "Q134": "EoS",
+    "Q135": "EoS",
+    "Q136": "EoS",
+    "Q137": "EoS",
+    "Q138": "EoS",
+    "Q139": "EoS",
+    "Q140": "EoS",
+    "Q141": "EoS",
+    "Q142": "EoS",
+    "Q143": "EoS",
+    "Q144": "EoS",
+    "Q145": "EoS",
+    "Q146": "EoS",
+    "Q147": "EoS",
+    "Q148": "EoS",
+    "Q149": "EoS",
+    "Q150": "EoS",
+    "Q151": "EoS",
+    "Q152": "EoS",
+    "Q153": "EoS",
+    "Q154": "EoS",
+    "Q155": "EoS",
+    "Q156": "EoS",
+    "Q157": "EoS",
+    "Q158": "EoS",
+    "Q159": "EoS",
+    "Q160": "EoS",
+    "Q161": "EoS",
+    "Q162": "EoS",
+    "Q163": "EoS",
+    "Q164": "EoS",
+    "Q165": "EoS",
+    "Q166": "EoS",
+    "Q167": "EoS",
+    "Q168": "EoS",
+    "Q169": "EoS",
+    "Q170": "EoS",
+    "Q171": "EoS"
+  },
+  "questions": {
+    "Q001": {
+      "text": "Un voyou embête une fille dans une rue animée du centre-ville ! Que faites vous ?",
+      "answers": [
+        "Je l'aide sans hésiter.",
+        "Je l'aide, mais j'ai peur.",
+        "J'appelle la police.",
+        "De peur, je ne fais rien."
+      ]
+    },
+    "Q002": {
+      "text": "Un étranger commence une conversation avec vous. Vous ne comprenez absolument rien à ce qu'il dit. Que lui dites-vous ?",
+      "answers": [
+        "Ha, ha ! Oui, très drôle !",
+        "Hum…Vous pouvez répéter ?",
+        "Bien… Hum, il faut que j'y aille."
+      ]
+    },
+    "Q003": {
+      "text": "Un ami vous ramène quelque chose que vous avez oublié. Comment le remerciez-vous ? Vous dites…",
+      "answers": ["Merci à profusion", "Merci et une blague", "Merci, mais calmement"]
+    },
+    "Q004": {
+      "text": "Une main sort des toilettes ! Que faites-vous ?",
+      "answers": ["Je m'enfuis en hurlant", "Je referme le couvercle", "Je lui serre la main"]
+    },
+    "Q005": {
+      "text": "Un contrôle va avoir lieu bientôt. Comment le préparez-vous ?",
+      "answers": ["J'étudie beaucoup", "Au dernier instant", "Je m'amuse"]
+    },
+    "Q006": {
+      "text": "Y a-t-il beaucoup de choses que vous aimeriez faire ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q007": {
+      "text": "Avez-vous une personnalité enjouée ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q008": {
+      "text": "Arrivez-vous souvent en retard en cours ou aux réunions ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q009": {
+      "text": "Est-ce que vous pouvez vous concentrer sur quelque chose que vous aimez ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q010": {
+      "text": "Osez-vous entrer dans une maison hantée ?",
+      "answers": ["Sans problèmes !", "Euh… Non", "Oui, avec quelqu'un"]
+    },
+    "Q011": {
+      "text": "Est-ce que vous remerciez quelqu'un avec sincérité quand vous vous sentez reconnaissant(e) ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q012": {
+      "text": "Est-ce que les autres vous disent souvent que vous avez des réactions puériles ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q013": {
+      "text": "Est-ce qu'on vous dit de faire attention à ce que vous racontez ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q014": {
+      "text": "Rêvez-vous parfois de paresser sans être dérangé(e) ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q015": {
+      "text": "Vous arrive-t-il de vous endormir sans vous en rendre compte ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q016": {
+      "text": "Vous sentez-vous misérable quand vous êtes seul(e) ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q017": {
+      "text": "Avez-vous l'impression que vous avez ralenti le rythme dernièrement ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q018": {
+      "text": "Est-ce que vous détestez être la dernière personne à quitter la salle de classe en fin de journée ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q019": {
+      "text": "Aimez-vous les blagues idiotes ?",
+      "answers": ["J'adore ça !", "Un peu.", "Pas du tout."]
+    },
+    "Q020": {
+      "text": "Est-ce que vous aimez les blagues ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q021": {
+      "text": "Aimez-vous vous battre ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q022": {
+      "text": "Est-ce que vous aimez imaginer des trucs pour vous amuser ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q023": {
+      "text": "Est-ce que vous aimez vous amuser bruyamment avec les autres ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q024": {
+      "text": "Est-ce que vous vous trouvez parfois soporifique et exagérément prudent(e) ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q025": {
+      "text": "Bâillez-vous souvent ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q026": {
+      "text": "Est-ce qu'il vous arrive parfois de ne plus rien avoir à faire tout d'un coup ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q027": {
+      "text": "Est-ce que vous riez beaucoup ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q028": {
+      "text": "Est-ce que vous pensez être cool ? Soyez honnête.",
+      "answers": ["Oui", "Non"]
+    },
+    "Q029": {
+      "text": "Attrapez n'importe quel doigt de la main gauche avec la droite.",
+      "answers": ["Pouce", "Index", "Majeur", "Annulaire", "Auriculaire"]
+    },
+    "Q030": {
+      "text": "Avez-vous déjà construit un piège ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q031": {
+      "text": "Comment répondez-vous à un e-mail ?",
+      "answers": ["Tout de suite.", "Je réponds, ou pas", "Trop fatigant."]
+    },
+    "Q032": {
+      "text": "Vous êtes à la plage et il fait un temps superbe. Comment vous sentez-vous ?",
+      "answers": ["Super bien !", "Bien, je me repose…", "J'ai envie de rentrer"]
+    },
+    "Q033": {
+      "text": "C'est le week-end, mais personne ne veut jouer avec vous. Que faites-vous ?",
+      "answers": ["Une excursion", "Je traîne sans but", "Je me recroqueville"]
+    },
+    "Q034": {
+      "text": "C'est la fête de l'été ! Aimez-vous les festivals ?",
+      "answers": ["J'adore !", "M'en fiche."]
+    },
+    "Q035": {
+      "text": "Ce sont les vacances d'été ! Où aimeriez-vous aller ?",
+      "answers": ["À la plage", "En thalasso", "Qu'importe"]
+    },
+    "Q036": {
+      "text": "En vacances, vous préférez :",
+      "answers": ["Être seul", "Être avec les autres"]
+    },
+    "Q037": {
+      "text": "On vous trouve \"étrange mais drôle.\" Comment vous sentez-vous ?",
+      "answers": ["Content !", "Pas content"]
+    },
+    "Q038": {
+      "text": "La route se divise : elle part à droite et à gauche. On vous dit qu'il y a un trésor sur celle de droite. De quel côté allez-vous ?",
+      "answers": ["Je vais à droite !", "Un piège ! À gauche", "Peu importe"]
+    },
+    "Q039": {
+      "text": "Voici un seau. Si vous mettez de l'eau dedans, vous le remplissez…",
+      "answers": ["À ras", "À demi", "Un peu"]
+    },
+    "Q040": {
+      "text": "Vous aimez bien une personne… Mais aucun moyen de s'en rapprocher. Que faites-vous ?",
+      "answers": [
+        "Je lui déclare ma flamme",
+        "Je lui dis un jour, peut-être…",
+        "Je lui joue un tour.",
+        "Je l'admire de loin"
+      ]
+    },
+    "Q041": {
+      "text": "Vous entendez un cri venant de derrière la porte ! Comment réagissez-vous ?",
+      "answers": ["Je l'ouvre d'un coup", "Je crie aussi"]
+    },
+    "Q042": {
+      "text": "Il y a un portefeuille sur le bord de la route. Que faites-vous ?",
+      "answers": ["Je l'amène à la police", "Oui ! Génial !", "Personne ne regarde ?"]
+    },
+    "Q043": {
+      "text": "Les extraterrestres nous envahissent ! Que faites-vous ?",
+      "answers": ["Je lutte.", "Je fuis", "Rien"]
+    },
+    "Q044": {
+      "text": "Quand vous allez vous coucher le soir, comment laissez-vous la lumière ?",
+      "answers": ["Allumée", "Éteinte"]
+    },
+    "Q045": {
+      "text": "Dans les moments difficiles, est-ce que vous vous accrochez ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q046": {
+      "text": "On vous donne le choix entre deux cadeaux. Lequel allez-vous prendre ?",
+      "answers": ["Le gros", "Le petit"]
+    },
+    "Q047": {
+      "text": "On vous enferme par erreur dans une pièce noire comme l'encre ! Que faites-vous ?",
+      "answers": ["J'enfonce la porte", "Je pleure", "Je nettoie"]
+    },
+    "Q048": {
+      "text": "Vous cassez un oeuf pourri dans votre chambre. Que faites-vous ?",
+      "answers": ["J'ouvre vite la fenêtre", "Je le renifle d'abord"]
+    },
+    "Q049": {
+      "text": "Vous découvrez un coffre au trésor ! Que faites-vous ?",
+      "answers": ["Je l'ouvre de suite !", "Rien… C'est un piège.", "Rien, il sera vide…"]
+    },
+    "Q050": {
+      "text": "Vous recevez un paquet cadeau ! Mais vous ne savez pas ce qu'il y a dedans. Que faites-vous ?",
+      "answers": ["Je l'ouvre tout de suite", "Je l'ouvre plus tard", "Quelqu'un me l'ouvre"]
+    },
+    "Q051": {
+      "text": "Vous vous êtes bien battu… mais les extraterrestres gagnent. Il y en a un qui vous dit \"TU NOUS AS IMPRESSIONNÉS. C'ÉTAIT UN PLAISIR À VOIR. JOINS-TOI À NOUS, ET ENSEMBLE DIRIGEONS LE MONDE.\"",
+      "answers": ["J'accepte", "Je refuse"]
+    },
+    "Q052": {
+      "text": "Vous gagnez à la loterie ! Que faites-vous de l'argent ?",
+      "answers": ["Je m'en sers", "J'économise", "Je le donne"]
+    },
+    "Q053": {
+      "text": "Vous faites du saut à l'élastique pour la première fois. Vu que ça fait peur, vous faites un test avec une poupée… L'élastique craque ! Sautez-vous quand même ?",
+      "answers": ["Oui", "Non"]
+    },
+    "Q054": {
+      "text": "Le président de la république est en face de vous. Comment lui parlez-vous ?",
+      "answers": ["Calmement", "Nerveusement", "ON S'EN FICHE !!!"]
+    },
+    "Q055": {
+      "text": "Votre ami(e) n'arrive pas à l'heure prévue pour votre rendez-vous. Que faites-vous ?",
+      "answers": ["Je m'énerve", "J'attends", "En colère, je pars"]
+    },
+    "Q056": {
+      "text": "Une brute embête votre ami. Que faites-vous ?",
+      "answers": ["J'affronte la brute", "Je la gronde de loin", "Je l'attaque par derrière"]
+    },
+    "Q057": {
+      "text": "Une diseuse de bonnes aventures vous prédit un grand malheur. Comment réagissez vous ?",
+      "answers": ["Ça m'inquiète terriblement !", "J'y pense et puis j'oublie."]
+    },
+    "Q058": {
+      "text": "Êtes-vous plutôt citadin ou campagnard ?",
+      "answers": ["J'adore la ville !", "J'adore la campagne !", "Un peu des deux !"]
+    },
+    "Q059": {
+      "text": "Êtes-vous un rebelle dans l'âme ?",
+      "answers": ["Ouais !", "Bien sûr que non."]
+    },
+    "Q060": {
+      "text": "Êtes-vous capable d'engager facilement la conversation avec des inconnus ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q061": {
+      "text": "Est-ce que vous zappez souvent en regardant la télévision ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q062": {
+      "text": "Vous arrive-t-il souvent de fredonner ou de chanter ?",
+      "answers": ["Tout le temps !", "Jamais."]
+    },
+    "Q063": {
+      "text": "Trouvez-vous que vous avez tendance à souvent choisir la mauvaise conclusion ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q064": {
+      "text": "Vous blessez-vous souvent ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q065": {
+      "text": "Avez-vous déjà acheté plein de gadgets parce qu'ils étaient à la mode mais dont vous ne vous servez plus aujourd'hui ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q066": {
+      "text": "Aimez-vous être le centre d'attention ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q067": {
+      "text": "Aimez-vous faire les choses selon ce qui a été prévu ?",
+      "answers": [
+        "Bien sûr, c'est obligatoire !",
+        "Je n'aime pas du tout planifier.",
+        "Prévoir ? Pour quoi faire ?"
+      ]
+    },
+    "Q068": {
+      "text": "Annulez-vous souvent des projets avec vos proches à la dernière minute ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q069": {
+      "text": "Vous arrive-t-il souvent d'oublier de verrouiller la porte avant de sortir ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q070": {
+      "text": "Donnez-vous votre opinion même quand ce n'est pas ce que pense la majorité ?",
+      "answers": ["Oui !", "Non.", "Cela dépend de la situation."]
+    },
+    "Q071": {
+      "text": "Pensez-vous que la fin justifie les moyens ?",
+      "answers": ["Bien sûr !", "Surtout pas !"]
+    },
+    "Q072": {
+      "text": "Pensez-vous que les mensonges sont parfois nécessaires ?",
+      "answers": ["Oui.", "Non.", "Je ne sais pas."]
+    },
+    "Q073": {
+      "text": "Est-ce que vous vous prenez pour un génie ?",
+      "answers": ["Oui, car je suis un génie !", "Pas vraiment…"]
+    },
+    "Q074": {
+      "text": "Avez-vous déjà involontairement dévoilé un secret qu'on vous avait confié ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q075": {
+      "text": "Avez-vous déjà vexé un ami alors que vous vouliez juste plaisanter ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q076": {
+      "text": "Avez-vous déjà voulu communiquer avec des extraterrestres ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q077": {
+      "text": "Avez-vous des passe-temps que vous pratiquez depuis longtemps ?",
+      "answers": ["Oui !", "Non."]
+    },
+    "Q078": {
+      "text": "Hé, qu'est-ce qui se passe ? On dirait qu'il y a quelqu'un derrière vous ! Alors… vous vous retournez ?",
+      "answers": [
+        "Mais arrête ! J'ai eu trop peur !",
+        "Je l'avoue, je me suis fait avoir.",
+        "On ne me la fait pas, à moi !",
+        "Hein ? Quoi ?"
+      ]
+    },
+    "Q079": {
+      "text": "Jusqu'à quel point gonflez-vous un ballon ?",
+      "answers": [
+        "Le plus près possible de l'explosion !",
+        "Beaucoup… mais pas trop !",
+        "Je ne le fais pas… et s'il explosait ?"
+      ]
+    },
+    "Q080": {
+      "text": "S'il y a quelque chose que vous ne savez pas, l'admettez-vous clairement ?",
+      "answers": ["Bien sûr.", "Avouer, ce n'est pas facile !"]
+    },
+    "Q081": {
+      "text": "Dans un magasin, un employé vous présente un article qui ne vous plaît pas. Mais vous aimez bien cette personne. Que faites-vous ?",
+      "answers": ["Je refuse catégoriquement.", "Je refuse poliment.", "Je cède et je l'achète."]
+    },
+    "Q082": {
+      "text": "Le téléphone sonne ! Que faites-vous ?",
+      "answers": [
+        "Je réponds immédiatement !",
+        "J'attends un peu avant de répondre.",
+        "Je le laisse sonner."
+      ]
+    },
+    "Q083": {
+      "text": "Que faites-vous de votre argent de poche ?",
+      "answers": [
+        "Je l'économise !",
+        "Je dépense tout !",
+        "Je n'en dépense que la moitié.",
+        "Je ne reçois pas d'argent de poche !"
+      ]
+    },
+    "Q084": {
+      "text": "Explorer la jungle, ça vous intéresse ?",
+      "answers": ["Tiens, pourquoi pas ?", "Ça ne m'intéresse pas."]
+    },
+    "Q085": {
+      "text": "Quand vous êtes en groupe, est-ce que vous marchez toujours devant ?",
+      "answers": ["Bien sûr !", "Non."]
+    },
+    "Q086": {
+      "text": "Avez-vous déjà pris la décision de faire dix flexions abdominales par jour ? L'avez-vous respectée ?",
+      "answers": [
+        "Oui ! C'est facile !",
+        "Oui, mais c'est pénible.",
+        "Non ! Vous êtes dingue ou quoi ?"
+      ]
+    },
+    "Q087": {
+      "text": "Seriez-vous à l'aise si vous deviez donner votre avis à une personne très importante ?",
+      "answers": ["Bien sûr !", "Pas vraiment."]
+    },
+    "Q088": {
+      "text": "Vous participez à un diner très chic chez des amis. Comment vous comportez-vous ?",
+      "answers": [
+        "Je m'empiffre de bon coeur !",
+        "Je mange poliment et modérément.",
+        "J'emporte les restes à la maison !"
+      ]
+    },
+    "Q089": {
+      "text": "Vous découvrez un passage secret dans une cave. Que faites-vous ?",
+      "answers": ["Je fonce !", "Je n'ose pas y aller."]
+    },
+    "Q090": {
+      "text": "Le bruit et l'agitation autour de vous ne vous dérangent pas, n'est-ce pas ?",
+      "answers": ["Oui !", "Pas du tout !"]
+    },
+    "Q091": {
+      "text": "Vous êtes euphorique aujourd'hui ! Pourquoi ne pas l'exprimer par quelques pas de danse ?",
+      "answers": ["Oui !", "Pas question."]
+    },
+    "Q092": {
+      "text": "Vous trouvez quelque chose à un très bon prix ! Que faites-vous ?",
+      "answers": [
+        "Je l'achète tout de suite !",
+        "Je pèse le pour et le contre.",
+        "Je veux payer encore moins cher !"
+      ]
+    },
+    "Q093": {
+      "text": "Vous avez un examen important demain ! Que faites-vous ?",
+      "answers": [
+        "J'étudie toute la nuit.",
+        "Je ne m'en fais pas ! Tout ira bien !",
+        "Un examen ? Je crois que je suis malade…"
+      ]
+    },
+    "Q094": {
+      "text": "Vous avez une valise très lourde à porter. Comment vous y prenez-vous ?",
+      "answers": [
+        "Je la porte moi-même.",
+        "Je demande de l'aide.",
+        "Je la fais porter par un autre !"
+      ]
+    },
+    "Q095": {
+      "text": "Après avoir entendu une rumeur, vous comprenez que vous allez peut-être devenir riche ! Que faites-vous ?",
+      "answers": [
+        "Je la garde pour moi.",
+        "J'en parle à mes amis.",
+        "Je fais courir une autre rumeur !"
+      ]
+    },
+    "Q096": {
+      "text": "Vous rassemblez votre courage et allez dans un cimetière en pleine nuit… Vous tombez sur une femme trempée jusqu'aux os ! Que faire ?",
+      "answers": [
+        "Je m'enfuis en quatrième vitesse !",
+        "Et alors ? C'est une femme, point.",
+        "Je m'effondre et fais le mort !"
+      ]
+    },
+    "Q097": {
+      "text": "Vous tombez sur une connaissance à qui vous n'avez jamais vraiment parlé. Que faites-vous ?",
+      "answers": ["Je fais la causette.", "Je ne dis rien !", "Je trouve un prétexte pour partir !"]
+    },
+    "Q098": {
+      "text": "Vous voyez un ballon par terre. Que faites-vous ?",
+      "answers": ["Je tente un tir !", "Je le lance à la main !", "Cool, j'ai trouvé un ballon !"]
+    },
+    "Q099": {
+      "text": "Vous vous apercevez qu'un gâteau a dépassé sa date de péremption, mais seulement d'un jour. Que faites-vous ?",
+      "answers": [
+        "Aucun complexe ! À taaable !",
+        "Je prends le temps d'y réfléchir.",
+        "Je désigne quelqu'un pour y goûter."
+      ]
+    },
+    "Q100": {
+      "text": "Il y a un défilé dans la rue. Que faites-vous ?",
+      "answers": ["Je reste sur le trottoir.", "Je rejoins le défilé !", "Je m'en vais."]
+    },
+    "Q101": {
+      "text": "Vous repérez un navire abandonné en pleine mer ! Que contient ce navire, à votre avis ?",
+      "answers": [
+        "Un précieux butin !",
+        "Hiiiii ! Des fantômes !",
+        "Rien ! Ce n'est qu'un mirage !"
+      ]
+    },
+    "Q102": {
+      "text": "Vous avez cru entendre quelqu'un vous appeler, mais il n'y a personne autour de vous… Alors qu'est-ce que c'était ?",
+      "answers": [
+        "Mon imagination me joue des tours.",
+        "Quelqu'un se paie ma tête ou quoi ?",
+        "Hiiii ! Un fantôme !"
+      ]
+    },
+    "Q103": {
+      "text": "Vous voulez faire une déclaration d'amour à quelqu'un ! Comment vous y prenez-vous ?",
+      "answers": [
+        "Je lui montre un peu en plaisantant.",
+        "Je le lui montre en faisant le pitre !",
+        "Je le clame haut et fort !",
+        "Je le garde pour moi ! Trop risqué !"
+      ]
+    },
+    "Q104": {
+      "text": "Vous alliez prendre le dernier biscuit, mais votre ami l'engloutit sous votre nez ! Que faites-vous ?",
+      "answers": [
+        "Tant pis, ce n'est qu'un biscuit.",
+        "Je pique une colère au chocolat !",
+        "Je pleure mon biscuit perdu."
+      ]
+    },
+    "Q105": {
+      "text": "Vous rêvassez tranquillement… quand un ami vous asperge d'eau ! Quelle est votre réaction ?",
+      "answers": ["Ça me met en colère !", "Ça m'attriste.", "Yahou ! Bataille d'eau générale !"]
+    },
+    "Q106": {
+      "text": "Vous mangez au restaurant quand vous vous rendez compte que tout le monde est parti ! Que faites-vous ?",
+      "answers": [
+        "Tout seul ? J'appelle un serveur !",
+        "Tant qu'il y a à manger…",
+        "Je rafle les plats des autres tables !"
+      ]
+    },
+    "Q107": {
+      "text": "Dans une pièce de théâtre avec des amis, quel genre de rôle préférez-vous ?",
+      "answers": ["Le premier rôle !", "Le rôle secondaire.", "Juste un figurant."]
+    },
+    "Q108": {
+      "text": "En plein milieu d'un cours, il vous prend l'envie soudaine d'aller aux toilettes ! Que faire ?",
+      "answers": [
+        "Je demande la permission de sortir.",
+        "Je file à l'anglaise.",
+        "Je tiens jusqu'à la fin du cours."
+      ]
+    },
+    "Q109": {
+      "text": "Vous êtes dans le dernier kilomètre d'un marathon, mais vous êtes au bord de l'épuisement ! Que faites-vous ?",
+      "answers": [
+        "Je tiens bon ! Je vais jusqu'au bout !",
+        "Je m'arrête de courir.",
+        "Je trouve un raccourci."
+      ]
+    },
+    "Q110": {
+      "text": "Vous vous promenez quand une équipe de télévision vous aborde pour vous interviewer. Que faites-vous ?",
+      "answers": [
+        "Je m'enfuis ! C'est trop gênant !",
+        "Je réponds sérieusement.",
+        "Yahou ! Je passe à la télé !"
+      ]
+    },
+    "Q111": {
+      "text": "En vous promenant, vous remarquez une délicieuse odeur. Que faites-vous ?",
+      "answers": [
+        "J'essaie de deviner ce que c'est.",
+        "Je vais voir ce que c'est !",
+        "Tiens, c'est vrai, j'ai faim…"
+      ]
+    },
+    "Q112": {
+      "text": "Vous emballez les casse-croûte de la classe pour le pique-nique quand vous êtes pris de fringale. Que faites-vous ?",
+      "answers": [
+        "J'en mange juste un tout petit peu.",
+        "Je me retiens et je finis d'emballer.",
+        "Quels casse-croûte ? Déjà avalés !"
+      ]
+    },
+    "Q113": {
+      "text": "On vous a dit d'attendre dans une grande pièce vide. Comment réagissez-vous ?",
+      "answers": [
+        "J'attends tranquillement.",
+        "Je cherche quelque chose à faire.",
+        "Je vais faire un tour dehors.",
+        "Je m'assieds dans un coin !"
+      ]
+    },
+    "Q114": {
+      "text": "Le plat de résistance était déjà très copieux mais voilà votre dessert préféré qui arrive. Que faites-vous ?",
+      "answers": [
+        "Je le mange quand même, bien sûr !",
+        "J'abandonne. C'est trop énorme !",
+        "C'est le dessert que je préfère !"
+      ]
+    },
+    "Q115": {
+      "text": "Vous avez passé des heures à poser des dominos… Plus qu'un et c'est fini… OH, NON ! Vous les avez fait tomber ! Que faites-vous ?",
+      "answers": ["Quelle déception ! Je laisse tout tomber.", "J'enrage.", "Je recommence tout…"]
+    },
+    "Q116": {
+      "text": "Votre ami se met à pleurer devant vous ! Qu'est-ce qui a pu se passer ?",
+      "answers": [
+        "Il a dû se faire chahuter !",
+        "Il a dû se faire mal en tombant !",
+        "C'est peut-être à cause de moi ?"
+      ]
+    },
+    "Q117": {
+      "text": "Votre ami vous dit que vous avez mis votre chemise à l'envers. Que faites-vous ?",
+      "answers": ["Je rougis de honte !", "J'éclate de rire !", "Je dis que c'est ça, la mode !"]
+    },
+    "Q118": {
+      "text": "Un de vos amis fait une chute spectaculaire ! Que faites-vous ?",
+      "answers": ["Je l'aide à se relever !", "J'éclate de rire ! C'est trop drôle !"]
+    },
+    "Q119": {
+      "text": "Un ami vous raconte une blague absolument nulle ! Quelle est votre réaction ?",
+      "answers": [
+        "J'éclate de rire.",
+        "On va dire que je n'ai rien entendu…",
+        "Je le regarde d'un air consterné."
+      ]
+    },
+    "Q120": {
+      "text": "Vos amis semblent avoir une discussion amusante, mais vous êtes trop loin pour les entendre. Que faites-vous ?",
+      "answers": ["Je les rejoins !", "Ça ne m'intéresse pas.", "J'essaie d'écouter discrètement."]
+    },
+    "Q121": {
+      "text": "Êtes-vous toujours sincère quand vous présentez des excuses ?",
+      "answers": ["Bien sûr.", "Pas toujours."]
+    },
+    "Q122": {
+      "text": "Avez-vous déjà pris des bonnes résolutions pour la nouvelle année ?",
+      "answers": ["Bien sûr, c'est obligatoire !", "Non.", "Gné ? Kézaco ?"]
+    },
+    "Q123": {
+      "text": "Aimez-vous le karaoké ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q124": {
+      "text": "Vous aimez les fêtes endiablées ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q125": {
+      "text": "Vous préférez avoir des tas de choses à faire ou beaucoup de temps libre ?",
+      "answers": ["Des tas de choses à faire !", "Du temps libre !", "Un peu des deux !"]
+    },
+    "Q126": {
+      "text": "Préférez-vous jouer à l'extérieur plutôt qu'à l'intérieur ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q127": {
+      "text": "D'après vous, est-il parfois nécessaire de mettre ses propres erreurs sur le dos des autres ?",
+      "answers": ["Bien sûr !", "Surtout pas !"]
+    },
+    "Q128": {
+      "text": "D'après vous, c'est important de toujours chercher à être le meilleur ?",
+      "answers": ["Bien sûr !", "Non."]
+    },
+    "Q129": {
+      "text": "Êtes-vous du genre à arriver en retard pour vous faire désirer ?",
+      "answers": ["Oui.", "Non.", "Je ne sais pas."]
+    },
+    "Q130": {
+      "text": "La vie continue, quoi qu'il arrive. Vous êtes d'accord ?",
+      "answers": ["Bien sûr !", "Bof…"]
+    },
+    "Q131": {
+      "text": "Pensez-vous avoir de bonnes habitudes de travail ?",
+      "answers": ["Oui.", "Non.", "Oui, mais juste en sport."]
+    },
+    "Q132": {
+      "text": "Aimeriez-vous devenir célèbre ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q133": {
+      "text": "Est-ce que vous espérez grandir encore ?",
+      "answers": ["Ouais !", "Bien sûr que non."]
+    },
+    "Q134": {
+      "text": "Tout le monde rigole à une blague que vous trouvez nulle. Que faites-vous ?",
+      "answers": ["Rien.", "Je ris avec eux.", "Cela dépend de la situation."]
+    },
+    "Q135": {
+      "text": "Tout le monde partage un gâteau et il y a une part en rab. Que faites-vous ?",
+      "answers": ["Je la mange en douce.", "Je la propose aux autres.", "À l'attaque !"]
+    },
+    "Q136": {
+      "text": "Bonne nouvelle ou mauvaise nouvelle… Laquelle préférez-vous apprendre en premier ?",
+      "answers": ["La bonne.", "La mauvaise.", "Aucune des deux."]
+    },
+    "Q137": {
+      "text": "Vous est-il déjà arrivé d'appeler un professeur « maman » ou « papa » par accident ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q138": {
+      "text": "Vous arrive-t-il de parler sans réfléchir aux conséquences ?",
+      "answers": ["Oui."]
+    },
+    "Q139": {
+      "text": "Vous est-il déjà arrivé d'oublier que vous avez acheté un objet et d'en racheter un autre ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q140": {
+      "text": "Vous êtes-vous déjà dit « bon sang, quelle classe ! » en vous regardant dans le miroir ?",
+      "answers": ["Oui, car j'ai la classe !", "Pas vraiment…"]
+    },
+    "Q141": {
+      "text": "Vous êtes-vous déjà rendu compte que vous monopolisez la conversation ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q142": {
+      "text": "Avez-vous déjà dit votre nom à quelqu'un que vous connaissiez déjà ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q143": {
+      "text": "Vous êtes-vous déjà dit que vous pourriez trouver un trésor en creusant dans votre jardin ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q144": {
+      "text": "Vous est-il déjà arrivé de faire un bide en racontant une blague ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q145": {
+      "text": "Comment ça se passe chez vous, le matin ?",
+      "answers": ["C'est la course !", "Ça roule !", "Comme ci, comme ça."]
+    },
+    "Q146": {
+      "text": "Vous sentiriez-vous capable de sermonner quelqu'un qui aurait fait quelque chose de mal ?",
+      "answers": ["Bien sûr !", "Pas vraiment."]
+    },
+    "Q147": {
+      "text": "Une fois votre décision prise, allez-vous jusqu'au bout ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q148": {
+      "text": "Les gens attablés à côté de vous chantent « Joyeux anniversaire » à l'un des convives. Comment réagissez-vous ?",
+      "answers": ["Je ne fais rien.", "Je chante avec eux !", "Je m'en vais."]
+    },
+    "Q149": {
+      "text": "Le bruit court qu'un fantôme hante les toilettes de l'école. Quelle est votre réaction ?",
+      "answers": ["Au secours !!!", "J'y vais, pour voir."]
+    },
+    "Q150": {
+      "text": "Travaillez-vous beaucoup à l'école ?",
+      "answers": [
+        "Je travaille dur tous les jours.",
+        "J'étudie quand j'y pense.",
+        "Je fais le strict minimum.",
+        "Je n'y arriverai jamais…"
+      ]
+    },
+    "Q151": {
+      "text": "Vous voyez un interrupteur… Avouez ! Vous avez une envie irrépressible d'appuyer dessus, n'est-ce pas ?",
+      "answers": ["Oui.", "Non."]
+    },
+    "Q152": {
+      "text": "Vous découvrez un coffre au trésor très ancien caché au milieu de ruines. Que faites-vous ?",
+      "answers": ["Je l'ouvre !", "Je cherche des renforts."]
+    },
+    "Q153": {
+      "text": "Vous avez lamentablement échoué. C'est une grande déception pour votre entourage qui comptait sur vous. Que faites-vous ?",
+      "answers": [
+        "J'essaye de le cacher.",
+        "Je cherche une excuse.",
+        "Je m'effondre et fais le mort !"
+      ]
+    },
+    "Q154": {
+      "text": "Le jouet que vous avez acheté plein tarif hier est soldé à moitié prix aujourd'hui ! Comment le prenez-vous ?",
+      "answers": ["Ça me fend le coeur…", "J'enrage !", "Ce n'était pas mon jour…"]
+    },
+    "Q155": {
+      "text": "Un lit spacieux et confortable vous tend les bras. Votre première réaction…",
+      "answers": ["Sauter dessus !", "Je plonge !", "Me coucher"]
+    },
+    "Q156": {
+      "text": "Vous vous rendez compte que vos chaussettes sont dépareillées ! Que faites-vous ?",
+      "answers": ["Je rougis de honte !", "Encore ?!", "C'est fait exprès !"]
+    },
+    "Q157": {
+      "text": "Vous êtes sur le point d'acheter le dernier exemplaire d'un jeu quand quelqu’un s'en empare sous votre nez. Que faites-vous ?",
+      "answers": ["Rien, ce n'est qu'un jeu.", "Rends-moi ça !!!", "Je pleure."]
+    },
+    "Q158": {
+      "text": "Vous êtes au cinéma. Quel genre de film allez-vous voir ?",
+      "answers": ["Un film d'action.", "Une comédie dramatique.", "Un film romantique."]
+    },
+    "Q159": {
+      "text": "Vous dînez dans un restaurant chic réputé pour la qualité de sa cuisine ? Quel plat commandez-vous ?",
+      "answers": ["Un steak grillé !", "Un poisson vapeur.", "Peu importe ! Tout me tente !"]
+    },
+    "Q160": {
+      "text": "Vous faites une randonnée en montagne quand vous tombez sur une bifurcation. Quel chemin prenez-vous ?",
+      "answers": ["Le sentier.", "La route."]
+    },
+    "Q161": {
+      "text": "Le silence règne dans la salle quand vous entendez quelqu'un lâcher un vent ! Que faites-vous ?",
+      "answers": [
+        "J'éclate de rire !",
+        "On va dire que je n'ai rien entendu…",
+        "Pouah, je me bouche le nez !"
+      ]
+    },
+    "Q162": {
+      "text": "Vous courez un marathon et tombez face contre terre dès le départ. Que faites-vous ?",
+      "answers": ["Abandonner ? Jamais !", "Je laisse tomber.", "Je hurle : « Faux départ ! »"]
+    },
+    "Q163": {
+      "text": "On vous demande d'accomplir une tâche difficile. Comment vous y prenez-vous ?",
+      "answers": ["J'assure !", "Je demande de l'aide.", "Je délègue !"]
+    },
+    "Q164": {
+      "text": "On vous offre un paquet-cadeau. Que faites-vous ?",
+      "answers": [
+        "Je l'ouvrirai en arrivant chez moi.",
+        "Je le secoue dans tous les sens !",
+        "Je me précipite pour l'ouvrir !",
+        "C'est le plus petit de tous…"
+      ]
+    },
+    "Q165": {
+      "text": "On vous a invité à une fête du tonnerre. Quand vous arrivez sur place, il n'y a pas un chat. Vous vous dites…",
+      "answers": ["Que se passe-t-il ?", "Ce n'est pas le bon jour !?", "Que la fête commence !"]
+    },
+    "Q166": {
+      "text": "Vous avez gagné le gros lot à la tombola ! Vous vous dites…",
+      "answers": ["Yahou !", "Incroyable…", "C'est mon petit secret."]
+    },
+    "Q167": {
+      "text": "Un ami vous a préparé un repas immangeable. Vient alors la question fatidique : « c'était bon ? » que répondez-vous ?",
+      "answers": ["Beurk !", "J'esquisse un sourire.", "Hmm, un vrai régal…"]
+    },
+    "Q168": {
+      "text": "Un ami est un peu en retard. Ça vous agace ?",
+      "answers": ["Oui.", "Pas du tout !"]
+    },
+    "Q169": {
+      "text": "Un ami vous invite à dîner. Que répondez-vous ?",
+      "answers": ["J'arrive !", "Non merci.", "D'accord…"]
+    },
+    "Q170": {
+      "text": "Un ami refuse de vous parler, alors qu'hier encore vous vous entendiez à merveille. Que s'est-il passé ?",
+      "answers": ["Il est peut-être malade", "Il a besoin de réfléchir", "Comment ça se fait ?"]
+    },
+    "Q171": {
+      "text": "Vos amis sont en train d'organiser une sortie, mais vous êtes trop loin pour les entendre. Qu'en pensez-vous ?",
+      "answers": ["Je veux en être !", "Et alors ?", "Pourvu qu'ils m'invitent !"]
+    }
+  }
+}

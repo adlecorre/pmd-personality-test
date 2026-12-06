@@ -6,18 +6,24 @@
   gap: 8px;
 }
 
+/* 40 px source scaled 3x: integer factor keeps every pixel square. */
 .picture {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 120px;
   height: 120px;
+  box-sizing: content-box;
   border-radius: var(--radius);
   border: var(--pixel) solid var(--dialog-border);
   box-shadow: inset 0 0 0 var(--pixel) var(--dialog-border-inner);
-  background: radial-gradient(circle at 50% 40%, #fff6c4, var(--accent) 70%);
-  color: var(--night);
-  font-size: 54px;
+  background: var(--dialog-bg);
   image-rendering: pixelated;
+}
+
+@media (min-width: 720px) {
+  .picture {
+    width: 160px;
+    height: 160px;
+  }
 }
 
 .caption {
