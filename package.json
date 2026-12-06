@@ -1,6 +1,7 @@
 {
   "name": "pmd-personality-test",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "description": "A fan-made web recreation of the Pokémon Mystery Dungeon personality test.",
   "type": "module",

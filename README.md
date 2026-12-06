@@ -129,6 +129,8 @@ they are:
 
 ## Credits and licences
 
+The code is released under the [MIT License](LICENSE). The assets below keep their own licences.
+
 Fan project, not affiliated with Nintendo, Creatures, GAME FREAK, Spike Chunsoft or The Pokémon Company.
 Pokémon and Pokémon Mystery Dungeon are trademarks of their respective owners.
 
