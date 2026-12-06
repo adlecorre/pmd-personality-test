@@ -2,7 +2,7 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TIERS } from '../domain/every-pool.ts';
-import { SUSPENSE_MS, TierReveal, hasSuspense, useSuspense } from './TierReveal.tsx';
+import { TierReveal, suspenseMs, useSuspense } from './TierReveal.tsx';
 
 const setReducedMotion = (reduced: boolean) => {
   vi.spyOn(window, 'matchMedia').mockImplementation(
@@ -41,14 +41,10 @@ describe('TierReveal', () => {
       unmount();
       return count;
     });
-    // Legendary adds the suspense, a shake and a fanfare rather than new layers.
-    const [common, uncommon, rare, epic, legendary, mythical] = counts;
-    expect(common).toBe(0);
-    expect(uncommon).toBeGreaterThan(0);
-    expect(rare).toBeGreaterThan(uncommon ?? 0);
-    expect(epic).toBeGreaterThan(rare ?? 0);
-    expect(legendary).toBe(epic);
-    expect(mythical).toBeGreaterThan(legendary ?? 0);
+    expect(counts[0]).toBe(0);
+    for (let i = 1; i < counts.length; i++) {
+      expect(counts[i], TIERS[i]).toBeGreaterThan(counts[i - 1] ?? 0);
+    }
   });
 
   it('hides the portrait while waiting', () => {
@@ -80,21 +76,26 @@ describe('TierReveal', () => {
 
 describe('suspense', () => {
   it('applies to Legendary and Mythical only, never with reduced motion', () => {
-    expect(TIERS.filter((tier) => hasSuspense(tier, false))).toEqual(['legendary', 'mythical']);
-    expect(hasSuspense('mythical', true)).toBe(false);
-    expect(hasSuspense(undefined, false)).toBe(false);
+    expect(TIERS.filter((tier) => suspenseMs(tier, false) > 0)).toEqual(['legendary', 'mythical']);
+    expect(suspenseMs('mythical', false)).toBeGreaterThan(suspenseMs('legendary', false));
+    expect(suspenseMs('mythical', true)).toBe(0);
+    expect(suspenseMs(undefined, false)).toBe(0);
   });
 
-  it('lasts SUSPENSE_MS once active, then ends for good', () => {
+  it('lasts its length once started, then ends for good', () => {
     vi.useFakeTimers();
-    const { result, rerender } = renderHook(({ active }) => useSuspense(active), {
-      initialProps: { active: false },
+    const { result, rerender } = renderHook(({ ms }) => useSuspense(ms), {
+      initialProps: { ms: 0 },
     });
     expect(result.current).toBe(false);
-    rerender({ active: true });
+    rerender({ ms: 1500 });
     expect(result.current).toBe(true);
     act(() => {
-      vi.advanceTimersByTime(SUSPENSE_MS);
+      vi.advanceTimersByTime(1499);
+    });
+    expect(result.current).toBe(true);
+    act(() => {
+      vi.advanceTimersByTime(1);
     });
     expect(result.current).toBe(false);
   });

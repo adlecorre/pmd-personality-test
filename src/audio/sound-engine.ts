@@ -1,9 +1,20 @@
 import { MUSIC_SRC, MUSIC_VOLUME } from '../app-config.ts';
 
-export type Sfx = 'move' | 'confirm' | 'chime' | 'fanfare' | 'jingle';
+export type Sfx = 'move' | 'confirm' | 'chime' | 'fanfare' | 'jingle' | 'charge' | 'chargeLong';
+
+type Note = readonly [frequency: number, start: number, length: number];
+
+/** A drum roll that speeds up and rises in pitch over `seconds`, for the suspense. */
+function charge(seconds: number): Note[] {
+  const notes: Note[] = [];
+  for (let t = 0, gap = 0.16; t < seconds; t += gap, gap = Math.max(0.035, gap * 0.9)) {
+    notes.push([110 * 2 ** ((t / seconds) * 2), t, 0.03]);
+  }
+  return notes;
+}
 
 /** Square-wave notes per effect: [frequency in Hz, start in s, length in s]. */
-const SFX_NOTES: Readonly<Record<Sfx, readonly (readonly [number, number, number])[]>> = {
+const SFX_NOTES: Readonly<Record<Sfx, readonly Note[]>> = {
   /** A soft tick. */
   move: [[880, 0, 0.05]],
   /** A rising chirp. */
@@ -23,6 +34,9 @@ const SFX_NOTES: Readonly<Record<Sfx, readonly (readonly [number, number, number
     [784, 0.2, 0.1],
     [1047, 0.3, 0.5],
   ],
+  /** Suspense before a Legendary (1.5 s) and a Mythical (2.2 s). */
+  charge: charge(1.5),
+  chargeLong: charge(2.2),
   /** Mythical reveal: a quick run up, a dip, and a long high note. */
   jingle: [
     [784, 0, 0.07],

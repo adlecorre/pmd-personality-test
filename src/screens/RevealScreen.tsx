@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { DialogBox } from '../components/DialogBox.tsx';
 import { Portrait, portraitSrc } from '../components/Portrait.tsx';
 import { ChoiceList } from '../components/ChoiceList.tsx';
-import { TierReveal, hasSuspense, useSuspense } from '../components/TierReveal.tsx';
+import { TierReveal, suspenseMs, useSuspense } from '../components/TierReveal.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
 import type { QuizMode } from '../domain/config.ts';
@@ -61,7 +61,7 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   const [shareStatus, setShareStatus] = useState<Status>('idle');
   const lastPage = page === pages.length - 1;
   // Legendary and Mythical: a pause before the last page, so the name is not typed early.
-  const waiting = useSuspense(lastPage && hasSuspense(tier?.id, reduced));
+  const waiting = useSuspense(lastPage ? suspenseMs(tier?.id, reduced) : 0);
   const segments = waiting ? [] : (pages[page] ?? []);
   const { count, done, finish } = useTypewriter(plainText(segments), reduced);
   const finished = lastPage && done && !waiting;

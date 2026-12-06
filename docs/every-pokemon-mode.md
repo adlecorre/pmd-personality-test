@@ -176,14 +176,16 @@ Points to watch:
 
 The reveal grows with the tier, on top of the current one (flash, nature, Pokémon):
 
-| Tier      | Addition                                                                                   |
-| --------- | ------------------------------------------------------------------------------------------ |
-| Common    | Current reveal                                                                             |
-| Uncommon  | A few sparkles around the portrait                                                         |
-| Rare      | Tier-coloured portrait frame, rising sparkles, a short chime                               |
-| Epic      | Coloured flash, light rays behind the portrait, the background shifts to the tier's colour |
-| Legendary | Longer pause before the reveal, gold background and rays, light shake, fanfare             |
-| Mythical  | All of the above, rainbow background cycle, particle burst, its own jingle                 |
+| Tier      | Addition                                                                                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Common    | Current reveal, with the tier under the portrait                                                                                                                                  |
+| Uncommon  | Tier-coloured frame, a few twinkling sparkles                                                                                                                                     |
+| Rare      | More sparkles, rising; a pulsing halo and a glint sweeping across the portrait; a chime                                                                                           |
+| Epic      | Coloured flash, a shock wave, the portrait spins in like a card turned over, light rays, the background takes the tier's colour                                                   |
+| Legendary | Suspense first (1.5 s: the screen dims, light gathers into an orb, a drum roll rises), then gold: two shock waves, two sets of rays, gold burst and gold rain, a shake, a fanfare |
+| Mythical  | Longer suspense (2.2 s, rainbow orb), then three shock waves, a rainbow background and halo, a burst in every colour, confetti, a stronger shake, its own jingle                  |
+
+During the suspense the dialog box stays empty, so the name is not given away before the portrait.
 
 With reduced motion, every tier keeps only its coloured frame and its name; the tier is also part of
 the result announced to screen readers. Sounds play only when sound is on.

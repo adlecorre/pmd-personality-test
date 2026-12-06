@@ -1,6 +1,9 @@
 /*
  * Tier effects around the result portrait (Every Pokémon mode). Every effect is decorative and
  * only rendered without reduced motion; --tier-color comes from global.css.
+ *
+ * Timeline once the Pokémon shows (0 s): flash and shock waves, the picture spins in (1.1 s),
+ * then rays, sparkles and the burst; glint and glow keep going while the result is on screen.
  */
 
 .stage {
@@ -21,136 +24,199 @@
   pointer-events: none;
 }
 
-/* Legendary and up: a short shake as the portrait lands. */
-.shake {
-  animation: shake 0.5s steps(10) 0.1s;
-}
-
-@keyframes shake {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-6px, 3px);
-  }
-  40% {
-    transform: translate(5px, -4px);
-  }
-  60% {
-    transform: translate(-4px, -2px);
-  }
-  80% {
-    transform: translate(3px, 3px);
-  }
-}
-
-/* Suspense before a Legendary or Mythical: the screen dims and three dots blink. */
-.suspense {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgb(0 0 0 / 55%);
-  animation: fade-in 0.4s ease-out both;
-  pointer-events: none;
-}
-
-.dots {
-  display: flex;
-  gap: 18px;
-}
-
-.dots span {
-  width: 18px;
-  height: 18px;
-  background: var(--tier-color);
-  animation: blink 0.9s steps(2) infinite;
-}
-
-.dots span:nth-child(2) {
-  animation-delay: 0.3s;
-}
-
-.dots span:nth-child(3) {
-  animation-delay: 0.6s;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.15;
-  }
-}
-
-/* Epic and up: the whole background takes the tier's colour, after a coloured flash. */
-.tint {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--tier-color);
-  mix-blend-mode: color;
-  opacity: 0.75;
-  animation: fade-in 0.8s ease-out both;
-  pointer-events: none;
-}
-
-.flash {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: var(--tier-color);
-  animation: flash 0.9s ease-out both;
-  pointer-events: none;
-}
-
-@keyframes flash {
-  from {
-    opacity: 0.85;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 
-/* Mythical: the background cycles through the rainbow. */
+/* ---- Suspense (Legendary, Mythical): the screen dims, light gathers into a growing orb. ---- */
+
+.suspense {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(0 0 0 / 35%), rgb(0 0 0 / 80%));
+  animation: fade-in 0.5s ease-out both;
+  pointer-events: none;
+}
+
+.gather {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4px;
+  background: var(--tier-color);
+  box-shadow: 0 0 12px var(--tier-color);
+  opacity: 0;
+  animation: gather 0.9s ease-in calc(var(--i) * 0.07s) infinite;
+}
+
+@keyframes gather {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+    transform: translate(0, 0) scale(0.3);
+  }
+}
+
+.orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 20%, var(--tier-color) 60%, transparent 72%);
+  box-shadow: 0 0 40px 10px var(--tier-color);
+  animation: orb 1.5s ease-in both;
+}
+
+[data-tier='mythical'] .orb {
+  animation:
+    orb 2.2s ease-in both,
+    hue 1.2s linear infinite;
+}
+
+@keyframes orb {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  /* A heartbeat that speeds up, then the orb swells before bursting. */
+  35% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.6);
+  }
+  68% {
+    transform: scale(1.3);
+  }
+  80% {
+    transform: scale(2.4);
+  }
+  86% {
+    transform: scale(2);
+  }
+  100% {
+    transform: scale(5);
+    opacity: 1;
+  }
+}
+
+@keyframes hue {
+  to {
+    filter: hue-rotate(1turn);
+  }
+}
+
+/* ---- Full-screen layers (Epic and up) ---- */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(circle, #fff 10%, var(--tier-color) 70%);
+  animation: flash 0.6s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* The whole background takes the tier's colour (a plain veil: blending turns gold to khaki). */
+.tint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--tier-color), #fff 35%),
+    var(--tier-color) 70%
+  );
+  /* Strong enough to hold the colour while the animated background cycles under it. */
+  opacity: 0.82;
+  animation: fade-in 0.8s ease-out both;
+  pointer-events: none;
+}
+
+/* Mythical: the background cycles through the rainbow (hue turns, so the gradient never seams). */
 .rainbow {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    120deg,
-    #ff5f6d,
-    #ffc371,
-    #f9f871,
-    #67e8a3,
-    #5ec8ff,
-    #b18cff,
-    #ff5f6d
-  );
-  background-size: 300% 300%;
+  background: linear-gradient(120deg, #ff5f6d, #ffc371, #67e8a3, #5ec8ff, #b18cff);
   mix-blend-mode: color;
   opacity: 0.8;
   animation:
     fade-in 0.8s ease-out both,
-    rainbow 6s linear infinite;
+    hue 5s linear infinite;
   pointer-events: none;
 }
 
-@keyframes rainbow {
+/* Legendary: gold sparkles falling; Mythical: confetti in every colour. Behind the dialogs. */
+.goldRain,
+.confetti {
+  position: fixed;
+  z-index: -1;
+  top: -20px;
+  left: var(--x);
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  animation: fall var(--duration) linear calc(0.3s + var(--delay)) infinite both;
+}
+
+.goldRain {
+  background:
+    linear-gradient(var(--tier-color), var(--tier-color)) center / 3px 100% no-repeat,
+    linear-gradient(var(--tier-color), var(--tier-color)) center / 100% 3px no-repeat;
+  filter: drop-shadow(0 0 4px var(--tier-color));
+}
+
+.confetti {
+  width: 9px;
+  height: 15px;
+  background: hsl(var(--hue) 95% 62%);
+}
+
+@keyframes fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(24px, 55vh) rotate(1turn);
+  }
   to {
-    background-position: 300% 0;
+    transform: translate(-12px, 110vh) rotate(2turn);
   }
 }
 
-/* Epic and up: light rays turning slowly behind the portrait. */
-.rays {
+/* ---- Around the portrait ---- */
+
+/* Epic and up: light rays turning behind the portrait; Legendary and up: a second set against them. */
+.rays,
+.raysBack {
   position: absolute;
-  inset: -60%;
+  inset: -70%;
   background: repeating-conic-gradient(
     from 0deg,
     color-mix(in srgb, var(--tier-color) 70%, transparent) 0deg 10deg,
@@ -158,13 +224,58 @@
   );
   mask-image: radial-gradient(circle, #000 15%, transparent 65%);
   animation:
-    fade-in 0.6s ease-out both,
+    rays-in 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.3s both,
     spin 18s linear infinite;
+}
+
+.raysBack {
+  inset: -90%;
+  background: repeating-conic-gradient(
+    from 15deg,
+    color-mix(in srgb, #fff 45%, transparent) 0deg 4deg,
+    transparent 4deg 24deg
+  );
+  animation:
+    rays-in 1.2s ease-out 0.5s both,
+    spin 26s linear infinite reverse;
+}
+
+@keyframes rays-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
 }
 
 @keyframes spin {
   to {
     transform: rotate(1turn);
+  }
+}
+
+/* Epic and up: shock waves as the portrait lands. */
+.shockwave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px;
+  border: 6px solid var(--tier-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: shockwave 0.9s ease-out calc(0.1s + var(--i) * 0.22s) both;
+}
+
+@keyframes shockwave {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+    border-width: 1px;
   }
 }
 
@@ -188,7 +299,7 @@
 }
 
 .rising {
-  animation: rise 1.8s ease-out calc(var(--i) * 0.2s) infinite;
+  animation: rise 1.8s ease-out calc(0.4s + var(--i) * 0.15s) infinite;
 }
 
 @keyframes twinkle {
@@ -214,29 +325,174 @@
   }
   100% {
     opacity: 0;
-    transform: translateY(-50px) scale(0.6);
+    transform: translateY(-60px) scale(0.6);
   }
 }
 
-/* Mythical: a burst of rainbow particles from the portrait. */
-.particle {
+/* Legendary: a burst of gold; Mythical: a bigger burst in every colour. */
+.particle,
+.goldParticle {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 9px;
   height: 9px;
   margin: -4px;
+  animation: burst 1.3s cubic-bezier(0.1, 0.7, 0.3, 1) 0.4s both;
+}
+
+.particle {
   background: hsl(var(--hue) 100% 65%);
-  animation: burst 1.1s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+  box-shadow: 0 0 8px hsl(var(--hue) 100% 65%);
+}
+
+.goldParticle {
+  background: var(--tier-color);
+  box-shadow: 0 0 8px var(--tier-color);
 }
 
 @keyframes burst {
   from {
     opacity: 1;
-    transform: translate(0, 0) scale(1.4);
+    transform: translate(0, 0) scale(1.6);
   }
   to {
     opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(0.6);
+    transform: translate(var(--dx), var(--dy)) scale(0.5);
+  }
+}
+
+/* ---- The portrait itself ---- */
+
+/* Epic and up: the picture spins in like a card turned over, glowing white, then settles. */
+.flip [data-picture] img {
+  animation: flip-in 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes flip-in {
+  0% {
+    transform: perspective(400px) rotateY(-540deg) scale(0.4);
+    filter: brightness(5);
+  }
+  70% {
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Rare and up: a soft halo, and a glint sweeping across the picture now and then. */
+.glow [data-picture] {
+  animation: glow 1.6s ease-in-out 0.6s infinite alternate;
+}
+
+.glow [data-picture]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 75%) 45%, transparent 55%);
+  transform: translateX(-120%);
+  animation: glint 3s ease-in-out 0.8s infinite;
+  pointer-events: none;
+}
+
+/* Mythical: the halo cycles through the rainbow (the picture itself keeps its colours). */
+[data-tier='mythical'].glow [data-picture] {
+  animation: rainbow-glow 2.4s linear 0.6s infinite;
+}
+
+@keyframes rainbow-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 30px 8px #ff5f6d;
+  }
+  20% {
+    box-shadow: 0 0 30px 8px #ffc371;
+  }
+  40% {
+    box-shadow: 0 0 30px 8px #67e8a3;
+  }
+  60% {
+    box-shadow: 0 0 30px 8px #5ec8ff;
+  }
+  80% {
+    box-shadow: 0 0 30px 8px #b18cff;
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px 2px var(--tier-color);
+  }
+  to {
+    box-shadow: 0 0 34px 10px var(--tier-color);
+  }
+}
+
+@keyframes glint {
+  0% {
+    transform: translateX(-120%);
+  }
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Legendary: a shake as the portrait lands; Mythical: a stronger, longer one. */
+.shake {
+  animation: shake 0.5s steps(10) 0.1s;
+}
+
+.shakeHard {
+  animation: shake-hard 0.8s steps(16) 0.05s;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6px, 3px);
+  }
+  40% {
+    transform: translate(5px, -4px);
+  }
+  60% {
+    transform: translate(-4px, -2px);
+  }
+  80% {
+    transform: translate(3px, 3px);
+  }
+}
+
+@keyframes shake-hard {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  12% {
+    transform: translate(-12px, 6px) rotate(-2deg);
+  }
+  25% {
+    transform: translate(10px, -8px) rotate(2deg);
+  }
+  37% {
+    transform: translate(-9px, -4px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(8px, 6px) rotate(1deg);
+  }
+  62% {
+    transform: translate(-5px, 3px);
+  }
+  75% {
+    transform: translate(4px, -3px);
+  }
+  87% {
+    transform: translate(-2px, 1px);
   }
 }

@@ -6,6 +6,13 @@
   gap: 8px;
 }
 
+.pictureBox {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
 /* 40 px source scaled 3x: integer factor keeps every pixel square. */
 .picture {
   display: block;

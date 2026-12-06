@@ -31,7 +31,10 @@ export function Portrait({ src, name, tier }: PortraitProps) {
       animate={{ scale: 1, opacity: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 16 }}
     >
-      <img className={styles.picture} src={src} alt="" width={40} height={40} />
+      {/* data-picture: hook for the tier effects drawn over the picture (TierReveal). */}
+      <span className={styles.pictureBox} data-picture>
+        <img className={styles.picture} src={src} alt="" width={40} height={40} />
+      </span>
       <figcaption className={styles.caption}>
         {name}
         {tier && <span className={styles.tier}>{tier.label}</span>}
