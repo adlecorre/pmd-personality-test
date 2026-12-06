@@ -35,16 +35,26 @@ def rarity(capture_rate, egg_cycles):
     return (capture_rate / 255) ** 0.5 * min(1, 20 / egg_cycles) ** 0.5
 
 
-# Tiers: legendary and mythical by their official status, the others by their rarity weight.
-TIER_THRESHOLDS = [(0.33, "Épique"), (0.45, "Rare"), (0.80, "Peu commun")]
+# Tiers: share of the pool in each tier, from the most common to the rarest. The pool is ranked by
+# rarity weight (rarest first), ties broken by the base stat total of the line's strongest evolution.
+TIER_SHARES = [("Commun", 25), ("Peu commun", 25), ("Rare", 20), ("Épique", 15), ("Légendaire", 10),
+               ("Mythique", 5)]
 
 
-def tier(species, weight):
-    if species["is_mythical"]:
-        return "Mythique"
-    if species["is_legendary"]:
-        return "Légendaire"
-    return next((name for limit, name in TIER_THRESHOLDS if weight < limit), "Commun")
+def assign_tiers(pool):
+    ranked = sorted(pool, key=lambda s: (s["rarity"], -s["final_bst"], s["id"]))
+    start, cumulative = 0, 0
+    for name, share in reversed(TIER_SHARES):
+        cumulative += share
+        end = round(len(pool) * cumulative / 100)
+        for s in ranked[start:end]:
+            s["tier"] = name
+        start = end
+
+
+# The quiz's balanced draw gives each of the 16 natures about the same share of players; the three
+# neutral natures (Hardy, Docile, Quirky) all lead to the "balanced" Pokémon.
+PLAYER_NATURES_PER_GROUP = {"Équilibré": 3}
 
 # Below this affinity (in standard deviations), no nature stands out: the species is "balanced".
 NEUTRAL_BELOW = 1.0
@@ -81,7 +91,7 @@ TYPE_FR = {"normal": "Normal", "fire": "Feu", "water": "Eau", "grass": "Plante",
            "dark": "Ténèbres", "steel": "Acier", "fairy": "Fée"}
 
 QUERY = """{ species: pokemonspecies(limit: 2000) {
-  id name capture_rate hatch_counter gender_rate is_baby is_legendary is_mythical generation_id evolves_from_species_id
+  id name evolution_chain_id capture_rate hatch_counter gender_rate is_baby is_legendary is_mythical generation_id evolves_from_species_id
   names: pokemonspeciesnames(where: {language_id: {_eq: 5}}) { name }
   pokemons(where: {is_default: {_eq: true}}) {
     pokemonstats { base_stat stat { name } }
@@ -143,8 +153,27 @@ def main():
         z = {k: (s["shape"][k] - mean[k]) / sd[k] for k in STATS}
         s["affinity"] = sorted(((z[up] - z[down], n) for n, (up, down) in NATURES.items()), reverse=True)
 
-    weights = {s["id"]: rarity(s["capture_rate"], s["hatch_counter"]) for s in pool}
-    weight_sum = sum(weights.values())
+    # Strongest evolution of each line: the highest base stat total in the evolution chain.
+    chain_bst = {}
+    for sp in species:
+        if sp["pokemons"]:
+            bst = sum(st["base_stat"] for st in sp["pokemons"][0]["pokemonstats"])
+            chain_bst[sp["evolution_chain_id"]] = max(chain_bst.get(sp["evolution_chain_id"], 0), bst)
+    for s in pool:
+        s["rarity"] = rarity(s["capture_rate"], s["hatch_counter"])
+        s["final_bst"] = chain_bst[s["evolution_chain_id"]]
+        s["group"] = "Équilibré" if s["affinity"][0][0] < NEUTRAL_BELOW else NATURE_FR[s["affinity"][0][1]]
+        s["gender"] = gender(s["gender_rate"])
+    assign_tiers(pool)
+
+    # Share of players: a player of the matching nature and gender gets one of the candidates at random.
+    for s in pool:
+        share = 0.0
+        for index in (1, 2):  # boy, girl: half of the players each
+            if s["gender"][index]:
+                candidates = sum(1 for o in pool if o["group"] == s["group"] and o["gender"][index])
+                share += 0.5 * PLAYER_NATURES_PER_GROUP.get(s["group"], 1) / 16 / candidates
+        s["share"] = share
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
@@ -153,12 +182,13 @@ def main():
                       *(STAT_FR[k] for k in ["hp", *STATS]), "Total",
                       "Nature 1", "Affinité 1", "Nature 2", "Affinité 2",
                       "Genre", "Garçon", "Fille",
-                      "Taux de capture", "Cycles d'éclosion", "Rareté (1 sur N)", "Palier",
+                      "Taux de capture", "Cycles d'éclosion", "Score de rareté", "Évolution finale (total)", "Palier",
+                      "Part des joueurs (1 sur N)",
                       "Catégorie", "Portrait PMD"])
         for s in pool:
             (a1, n1), (a2, n2) = s["affinity"][:2]
             neutral = a1 < NEUTRAL_BELOW
-            label, boy, girl = gender(s["gender_rate"])
+            label, boy, girl = s["gender"]
             category = ("Légendaire" if s["is_legendary"] else "Fabuleux" if s["is_mythical"]
                         else "Bébé" if s["is_baby"] else "")
             portrait = has_portrait(tracker, s["id"])
@@ -169,7 +199,8 @@ def main():
                 "Équilibré" if neutral else NATURE_FR[n1], f"{a1:.2f}",
                 "" if neutral else NATURE_FR[n2], "" if neutral else f"{a2:.2f}",
                 label, "oui" if boy else "non", "oui" if girl else "non",
-                s["capture_rate"], s["hatch_counter"], round(weight_sum / weights[s["id"]]), tier(s, weights[s["id"]]),
+                s["capture_rate"], s["hatch_counter"], f"{s['rarity']:.3f}", s["final_bst"], s["tier"],
+                round(1 / s["share"]),
                 category, "oui" if portrait else "non",
             ])
 
@@ -180,7 +211,9 @@ def main():
          for n in NATURES), reverse=True))
     print("no portrait:", [s["name"] for s in pool if not has_portrait(tracker, s["id"])])
     print("form-only check:", [n for n in FORM_ONLY_EVOLUTION if n not in {s["name"] for s in species}])
-    print("max/min rarity:", round(max(weights.values()) / min(weights.values()), 1))
+    tiers = [name for name, _ in TIER_SHARES]
+    print("tier sizes:", {t: sum(1 for s in pool if s["tier"] == t) for t in tiers})
+    print("players per tier:", {t: f"{100 * sum(s['share'] for s in pool if s['tier'] == t):.1f}%" for t in tiers})
 
 
 if __name__ == "__main__":
