@@ -186,7 +186,14 @@ Next:
 
 - [ ] End-to-end tests with Playwright, run in CI.
 - [ ] Accessibility audit (axe) and Lighthouse score ≥ 90 in every category.
-- [ ] Social preview image, screenshots in this README.
-- [ ] Share the result as an image: the portrait and the final dialog box, as a PNG.
+- [ ] Screenshots in this README.
+- [ ] Sharing: a social preview image for links (Open Graph), and the result as a PNG (the portrait
+      and the final dialog box).
+- [ ] Partner choice, as in the games: after the result, pick a partner among the starters, not of
+      your own type.
+- [ ] All-Stars collection: the Pokémon you got, kept in the browser ("12 / 335"), with their tier.
+- [ ] Rare shiny portraits in the All-Stars mode, where the Sprite Repository has them.
+- [ ] Single-game test: questions from Rescue Team only, or Explorers only (each question already
+      names its games).
 - [ ] Music picker: the title theme of each game generation (Rescue Team, Explorers, and later
       ones), remembered between visits.
