@@ -47,9 +47,13 @@ describe('App', () => {
     const menu = within(screen.getByRole('menu', { name: 'What next?' }));
     expect(menu.getByRole('menuitem', { name: 'Score details' })).toHaveFocus();
     await user.keyboard('{Enter}');
-    expect(screen.getByRole('table')).toBeInTheDocument();
-    expect(menu.getByRole('menuitem', { name: 'Back' })).toHaveFocus();
-    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}'); // Play again
+    const scores = screen.getByRole('dialog', { name: 'Score details' });
+    expect(within(scores).getByRole('table')).toBeInTheDocument();
+    expect(within(scores).getByRole('button', { name: 'Back' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(menu.getByRole('menuitem', { name: 'Score details' })).toHaveFocus();
+    await user.keyboard('{ArrowRight}{ArrowRight}{Enter}'); // Play again
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
@@ -119,7 +123,7 @@ describe('App', () => {
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('You will be a Slowpoke!');
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Rarity: Uncommon');
     await readReveal(user);
-    expect(screen.getByRole('figure')).toHaveTextContent('SlowpokeRarity: Uncommon');
+    expect(screen.getByRole('figure')).toHaveTextContent('SlowpokeRelaxed natureRarity: Uncommon');
     expect(screen.getByRole('figure').querySelector('img')).toHaveAttribute(
       'src',
       '/portraits/every/slowpoke.png',

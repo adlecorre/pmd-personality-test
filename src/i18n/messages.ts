@@ -17,6 +17,8 @@ export interface Messages {
   /** Rarity tier names, Every Pokémon mode. */
   tiers: Readonly<Record<Tier, string>>;
   tierLabel: (tier: string) => string;
+  /** The player's nature on the result card. */
+  natureLine: (nature: string) => string;
   sound: string;
   soundOn: string;
   soundOff: string;
@@ -84,6 +86,7 @@ const en: Messages = {
     mythical: 'Mythical',
   },
   tierLabel: (tier) => `Rarity: ${tier}`,
+  natureLine: (nature) => `${nature} nature`,
   sound: 'Sound',
   soundOn: 'Sound on',
   soundOff: 'Sound off',
@@ -159,6 +162,7 @@ const fr: Messages = {
     mythical: 'Mythique',
   },
   tierLabel: (tier) => `Rareté${NB}: ${tier}`,
+  natureLine: (nature) => `Type ${nature}`,
   sound: 'Son',
   soundOn: 'Son activé',
   soundOff: 'Son coupé',

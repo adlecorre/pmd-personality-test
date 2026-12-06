@@ -16,12 +16,14 @@ export const portraitSrc = (result: Pick<QuizResult, 'pokemon' | 'every'>) =>
 interface PortraitProps {
   src: string;
   name: string;
+  /** The player's nature, as a short line under the name. */
+  nature?: string | undefined;
   /** Rarity tier and its label, Every Pokémon mode only. */
   tier?: { readonly id: Tier; readonly label: string } | undefined;
 }
 
-/** Framed 40×40 pixel portrait, scaled up crisply, popping in with a spring. */
-export function Portrait({ src, name, tier }: PortraitProps) {
+/** Result card: the 40×40 portrait scaled up crisply, name, nature and tier; pops in with a spring. */
+export function Portrait({ src, name, nature, tier }: PortraitProps) {
   const reduced = useReducedMotion();
   return (
     <motion.figure
@@ -36,7 +38,8 @@ export function Portrait({ src, name, tier }: PortraitProps) {
         <img className={styles.picture} src={src} alt="" width={40} height={40} />
       </span>
       <figcaption className={styles.caption}>
-        {name}
+        <span className={styles.name}>{name}</span>
+        {nature && <span className={styles.nature}>{nature}</span>}
         {tier && <span className={styles.tier}>{tier.label}</span>}
       </figcaption>
     </motion.figure>

@@ -1,3 +1,5 @@
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useSound } from '../audio/SoundContext.tsx';
 import styles from './ChoiceList.module.css';
@@ -13,6 +15,10 @@ interface ChoiceListProps {
   active: boolean;
   /** An answer to pick (radio group, the default) or a list of commands (menu). */
   kind?: 'radiogroup' | 'menu';
+  /** A column with the cursor (default), or a row of buttons with an icon each. */
+  layout?: 'column' | 'row';
+  /** One icon per choice, shown in the row layout. */
+  icons?: readonly IconDefinition[];
 }
 
 /**
@@ -27,6 +33,8 @@ export function ChoiceList({
   label,
   active,
   kind = 'radiogroup',
+  layout = 'column',
+  icons,
 }: ChoiceListProps) {
   const [selected, setSelected] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -83,6 +91,7 @@ export function ChoiceList({
       aria-label={label}
       className={styles.list}
       data-active={active}
+      data-layout={layout}
       onKeyDown={onKeyDown}
     >
       {choices.map((choice, index) => (
@@ -109,7 +118,11 @@ export function ChoiceList({
             }
           }}
         >
-          <span className={styles.cursor} aria-hidden="true" />
+          {layout === 'row' && icons?.[index] ? (
+            <FontAwesomeIcon icon={icons[index]} className={styles.icon} aria-hidden="true" />
+          ) : (
+            <span className={styles.cursor} aria-hidden="true" />
+          )}
           {choice}
         </button>
       ))}
