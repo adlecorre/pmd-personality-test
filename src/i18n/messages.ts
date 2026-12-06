@@ -18,7 +18,7 @@ export interface Messages {
   modeClassicDetail: string;
   modeFullDetail: string;
   modeEveryDetail: (pool: number) => string;
-  /** Rarity tier names, Every Pokémon mode. */
+  /** Rarity tier names, All-Stars mode. */
   tiers: Readonly<Record<Tier, string>>;
   tierLabel: (tier: string) => string;
   /** The player's nature on the result card. */
@@ -70,17 +70,18 @@ export interface Messages {
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
 const en: Messages = {
-  documentTitle: 'PMD Personality Test',
+  documentTitle: 'Which Pokémon are you? · PMD Personality Test',
   kicker: 'Pokémon Mystery Dungeon',
   title: 'Personality Test',
   intro:
     'Welcome! Before your adventure begins, answer a few questions honestly. Which test will you take?',
   modeClassic: (count) => `Classic (${count} questions)`,
   modeFull: (count) => `Full (${count} questions)`,
-  modeEvery: (count) => `Every Pokémon (${count} questions)`,
+  modeEvery: (count) => `All-Stars (${count} questions)`,
   modeClassicDetail: 'Like the games.',
   modeFullDetail: 'For a more reliable result.',
-  modeEveryDetail: (pool) => `You could be any of ${pool} Pokémon.`,
+  modeEveryDetail: (pool) =>
+    `The same test, with ${pool} possible Pokémon: every base form that evolves.`,
   tiers: {
     common: 'Common',
     uncommon: 'Uncommon',
@@ -125,7 +126,7 @@ const en: Messages = {
   takeTest: 'Take the test',
   linkCopied: 'Link copied!',
   shareFailed: 'Could not share the link.',
-  shareTitle: 'PMD Personality Test',
+  shareTitle: 'Which Pokémon are you? · PMD Personality Test',
   shareText: (nature, pokemon) =>
     `I took the Pokémon Mystery Dungeon personality test: I'm the ${nature} type, so I'd be ${article(pokemon)} ${pokemon}!`,
   chartCaption: 'Points per nature',
@@ -139,23 +140,24 @@ const en: Messages = {
   creditsQuestions:
     'Questions from the Pokémon Mystery Dungeon games, via the Pokémon Wiki (English) and Pokébip (French).',
   creditsPortraits:
-    'Portraits: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Original art by Spike Chunsoft, with contributions by Emboarger, Emmuffin and Fearless-Quit. Every Pokémon mode: artists listed in portraits/every/CREDITS.md.',
+    'Portraits: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Original art by Spike Chunsoft, with contributions by Emboarger, Emmuffin and Fearless-Quit. All-Stars mode: artists listed in portraits/every/CREDITS.md.',
   creditsIcons: 'Icons: Font Awesome Free, CC BY 4.0.',
   credits: 'Credits & legal',
   actions: 'What next?',
 };
 
 const fr: Messages = {
-  documentTitle: 'Test de personnalité PDM',
+  documentTitle: `Quel Pokémon êtes-vous${NB}? · Test de personnalité PDM`,
   kicker: 'Pokémon Donjon Mystère',
   title: 'Test de personnalité',
   intro: `Bienvenue${NB}! Avant que votre aventure ne commence, répondez sincèrement à quelques questions. Quel test choisissez-vous${NB}?`,
   modeClassic: (count) => `Classique (${count} questions)`,
   modeFull: (count) => `Complet (${count} questions)`,
-  modeEvery: (count) => `Tous les Pokémon (${count} questions)`,
+  modeEvery: (count) => `All-Stars (${count} questions)`,
   modeClassicDetail: 'Comme dans les jeux.',
   modeFullDetail: 'Pour un résultat plus fiable.',
-  modeEveryDetail: (pool) => `Vous pourriez être l’un des ${pool} Pokémon.`,
+  modeEveryDetail: (pool) =>
+    `Le même test, avec ${pool} Pokémon possibles${NB}: tous ceux de base qui évoluent.`,
   tiers: {
     common: 'Commun',
     uncommon: 'Peu commun',
@@ -200,7 +202,7 @@ const fr: Messages = {
   takeTest: 'Faire le test',
   linkCopied: `Lien copié${NB}!`,
   shareFailed: 'Impossible de partager le lien.',
-  shareTitle: 'Test de personnalité PDM',
+  shareTitle: `Quel Pokémon êtes-vous${NB}? · Test de personnalité PDM`,
   shareText: (nature, pokemon) =>
     `J’ai fait le test de personnalité de Pokémon Donjon Mystère${NB}: je suis du type ${nature}, je serais un ${pokemon}${NB}!`,
   chartCaption: 'Points par nature',
@@ -214,7 +216,7 @@ const fr: Messages = {
   creditsFont: `Police${NB}: PKMN Mystery Dungeon (Extended) par N0tHumqn, Open Font License.`,
   creditsQuestions:
     'Questions issues des jeux Pokémon Donjon Mystère, via Pokébip (français) et le Pokémon Wiki (anglais).',
-  creditsPortraits: `Portraits${NB}: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Dessins originaux de Spike Chunsoft, avec des contributions d’Emboarger, Emmuffin et Fearless-Quit. Mode Tous les Pokémon${NB}: artistes listés dans portraits/every/CREDITS.md.`,
+  creditsPortraits: `Portraits${NB}: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Dessins originaux de Spike Chunsoft, avec des contributions d’Emboarger, Emmuffin et Fearless-Quit. Mode All-Stars${NB}: artistes listés dans portraits/every/CREDITS.md.`,
   creditsIcons: `Icônes${NB}: Font Awesome Free, CC BY 4.0.`,
   credits: 'Crédits et mentions légales',
   actions: `Et maintenant${NB}?`,

@@ -1,6 +1,6 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useSound } from '../audio/SoundContext.tsx';
 import styles from './ChoiceList.module.css';
 
@@ -21,6 +21,8 @@ interface ChoiceListProps {
   layout?: 'column' | 'row';
   /** One icon per choice, shown in the row layout. */
   icons?: readonly IconDefinition[];
+  /** Index of the choice that starts a new group: a line is drawn above it (column layout). */
+  separatorBefore?: number | undefined;
 }
 
 /**
@@ -38,6 +40,7 @@ export function ChoiceList({
   kind = 'radiogroup',
   layout = 'column',
   icons,
+  separatorBefore,
 }: ChoiceListProps) {
   const [selected, setSelected] = useState(0);
   const detailId = useId();
@@ -99,50 +102,52 @@ export function ChoiceList({
       onKeyDown={onKeyDown}
     >
       {choices.map((choice, index) => (
-        <button
-          key={index}
-          ref={(el) => {
-            refs.current[index] = el;
-          }}
-          type="button"
-          role={kind === 'menu' ? 'menuitem' : 'radio'}
-          aria-checked={kind === 'menu' ? undefined : index === selected}
-          data-selected={index === selected}
-          tabIndex={index === selected ? 0 : -1}
-          aria-describedby={details?.[index] ? `${detailId}-${String(index)}` : undefined}
-          aria-disabled={!active}
-          className={styles.choice}
-          onClick={() => {
-            setSelected(index);
-            confirm(index);
-          }}
-          onPointerEnter={(event) => {
-            if (active && event.pointerType === 'mouse' && index !== selected) {
+        <Fragment key={index}>
+          {index === separatorBefore && <span className={styles.separator} aria-hidden="true" />}
+          <button
+            ref={(el) => {
+              refs.current[index] = el;
+            }}
+            type="button"
+            role={kind === 'menu' ? 'menuitem' : 'radio'}
+            aria-checked={kind === 'menu' ? undefined : index === selected}
+            data-selected={index === selected}
+            tabIndex={index === selected ? 0 : -1}
+            aria-describedby={details?.[index] ? `${detailId}-${String(index)}` : undefined}
+            aria-disabled={!active}
+            className={styles.choice}
+            onClick={() => {
               setSelected(index);
-              playSfx('move');
-            }
-          }}
-        >
-          {layout === 'row' && icons?.[index] ? (
-            <FontAwesomeIcon icon={icons[index]} className={styles.icon} aria-hidden="true" />
-          ) : (
-            <span className={styles.cursor} aria-hidden="true" />
-          )}
-          {details?.[index] ? (
-            <span className={styles.label}>
-              {choice}
-              <span
-                id={`${detailId}-${String(index)}`}
-                className={styles.detail}
-                aria-hidden="true" /* read as the description, not in the name */
-              >
-                {details[index]}
+              confirm(index);
+            }}
+            onPointerEnter={(event) => {
+              if (active && event.pointerType === 'mouse' && index !== selected) {
+                setSelected(index);
+                playSfx('move');
+              }
+            }}
+          >
+            {layout === 'row' && icons?.[index] ? (
+              <FontAwesomeIcon icon={icons[index]} className={styles.icon} aria-hidden="true" />
+            ) : (
+              <span className={styles.cursor} aria-hidden="true" />
+            )}
+            {details?.[index] ? (
+              <span className={styles.label}>
+                {choice}
+                <span
+                  id={`${detailId}-${String(index)}`}
+                  className={styles.detail}
+                  aria-hidden="true" /* read as the description, not in the name */
+                >
+                  {details[index]}
+                </span>
               </span>
-            </span>
-          ) : (
-            choice
-          )}
-        </button>
+            ) : (
+              choice
+            )}
+          </button>
+        </Fragment>
       ))}
     </div>
   );

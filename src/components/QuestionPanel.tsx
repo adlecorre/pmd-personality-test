@@ -11,6 +11,8 @@ interface QuestionPanelProps {
   choices: readonly string[];
   /** A short line under each choice (home menu). */
   details?: readonly string[];
+  /** Index of the choice that starts a new group (home menu). */
+  separatorBefore?: number;
   onConfirm: (index: number) => void;
   /** Shown in the dialog's top corner (e.g. the game a question comes from). */
   corner?: ReactNode;
@@ -23,7 +25,14 @@ const SKIP_KEYS = new Set([' ', 'Enter']);
  * One question: the text typed into a dialog box, then the answer menu.
  * Screen readers get the full question at once, as the radio group's label.
  */
-export function QuestionPanel({ text, choices, details, onConfirm, corner }: QuestionPanelProps) {
+export function QuestionPanel({
+  text,
+  choices,
+  details,
+  separatorBefore,
+  onConfirm,
+  corner,
+}: QuestionPanelProps) {
   const labelId = useId();
   const full = plainText(text);
   const { count, done, finish } = useTypewriter(full, useReducedMotion());
@@ -58,6 +67,7 @@ export function QuestionPanel({ text, choices, details, onConfirm, corner }: Que
         <ChoiceList
           choices={choices}
           details={details}
+          separatorBefore={separatorBefore}
           onConfirm={onConfirm}
           labelledBy={labelId}
           active={done}

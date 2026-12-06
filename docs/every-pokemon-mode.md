@@ -1,4 +1,6 @@
-# Every Pokémon mode: weighting and calculations
+# All-Stars mode: weighting and calculations
+
+The mode is called "All-Stars" in the app; its internal id, file names and code keep `every`.
 
 > **Status: decided and implemented.** The pool and its groups are computed offline (section 7); the
 > app reads them and makes the pick in `src/domain/every-pool.ts`.
