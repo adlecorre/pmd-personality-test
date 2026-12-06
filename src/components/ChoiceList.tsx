@@ -1,11 +1,13 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useSound } from '../audio/SoundContext.tsx';
 import styles from './ChoiceList.module.css';
 
 interface ChoiceListProps {
   choices: readonly string[];
+  /** A short line under each choice, read as its description. */
+  details?: readonly string[] | undefined;
   onConfirm: (index: number) => void;
   /** Id of the element naming the group (the question). */
   labelledBy?: string;
@@ -28,6 +30,7 @@ interface ChoiceListProps {
  */
 export function ChoiceList({
   choices,
+  details,
   onConfirm,
   labelledBy,
   label,
@@ -37,6 +40,7 @@ export function ChoiceList({
   icons,
 }: ChoiceListProps) {
   const [selected, setSelected] = useState(0);
+  const detailId = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const { playSfx } = useSound();
 
@@ -105,6 +109,7 @@ export function ChoiceList({
           aria-checked={kind === 'menu' ? undefined : index === selected}
           data-selected={index === selected}
           tabIndex={index === selected ? 0 : -1}
+          aria-describedby={details?.[index] ? `${detailId}-${String(index)}` : undefined}
           aria-disabled={!active}
           className={styles.choice}
           onClick={() => {
@@ -123,7 +128,20 @@ export function ChoiceList({
           ) : (
             <span className={styles.cursor} aria-hidden="true" />
           )}
-          {choice}
+          {details?.[index] ? (
+            <span className={styles.label}>
+              {choice}
+              <span
+                id={`${detailId}-${String(index)}`}
+                className={styles.detail}
+                aria-hidden="true" /* read as the description, not in the name */
+              >
+                {details[index]}
+              </span>
+            </span>
+          ) : (
+            choice
+          )}
         </button>
       ))}
     </div>

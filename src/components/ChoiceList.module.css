@@ -86,3 +86,30 @@
 .choice[data-selected='true'] .icon {
   color: var(--accent);
 }
+
+/* Choice with a short description under it (home menu). */
+.label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.detail {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 720px) {
+  .detail {
+    font-size: 18px;
+  }
+}
+
+/* Short screens: action buttons with the icon beside the label. */
+@media (max-height: 700px) {
+  .list[data-layout='row'] .choice {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+  }
+}

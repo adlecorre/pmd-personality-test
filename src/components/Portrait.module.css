@@ -69,3 +69,16 @@
   font-size: var(--text-sm);
   color: var(--tier-color);
 }
+
+/* Short screens: 3x portrait and a tighter card, so the card, actions and dialog fit. */
+@media (max-height: 700px) {
+  .frame {
+    gap: 6px;
+    padding: 10px 14px 8px;
+  }
+
+  .picture {
+    width: 120px;
+    height: 120px;
+  }
+}

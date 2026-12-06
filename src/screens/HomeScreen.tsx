@@ -21,12 +21,13 @@ export function HomeScreen({ onStart }: { onStart: (mode: QuizMode) => void }) {
       </div>
       <QuestionPanel
         key={locale}
-        text={[{ text: t.intro(QUESTION_COUNT.classic, QUESTION_COUNT.full, EVERY_POOL.length) }]}
+        text={[{ text: t.intro }]}
         choices={[
           t.modeClassic(QUESTION_COUNT.classic),
           t.modeFull(QUESTION_COUNT.full),
           t.modeEvery(QUESTION_COUNT.every),
         ]}
+        details={[t.modeClassicDetail, t.modeFullDetail, t.modeEveryDetail(EVERY_POOL.length)]}
         onConfirm={(index) => {
           onStart(MODES[index] ?? 'classic');
         }}

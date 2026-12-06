@@ -9,6 +9,8 @@ import styles from './QuestionPanel.module.css';
 interface QuestionPanelProps {
   text: readonly TextSegment[];
   choices: readonly string[];
+  /** A short line under each choice (home menu). */
+  details?: readonly string[];
   onConfirm: (index: number) => void;
   /** Shown in the dialog's top corner (e.g. the game a question comes from). */
   corner?: ReactNode;
@@ -21,7 +23,7 @@ const SKIP_KEYS = new Set([' ', 'Enter']);
  * One question: the text typed into a dialog box, then the answer menu.
  * Screen readers get the full question at once, as the radio group's label.
  */
-export function QuestionPanel({ text, choices, onConfirm, corner }: QuestionPanelProps) {
+export function QuestionPanel({ text, choices, details, onConfirm, corner }: QuestionPanelProps) {
   const labelId = useId();
   const full = plainText(text);
   const { count, done, finish } = useTypewriter(full, useReducedMotion());
@@ -53,7 +55,13 @@ export function QuestionPanel({ text, choices, onConfirm, corner }: QuestionPane
         </p>
       </DialogBox>
       <DialogBox variant="menu" className={styles.menu} data-ready={done}>
-        <ChoiceList choices={choices} onConfirm={onConfirm} labelledBy={labelId} active={done} />
+        <ChoiceList
+          choices={choices}
+          details={details}
+          onConfirm={onConfirm}
+          labelledBy={labelId}
+          active={done}
+        />
       </DialogBox>
     </div>
   );

@@ -10,10 +10,14 @@ export interface Messages {
   documentTitle: string;
   kicker: string;
   title: string;
-  intro: (classic: number, full: number, pool: number) => string;
+  intro: string;
   modeClassic: (count: number) => string;
   modeFull: (count: number) => string;
   modeEvery: (count: number) => string;
+  /** One line under each mode on the home menu. */
+  modeClassicDetail: string;
+  modeFullDetail: string;
+  modeEveryDetail: (pool: number) => string;
   /** Rarity tier names, Every Pokémon mode. */
   tiers: Readonly<Record<Tier, string>>;
   tierLabel: (tier: string) => string;
@@ -69,14 +73,14 @@ const en: Messages = {
   documentTitle: 'PMD Personality Test',
   kicker: 'Pokémon Mystery Dungeon',
   title: 'Personality Test',
-  intro: (classic, full, pool) =>
-    'Welcome! Before your adventure begins, answer a few questions honestly. ' +
-    `The classic test asks ${classic} questions, like the games. ` +
-    `The full test asks ${full}, for a more reliable result. ` +
-    `The Every Pokémon test asks ${full} too, and can make you any of ${pool} Pokémon.`,
+  intro:
+    'Welcome! Before your adventure begins, answer a few questions honestly. Which test will you take?',
   modeClassic: (count) => `Classic (${count} questions)`,
   modeFull: (count) => `Full (${count} questions)`,
   modeEvery: (count) => `Every Pokémon (${count} questions)`,
+  modeClassicDetail: 'Like the games.',
+  modeFullDetail: 'For a more reliable result.',
+  modeEveryDetail: (pool) => `You could be any of ${pool} Pokémon.`,
   tiers: {
     common: 'Common',
     uncommon: 'Uncommon',
@@ -145,14 +149,13 @@ const fr: Messages = {
   documentTitle: 'Test de personnalité PDM',
   kicker: 'Pokémon Donjon Mystère',
   title: 'Test de personnalité',
-  intro: (classic, full, pool) =>
-    `Bienvenue${NB}! Avant que votre aventure ne commence, répondez sincèrement à quelques questions. ` +
-    `Le test classique en compte ${classic}, comme dans les jeux. ` +
-    `Le test complet en compte ${full}, pour un résultat plus fiable. ` +
-    `Le test Tous les Pokémon en compte ${full} aussi, et peut faire de vous l’un des ${pool} Pokémon.`,
+  intro: `Bienvenue${NB}! Avant que votre aventure ne commence, répondez sincèrement à quelques questions. Quel test choisissez-vous${NB}?`,
   modeClassic: (count) => `Classique (${count} questions)`,
   modeFull: (count) => `Complet (${count} questions)`,
   modeEvery: (count) => `Tous les Pokémon (${count} questions)`,
+  modeClassicDetail: 'Comme dans les jeux.',
+  modeFullDetail: 'Pour un résultat plus fiable.',
+  modeEveryDetail: (pool) => `Vous pourriez être l’un des ${pool} Pokémon.`,
   tiers: {
     common: 'Commun',
     uncommon: 'Peu commun',
