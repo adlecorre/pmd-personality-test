@@ -1,0 +1,4530 @@
+{
+ "meta": {
+  "source": [
+   "https://pokemon.fandom.com/wiki/Personality_Quiz",
+   "https://pokemon.fandom.com/wiki/Pokémon_player_character"
+  ],
+  "points_scale": "integer, EoTD scale (RBRT and EoS points x2)",
+  "games": {
+   "RBRT": {
+    "name": "Red/Blue Rescue Team",
+    "factor": 2
+   },
+   "EoTD": {
+    "name": "Explorers of Time/Darkness",
+    "factor": 1
+   },
+   "EoS": {
+    "name": "Explorers of Sky",
+    "factor": 2
+   }
+  },
+  "result_grid_from": "EoS"
+ },
+ "rules": {
+  "questions_per_quiz": 8,
+  "followups_count_toward_8": false,
+  "followup_questions_are_never_drawn_directly": true,
+  "final_question": {
+   "text": "Are you a boy or a girl?",
+   "answers": [
+    "male",
+    "female"
+   ]
+  },
+  "result": "nature with the highest total; tie -> random among tied"
+ },
+ "natures": [
+  "Hardy",
+  "Docile",
+  "Brave",
+  "Jolly",
+  "Impish",
+  "Naive",
+  "Timid",
+  "Hasty",
+  "Sassy",
+  "Calm",
+  "Relaxed",
+  "Lonely",
+  "Quirky",
+  "Bold",
+  "Quiet",
+  "Rash"
+ ],
+ "questions": [
+  {
+   "id": "Q001",
+   "games": [
+    "RBRT"
+   ],
+   "text": "A delinquent is hassling a girl on a busy street! What will you do?",
+   "answers": [
+    {
+     "text": "Help without hesitation.",
+     "pts": {
+      "Brave": 6
+     }
+    },
+    {
+     "text": "Help, even if scared.",
+     "pts": {
+      "Hardy": 4,
+      "Brave": 4
+     }
+    },
+    {
+     "text": "Call the police.",
+     "pts": {
+      "Docile": 2,
+      "Timid": 2,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "Do nothing out of fear.",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q002",
+   "games": [
+    "RBRT"
+   ],
+   "text": "A foreign person has started up a conversation with you. To be honest, you don't have a clue what this fellow is saying. How do you reply?",
+   "answers": [
+    {
+     "text": "Haha! Yes. Very funny!",
+     "pts": {
+      "Jolly": 6
+     }
+    },
+    {
+     "text": "Um, could you say that again?",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Right...well I gotta go.",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q003",
+   "games": [
+    "RBRT"
+   ],
+   "text": "A friend brought over something you'd forgotten. How do you thank your friend?",
+   "answers": [
+    {
+     "text": "Say thank you regularly.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Say thanks with a joke.",
+     "pts": {
+      "Naive": 2,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "Say thanks, but be cool.",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q004",
+   "games": [
+    "RBRT"
+   ],
+   "text": "A human hand extends out of a toilet! What would you do?",
+   "answers": [
+    {
+     "text": "Scream and run.",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Close the lid without a word.",
+     "pts": {
+      "Hardy": 2,
+      "Calm": 4
+     }
+    },
+    {
+     "text": "Shake hands with it.",
+     "pts": {
+      "Naive": 2,
+      "Brave": 4,
+      "Impish": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q005",
+   "games": [
+    "RBRT"
+   ],
+   "text": "A test is coming up. How do you study for it?",
+   "answers": [
+    {
+     "text": "Study hard.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "At the last second.",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Ignore it and play.",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q006",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Are there many things you would like to do?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hardy": 2,
+      "Impish": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q007",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Are you a cheerful personality?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Naive": 2,
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 2,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q008",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Are you often late for school or meetings?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Sassy": 2,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 4,
+      "Hasty": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q009",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Can you focus on something you like?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hardy": 4,
+      "Docile": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q010",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Can you go into a haunted house?",
+   "answers": [
+    {
+     "text": "No problem.",
+     "pts": {
+      "Brave": 6
+     }
+    },
+    {
+     "text": "Uh...N-no...",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "With someone I like.",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q011",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Can you sincerely thank someone when you are grateful?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Calm": 2,
+      "Docile": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 2,
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q012",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do others sometimes call you childish?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Naive": 4,
+      "Jolly": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q013",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do others tell you to watch what you say?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Sassy": 4,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q014",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you dream of lounging around idly without much excitement?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q015",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you fall asleep without noticing?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Calm": 2,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q016",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you feel lonesome when you are alone?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Timid": 2,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q017",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you get the feeling you've slowed down lately?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Impish": 2,
+      "Hasty": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q018",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you hate to be the last person to leave class at the end of a school day?",
+   "answers": [
+    {
+     "text": "Yes",
+     "pts": {
+      "Timid": 2,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "No",
+     "pts": {
+      "Brave": 6,
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q019",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you like groan-inducing puns?",
+   "answers": [
+    {
+     "text": "Love them!",
+     "pts": {
+      "Naive": 6,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "A little.",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Spare me.",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q020",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you like pranks?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Impish": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Docile": 2,
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q021",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you like to fight?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Timid": 4,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4,
+      "Lonely": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q022",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you like to imagine things for your own amusement?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hasty": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q023",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you like to noisily enjoy yourself with others?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Lonely": 2,
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q024",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you occasionally consider yourself to be dull and over cautious?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Calm": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q025",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you often yawn?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Calm": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 2,
+      "Hasty": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q026",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you sometimes run out of things to do all of a sudden?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Quirky": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q027",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you tend to laugh a lot?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Docile": 2,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q028",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Do you think you are cool? Be honest.",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q029",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Grab any finger on your left hand. Which digit did you grab?",
+   "answers": [
+    {
+     "text": "Thumb.",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Index finger.",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Middle finger.",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Ring finger.",
+     "pts": {
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Little finger.",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q030",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Have you ever made a pitfall trap?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Lonely": 2,
+      "Impish": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q031",
+   "games": [
+    "RBRT"
+   ],
+   "text": "How quickly do you respond to email?",
+   "answers": [
+    {
+     "text": "Reply right away.",
+     "pts": {
+      "Hardy": 2,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "May reply, may not.",
+     "pts": {
+      "Quirky": 4
+     }
+    },
+    {
+     "text": "Too much trouble.",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q032",
+   "games": [
+    "RBRT"
+   ],
+   "text": "It's a pleasant day at the beach. How do you feel?",
+   "answers": [
+    {
+     "text": "This feels great!",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Snore...",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "I want to go home soon!",
+     "pts": {
+      "Hasty": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q033",
+   "games": [
+    "RBRT"
+   ],
+   "text": "It's a weekend, but no one will play with you. What do you do?",
+   "answers": [
+    {
+     "text": "Go on a trip.",
+     "pts": {
+      "Lonely": 2,
+      "Jolly": 2
+     }
+    },
+    {
+     "text": "Hang around vacantly.",
+     "pts": {
+      "Calm": 2,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Huddle in a corner.",
+     "pts": {
+      "Timid": 2,
+      "Lonely": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q034",
+   "games": [
+    "RBRT"
+   ],
+   "text": "It's the summer festival! Do you like carnivals?",
+   "answers": [
+    {
+     "text": "Love them!",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Don't care.",
+     "pts": {
+      "Quirky": 2,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q035",
+   "games": [
+    "RBRT"
+   ],
+   "text": "It's the summer holidays! Where would you like to go?",
+   "answers": [
+    {
+     "text": "The beach!",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Spas.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "Anywhere.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q036",
+   "games": [
+    "RBRT"
+   ],
+   "text": "On vacation outings, you want to...",
+   "answers": [
+    {
+     "text": "Go alone.",
+     "pts": {
+      "Quirky": 2,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "Go with others.",
+     "pts": {
+      "Lonely": 2,
+      "Jolly": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q037",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Somebody calls you \"weird but funny\" How does that make you feel?",
+   "answers": [
+    {
+     "text": "Happy!",
+     "pts": {
+      "Lonely": 2,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "Not happy.",
+     "pts": {
+      "Hasty": 2,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q038",
+   "games": [
+    "RBRT"
+   ],
+   "text": "The road forks to the right and left. You are told there is treasure on the right. What do you do?",
+   "answers": [
+    {
+     "text": "Instantly go right.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "It's a trap! Go left!",
+     "pts": {
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Choose either side.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q039",
+   "games": [
+    "RBRT"
+   ],
+   "text": "There is a bucket. If you put water in it, how high will you fill it?",
+   "answers": [
+    {
+     "text": "Full.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Half.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "A little.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q040",
+   "games": [
+    "RBRT"
+   ],
+   "text": "There is a person you like, but here is no opportunity to get close. What do you do?",
+   "answers": [
+    {
+     "text": "Bravely declare my love.",
+     "pts": {
+      "Hardy": 2,
+      "Brave": 6
+     }
+    },
+    {
+     "text": "Might say hello.",
+     "pts": {
+      "Quirky": 4
+     }
+    },
+    {
+     "text": "Pull a prank to get attention.",
+     "pts": {
+      "Impish": 4
+     }
+    },
+    {
+     "text": "Look from afar.",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q041",
+   "games": [
+    "RBRT"
+   ],
+   "text": "There is a scream from behind a door! How will you react?",
+   "answers": [
+    {
+     "text": "Yank open the door.",
+     "pts": {
+      "Hardy": 2,
+      "Brave": 4
+     }
+    },
+    {
+     "text": "Scream in unison!",
+     "pts": {
+      "Naive": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q042",
+   "games": [
+    "RBRT"
+   ],
+   "text": "There is a wallet on the side of the road. What do you do?",
+   "answers": [
+    {
+     "text": "Turn it in to the police.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Yay! Yay!",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Is anyone watching...",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q043",
+   "games": [
+    "RBRT"
+   ],
+   "text": "There is an alien invasion! What will you do?",
+   "answers": [
+    {
+     "text": "Fight.",
+     "next": "Q051"
+    },
+    {
+     "text": "Run.",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Ignore it.",
+     "pts": {
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q044",
+   "games": [
+    "RBRT"
+   ],
+   "text": "What do you do with you room's light when you go to bed?",
+   "answers": [
+    {
+     "text": "Leave it on.",
+     "pts": {
+      "Timid": 2,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Turn it off.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q045",
+   "games": [
+    "RBRT"
+   ],
+   "text": "When the going gets tough, do you get going?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hardy": 4,
+      "Brave": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4,
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q046",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You are offered a choice of two gifts. Which one will you take?",
+   "answers": [
+    {
+     "text": "Big Box.",
+     "pts": {
+      "Docile": 4,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "Small Box.",
+     "pts": {
+      "Timid": 4,
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q047",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You are suddenly locked inside a pitch black room! What do you do?",
+   "answers": [
+    {
+     "text": "Kick the door.",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Cry.",
+     "pts": {
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Clean it.",
+     "pts": {
+      "Quirky": 2,
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q048",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You broke a rotten egg in your room! What do you do?",
+   "answers": [
+    {
+     "text": "Open a window right away.",
+     "pts": {
+      "Docile": 4,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "Sniff it first.",
+     "pts": {
+      "Relaxed": 2,
+      "Naive": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q049",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You come across a treasure chest! What do you do?",
+   "answers": [
+    {
+     "text": "Open it right away!",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "No...It could be a trap...",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "It's going to be empty...",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q050",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You receive a gift! But you don't know what's in it. What do you do?",
+   "answers": [
+    {
+     "text": "Open it now.",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Open it later.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "Get someone to open it.",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q051",
+   "games": [
+    "RBRT"
+   ],
+   "followup": true,
+   "text": "You valiantly fight the aliens...but you are defeated. An alien tells you, \"YOU HAVE IMPRESSED US. IT WAS A PLEASURE TO SEE. JOIN US, AND TOGETHER WE SHALL RULE THE WORLD.\" How do you reply?",
+   "answers": [
+    {
+     "text": "Rule with the aliens!",
+     "pts": {
+      "Sassy": 2,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "Refuse.",
+     "pts": {
+      "Brave": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q052",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You win a lottery! What do you do with the money?",
+   "answers": [
+    {
+     "text": "Spend it now.",
+     "pts": {
+      "Hasty": 2,
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Save it.",
+     "pts": {
+      "Hardy": 2,
+      "Quirky": 2
+     }
+    },
+    {
+     "text": "Give it away.",
+     "pts": {
+      "Quirky": 4,
+      "Brave": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q053",
+   "games": [
+    "RBRT"
+   ],
+   "text": "You're going bungee jumping for the first time. Since it's scary you decide to test the rope with a doll...The bungee cord snaps! Do you still try to make the jump?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Brave": 6,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Timid": 2,
+      "Docile": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q054",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Your country's leader is in front of you. How do you speak to him or her?",
+   "answers": [
+    {
+     "text": "Speak calmly.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Speak nervously.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "WHATEVER!",
+     "pts": {
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q055",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Your friend fails to show up for a meeting at the promised time. What do you do?",
+   "answers": [
+    {
+     "text": "Become irritated.",
+     "pts": {
+      "Docile": 2,
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Wait patiently.",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Get angry and bail.",
+     "pts": {
+      "Hasty": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q056",
+   "games": [
+    "RBRT"
+   ],
+   "text": "Your friend is being bullied! What do you do?",
+   "answers": [
+    {
+     "text": "Face up to the bully.",
+     "pts": {
+      "Brave": 6
+     }
+    },
+    {
+     "text": "Caution the bully from afar.",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Heckle the bully from behind.",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q057",
+   "games": [
+    "EoTD"
+   ],
+   "text": "A fortune-teller says that you have a bad future ahead of you. How do you react?",
+   "answers": [
+    {
+     "text": "Worry about it!",
+     "pts": {
+      "Docile": 4,
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Forget about it.",
+     "pts": {
+      "Jolly": 4,
+      "Relaxed": 2,
+      "Bold": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q058",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Are you a city person or a country person?",
+   "answers": [
+    {
+     "text": "I like the city!",
+     "pts": {
+      "Lonely": 4,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "I like the country!",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "I like them both!",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q059",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Are you a rebel at heart?",
+   "answers": [
+    {
+     "text": "Totally!",
+     "pts": {
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Of course not.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q060",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Can you strike up conversations with new people easily?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Jolly": 4,
+      "Bold": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Timid": 2,
+      "Docile": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q061",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you change the channels often while watching TV?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q062",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you find yourself humming or singing often?",
+   "answers": [
+    {
+     "text": "All the time!",
+     "pts": {
+      "Relaxed": 4,
+      "Jolly": 2
+     }
+    },
+    {
+     "text": "Never.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q063",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you find yourself jumping to the wrong conclusion a lot of the time?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hasty": 4,
+      "Rash": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Docile": 2,
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q064",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you get injured a lot?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Impish": 4,
+      "Rash": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q065",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you have lots of stuff you bought, thinking it was all cool, but don't use anymore?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Quirky": 4,
+      "Rash": 2,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q066",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you like being the center of attention?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Lonely": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q067",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you like to do things according to plan?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "I'm not good at planning.",
+     "pts": {
+      "Quirky": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "Plans? Who needs plans?",
+     "pts": {
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q068",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you often cancel plans to meet others at the last second?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Quirky": 4,
+      "Rash": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q069",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you often forget to lock the door when you go out?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Rash": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q070",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you state your opinion even when it's not what everyone else thinks?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Brave": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Lonely": 4,
+      "Timid": 2
+     }
+    },
+    {
+     "text": "It depends on the situation.",
+     "pts": {
+      "Calm": 2,
+      "Quirky": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q071",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you think that anything goes when it comes to winning?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Quiet": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No way!",
+     "pts": {
+      "Brave": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q072",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you think that lies are sometimes necessary?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Quiet": 4,
+      "Bold": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Brave": 4
+     }
+    },
+    {
+     "text": "I don't know.",
+     "pts": {
+      "Docile": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q073",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Do you think that you might be a genius?",
+   "answers": [
+    {
+     "text": "Certainly!",
+     "pts": {
+      "Sassy": 4,
+      "Naive": 2,
+      "Jolly": 2
+     }
+    },
+    {
+     "text": "Well, not really...",
+     "pts": {
+      "Hardy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q074",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Have you ever accidentally revealed a personal secret that someone shared with you?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Rash": 4,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hardy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q075",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Have you ever upset a friend when you were just kidding around?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Naive": 4,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q076",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Have you ever wanted to communicate with aliens from another planet?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q077",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Have you had any hobbies for a long time?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4,
+      "Hasty": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q078",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "Hey, what's that? There's someone behind you! So...did you look just now?",
+   "answers": [
+    {
+     "text": "Don't do that! It scared me!",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "OK, I admit it. You tricked me.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "No way. I didn't fall for it.",
+     "pts": {
+      "Lonely": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Huh? What?",
+     "pts": {
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q079",
+   "games": [
+    "EoTD"
+   ],
+   "text": "How do you blow up a balloon?",
+   "answers": [
+    {
+     "text": "As close to breaking as possible!",
+     "pts": {
+      "Brave": 4,
+      "Impish": 4
+     }
+    },
+    {
+     "text": "Big... but not too big!",
+     "pts": {
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "I don't... It could pop!",
+     "pts": {
+      "Timid": 4,
+      "Docile": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q080",
+   "games": [
+    "EoTD"
+   ],
+   "text": "If you don't know something, do you come clean and admit it?",
+   "answers": [
+    {
+     "text": "Of course.",
+     "pts": {
+      "Docile": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "That's not easy to admit!",
+     "pts": {
+      "Timid": 4,
+      "Lonely": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q081",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Someone who works at a store suggests an item that isn't quite what you're looking for. But you like this person. What do you do?",
+   "answers": [
+    {
+     "text": "Say you don't want it.",
+     "pts": {
+      "Brave": 2,
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "Say thanks...but say no.",
+     "pts": {
+      "Calm": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "Cave in and buy it.",
+     "pts": {
+      "Rash": 2,
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q082",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "The phone's ringing! What do you do?",
+   "answers": [
+    {
+     "text": "Answer right away!",
+     "pts": {
+      "Hasty": 4,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Wait a bit before answering.",
+     "pts": {
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "Ignore it and let it ring.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q083",
+   "games": [
+    "EoTD"
+   ],
+   "text": "What do you do with your allowance?",
+   "answers": [
+    {
+     "text": "Save it!",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Spend it!",
+     "pts": {
+      "Quirky": 4,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "Spend half, save half.",
+     "pts": {
+      "Calm": 2
+     }
+    },
+    {
+     "text": "I don't get an allowance!",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q084",
+   "games": [
+    "EoTD"
+   ],
+   "text": "What do you think of jungle exploration?",
+   "answers": [
+    {
+     "text": "Sounds fun!",
+     "pts": {
+      "Impish": 4,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "Not interested.",
+     "pts": {
+      "Quirky": 3,
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q085",
+   "games": [
+    "EoTD"
+   ],
+   "text": "When walking in a group, do you tend to be the one at the front?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Sassy": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4,
+      "Quirky": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q086",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Would you ever consider sticking to a plan to do ten sit-ups a day?",
+   "answers": [
+    {
+     "text": "Yes! That's easy!",
+     "pts": {
+      "Impish": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Yes. Hard work, though.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "No! Who'd want to do that?!",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q087",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Would you feel comfortable stating your opinion to a very important person?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Sassy": 4,
+      "Brave": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "Not really.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q088",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You attend a fine dinner at a friend's house. How do you behave?",
+   "answers": [
+    {
+     "text": "Devour the food heartily!",
+     "pts": {
+      "Impish": 4,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Enjoy the meal in polite moderation.",
+     "pts": {
+      "Hardy": 2
+     }
+    },
+    {
+     "text": "Ask to take the leftovers home!",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q089",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You discover a secret passage in a basement. What do you do?",
+   "answers": [
+    {
+     "text": "Go through it!",
+     "pts": {
+      "Impish": 4,
+      "Brave": 4,
+      "Rash": 2,
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Stay away from it.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q090",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You don't get bothered by noise and ruckus nearby, do you?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Bold": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "Not at all.",
+     "pts": {
+      "Lonely": 4,
+      "Hasty": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q091",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You feel a burst of happiness! How about expressing it with a little dance?",
+   "answers": [
+    {
+     "text": "Yes!",
+     "pts": {
+      "Jolly": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q092",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You find something at a great bargain price! What do you do?",
+   "answers": [
+    {
+     "text": "Buy it right away!",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Think about whether you need it.",
+     "pts": {
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "Demand an even bigger discount!",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q093",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You have a really important test tomorrow! What do you do?",
+   "answers": [
+    {
+     "text": "Study all night long.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Wing it! I'm sure it will be fine!",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Test?! I think I have a fever...",
+     "pts": {
+      "Naive": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q094",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You have to move a heavy suitcase. What will you do?",
+   "answers": [
+    {
+     "text": "Carry it by myself.",
+     "pts": {
+      "Hardy": 4,
+      "Brave": 2
+     }
+    },
+    {
+     "text": "Ask someone to help.",
+     "pts": {
+      "Docile": 2
+     }
+    },
+    {
+     "text": "Make someone else do it!",
+     "pts": {
+      "Bold": 4,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q095",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You hear a rumor that might make you rich! What do you do?",
+   "answers": [
+    {
+     "text": "Keep it all to myself.",
+     "pts": {
+      "Bold": 4,
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Share it with friends.",
+     "pts": {
+      "Docile": 4,
+      "Rash": 4
+     }
+    },
+    {
+     "text": "Spread a different rumor!",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q096",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You muster your courage and go to a graveyard at night... and see a woman soaked to the skin just standing there! What do you do?",
+   "answers": [
+    {
+     "text": "Run away at full speed!",
+     "pts": {
+      "Timid": 2
+     }
+    },
+    {
+     "text": "So what? It's just a lady.",
+     "pts": {
+      "Naive": 4,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "Drop down and play dead!",
+     "pts": {
+      "Rash": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q097",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You run into a new person that you haven't talked to very much before. What do you do?",
+   "answers": [
+    {
+     "text": "Make small talk.",
+     "pts": {
+      "Calm": 2
+     }
+    },
+    {
+     "text": "Say nothing!",
+     "pts": {
+      "Quirky": 2
+     }
+    },
+    {
+     "text": "Make an excuse to get away!",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q098",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You see a ball on the ground. What do you do?",
+   "answers": [
+    {
+     "text": "Kick it!",
+     "pts": {
+      "Hasty": 2,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "Throw it!",
+     "pts": {
+      "Impish": 2
+     }
+    },
+    {
+     "text": "Spiff it up, shiny and new!",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q099",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You see a cake that is past its expiration date, but only by one day. What do you do?",
+   "answers": [
+    {
+     "text": "Not a problem! Chow time!",
+     "pts": {
+      "Brave": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "Think about it briefly, then decide.",
+     "pts": {
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Get someone to try it first.",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q100",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You see a parade coming down the street. What do you do?",
+   "answers": [
+    {
+     "text": "Stay on the sidelines.",
+     "pts": {
+      "Calm": 2
+     }
+    },
+    {
+     "text": "Join the parade!",
+     "pts": {
+      "Jolly": 4,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Walk away.",
+     "pts": {
+      "Sassy": 4,
+      "Lonely": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q101",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You spot a deserted ship on the high seas! What do you think the ship holds?",
+   "answers": [
+    {
+     "text": "Precious loot!",
+     "pts": {
+      "Naive": 4,
+      "Jolly": 2
+     }
+    },
+    {
+     "text": "Ghosts!",
+     "pts": {
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Nothing! The ship is merely a mirage!",
+     "pts": {
+      "Quiet": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q102",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You think you hear someone call your name. But no one's around... so what was it?",
+   "answers": [
+    {
+     "text": "Just my imagination.",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Someone fooling around.",
+     "pts": {
+      "Naive": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "A ghost!",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q103",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You want to reveal that you like someone a whole bunch! What do you do?",
+   "answers": [
+    {
+     "text": "Show it a little by playing together.",
+     "pts": {
+      "Jolly": 4,
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "Make it obvious by...playing a prank!",
+     "pts": {
+      "Lonely": 4,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "State it clearly for all to hear!",
+     "pts": {
+      "Bold": 2,
+      "Brave": 4,
+      "Impish": 4
+     }
+    },
+    {
+     "text": "Keep it to myself! It's too risky!",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q104",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're about to take the last cookie when your friend wolfs it down! What do you do?",
+   "answers": [
+    {
+     "text": "Whatever. It's just a cookie.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "I unleash my cookie fury!",
+     "pts": {
+      "Relaxed": 4,
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "I weep for my lost cookie.",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q105",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You're daydreaming...when your friend sprays you with water! What do you do?",
+   "answers": [
+    {
+     "text": "Get mad!",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Get sad.",
+     "pts": {
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Woo-hoo! Water fight!",
+     "pts": {
+      "Impish": 4,
+      "Jolly": 4,
+      "Naive": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q106",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're eating at a restaurant when you abruptly realize that everyone's gone! What do you do?",
+   "answers": [
+    {
+     "text": "Alone?! I look for an employee!",
+     "pts": {
+      "Lonely": 4,
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Who's worried? I keep eating.",
+     "pts": {
+      "Jolly": 4,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "I swipe food from other tables!",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q107",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're in a play with friends. What kind of a role do you prefer?",
+   "answers": [
+    {
+     "text": "Starring role!",
+     "pts": {
+      "Bold": 4
+     }
+    },
+    {
+     "text": "Supporting role.",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Just a bit part.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q108",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You're in class when you realize that you really have to go to the restroom! What do you do?",
+   "answers": [
+    {
+     "text": "Ask for permission to leave.",
+     "pts": {
+      "Brave": 4,
+      "Bold": 4
+     }
+    },
+    {
+     "text": "Sneak out.",
+     "pts": {
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "Hold on until class ends!",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q109",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're in the final mile of a marathon, but the last stretch is exhausting! What will you do?",
+   "answers": [
+    {
+     "text": "Hang in there and finish!",
+     "pts": {
+      "Hardy": 4,
+      "Brave": 2
+     }
+    },
+    {
+     "text": "Stop running.",
+     "pts": {
+      "Quirky": 4
+     }
+    },
+    {
+     "text": "Find a shortcut.",
+     "pts": {
+      "Bold": 4,
+      "Rash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q110",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You're on a stroll when a TV crew pounces on you for an interview. What do you do?",
+   "answers": [
+    {
+     "text": "Run away! How embarrassing!",
+     "pts": {
+      "Timid": 4
+     }
+    },
+    {
+     "text": "Answer questions properly.",
+     "pts": {
+      "Brave": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Yuck it up! Woo-hoo! I'm on TV!",
+     "pts": {
+      "Bold": 2,
+      "Naive": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q111",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're on a walk when you smell something delicious. What do you do?",
+   "answers": [
+    {
+     "text": "Try to imagine what it is.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Find out what it is!",
+     "pts": {
+      "Naive": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "Think about how hungry I am...",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q112",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You're packing your classroom's snacks for a picnic when you get hungry. What do you do?",
+   "answers": [
+    {
+     "text": "Eat just a tiny bit.",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "Hold myself back and pack it all up.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "What snacks? They're in my belly!",
+     "pts": {
+      "Rash": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q113",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You're told to wait in a big, empty room. What do you do?",
+   "answers": [
+    {
+     "text": "Wait quietly.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Search for something to do.",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Wander outside.",
+     "pts": {
+      "Rash": 4
+     }
+    },
+    {
+     "text": "Cradle my knees and sit in the corner!",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q114",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "You've just stuffed yourself with a good meal when a great dessert arrives. What do you do?",
+   "answers": [
+    {
+     "text": "Eat it. Who cares if I'm stuffed?",
+     "pts": {
+      "Hasty": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "Turn it down. It's too fattening!",
+     "pts": {
+      "Hardy": 2
+     }
+    },
+    {
+     "text": "Yum! I love dessert the most!",
+     "pts": {
+      "Bold": 4,
+      "Jolly": 4,
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q115",
+   "games": [
+    "EoTD"
+   ],
+   "text": "You've spent forever stacking dominoes... One more and you're done... OH, NO! You knocked them over! What do you do?",
+   "answers": [
+    {
+     "text": "I'm too crushed to start again.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "I unleash my full fury!",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "I set up the dominoes again...",
+     "pts": {
+      "Calm": 4,
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q116",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Your friend is crying right in front of you! What made that happen?",
+   "answers": [
+    {
+     "text": "Someone bullied my friend!",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "My friend fell down, no doubt!",
+     "pts": {
+      "Quiet": 4
+     }
+    },
+    {
+     "text": "I wonder if it's my fault?",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q117",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Your friend says that your shirt is inside out. What do you do?",
+   "answers": [
+    {
+     "text": "Get embarrassed!",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Laugh out loud!",
+     "pts": {
+      "Rash": 4
+     }
+    },
+    {
+     "text": "Say that it's the latest fashion!",
+     "pts": {
+      "Jolly": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q118",
+   "games": [
+    "EoTD",
+    "EoS"
+   ],
+   "text": "Your friend takes a spectacular fall! What do you do?",
+   "answers": [
+    {
+     "text": "Help my friend up!",
+     "pts": {
+      "Brave": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "Laugh! It's too funny!",
+     "pts": {
+      "Impish": 4,
+      "Naive": 4,
+      "Rash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q119",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Your friend tells a joke that's horribly corny! How do you react?",
+   "answers": [
+    {
+     "text": "Roll around the floor laughing!",
+     "pts": {
+      "Jolly": 4,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "Just let it go by...",
+     "pts": {
+      "Impish": 2,
+      "Docile": 2
+     }
+    },
+    {
+     "text": "Slap my forehead and groan.",
+     "pts": {
+      "Brave": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q120",
+   "games": [
+    "EoTD"
+   ],
+   "text": "Your friends seem to be having a fun chat out of earshot. What do you do?",
+   "answers": [
+    {
+     "text": "Join them and chat along!",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Nothing... I'm not interested.",
+     "pts": {
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Eavesdrop from a distance!",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q121",
+   "games": [
+    "EoS"
+   ],
+   "text": "Are you truly sincere when you apologize?",
+   "answers": [
+    {
+     "text": "Of course.",
+     "pts": {
+      "Bold": 2,
+      "Docile": 4
+     }
+    },
+    {
+     "text": "That's not easy to admit!",
+     "pts": {
+      "Lonely": 2,
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q122",
+   "games": [
+    "EoS"
+   ],
+   "text": "Did you make any New Year's resolutions?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Nope.",
+     "pts": {
+      "Quirky": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "What are those?",
+     "pts": {
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q123",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you like karaoke?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Jolly": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Hasty": 2,
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q124",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you like lively parties?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Jolly": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q125",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you prefer to be busy or to have a lot of free time?",
+   "answers": [
+    {
+     "text": "Being busy.",
+     "pts": {
+      "Lonely": 4,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "Free time!",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "In between.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q126",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you prefer to play outside rather than inside?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Bold": 2,
+      "Jolly": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q127",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you think blaming something you did on someone else is sometimes necessary?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Quiet": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No way!",
+     "pts": {
+      "Brave": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q128",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you think it's important to always aim to be the best?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Lonely": 2,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4,
+      "Quirky": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q129",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you think it's important to be fashionably late?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Bold": 4,
+      "Quiet": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Brave": 4
+     }
+    },
+    {
+     "text": "I don't know.",
+     "pts": {
+      "Docile": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q130",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you think that, no matter what, life goes on?",
+   "answers": [
+    {
+     "text": "All the time!",
+     "pts": {
+      "Jolly": 2,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Never.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q131",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you think you have good study habits?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Naive": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "Well, I never lose at sports!",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q132",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you want to be famous?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Lonely": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q133",
+   "games": [
+    "EoS"
+   ],
+   "text": "Do you want to be taller someday?",
+   "answers": [
+    {
+     "text": "Totally!",
+     "pts": {
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Of course not.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q134",
+   "games": [
+    "EoS"
+   ],
+   "text": "Everyone around you is laughing hard at something you think is pretty boring. What do you do?",
+   "answers": [
+    {
+     "text": "Nothing, really.",
+     "pts": {
+      "Brave": 4,
+      "Bold": 2
+     }
+    },
+    {
+     "text": "Laugh along.",
+     "pts": {
+      "Lonely": 2,
+      "Timid": 4
+     }
+    },
+    {
+     "text": "It depends on the situation.",
+     "pts": {
+      "Quiet": 2,
+      "Quirky": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q135",
+   "games": [
+    "EoS"
+   ],
+   "text": "Everyone's sharing a dessert, and there's an extra piece. What do you do?",
+   "answers": [
+    {
+     "text": "Don't tell anyone.",
+     "pts": {
+      "Bold": 4,
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Let everyone know.",
+     "pts": {
+      "Docile": 4,
+      "Rash": 4
+     }
+    },
+    {
+     "text": "First come, first served!",
+     "pts": {
+      "Impish": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q136",
+   "games": [
+    "EoS"
+   ],
+   "text": "Good news and bad news... Which one do you want to hear first?",
+   "answers": [
+    {
+     "text": "The good news.",
+     "pts": {
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "The bad news.",
+     "pts": {
+      "Bold": 2,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "I don't want either.",
+     "pts": {
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q137",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever accidentally called a teacher \"Mom\" or \"Dad\"?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Rash": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q138",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever blurted something out without thinking about the consequences first?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Lonely": 4,
+      "Relaxed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q139",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever forgotten you bought something and bought another one?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hasty": 2,
+      "Quirky": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q140",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever looked at your reflection in a mirror and thought, \"What a cool person\"?",
+   "answers": [
+    {
+     "text": "Certainly!",
+     "pts": {
+      "Jolly": 2,
+      "Naive": 2,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Well, not really...",
+     "pts": {
+      "Hardy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q141",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever realized you were hogging the conversation?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Rash": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Docile": 2,
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q142",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever said \"nice to meet you\" to someone you've met previously?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Brave": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q143",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever thought that if you dug in your backyard you could find buried treasure?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quiet": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q144",
+   "games": [
+    "EoS"
+   ],
+   "text": "Have you ever told a joke that just completely fell flat?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Impish": 2,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q145",
+   "games": [
+    "EoS"
+   ],
+   "text": "How are your mornings?",
+   "answers": [
+    {
+     "text": "Always in a rush!",
+     "pts": {
+      "Brave": 4,
+      "Impish": 4
+     }
+    },
+    {
+     "text": "Always perfect.",
+     "pts": {
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "They are OK.",
+     "pts": {
+      "Docile": 2,
+      "Timid": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q146",
+   "games": [
+    "EoS"
+   ],
+   "text": "If you saw someone doing something bad, could you scold them?",
+   "answers": [
+    {
+     "text": "Of course!",
+     "pts": {
+      "Bold": 2,
+      "Brave": 4,
+      "Sassy": 4
+     }
+    },
+    {
+     "text": "Not really.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q147",
+   "games": [
+    "EoS"
+   ],
+   "text": "Once you've decided something, do you see it through to the end?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q148",
+   "games": [
+    "EoS"
+   ],
+   "text": "The people at the next table are singing for someone's birthday. What do you do?",
+   "answers": [
+    {
+     "text": "Stay on the sidelines.",
+     "pts": {
+      "Calm": 2
+     }
+    },
+    {
+     "text": "Sing along!",
+     "pts": {
+      "Jolly": 4,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Walk away.",
+     "pts": {
+      "Lonely": 2,
+      "Sassy": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q149",
+   "games": [
+    "EoS"
+   ],
+   "text": "There's a rumor around about a ghost haunting the school bathrooms! What do you do?",
+   "answers": [
+    {
+     "text": "Scary...bathrooms!",
+     "pts": {
+      "Docile": 4,
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Go in there anyway.",
+     "pts": {
+      "Bold": 2,
+      "Jolly": 4,
+      "Relaxed": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q150",
+   "games": [
+    "EoS"
+   ],
+   "text": "What's your studying style?",
+   "answers": [
+    {
+     "text": "Working hard, every day.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "If I remember to...",
+     "pts": {
+      "Quirky": 4,
+      "Hasty": 2
+     }
+    },
+    {
+     "text": "I just cover what I need to.",
+     "pts": {
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "I can't really do it alone...",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q151",
+   "games": [
+    "EoS"
+   ],
+   "text": "When you see a switch, do you feel an overwhelming urge to flip it?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "No.",
+     "pts": {
+      "Calm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q152",
+   "games": [
+    "EoS"
+   ],
+   "text": "You discover a beat-up-looking treasure chest in some ruins. What do you do?",
+   "answers": [
+    {
+     "text": "Open it!",
+     "pts": {
+      "Brave": 4,
+      "Hasty": 4,
+      "Impish": 4,
+      "Rash": 2
+     }
+    },
+    {
+     "text": "Get help opening it.",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q153",
+   "games": [
+    "EoS"
+   ],
+   "text": "You fail miserably! Everyone found out, and they're disappointed in you... What do you do?",
+   "answers": [
+    {
+     "text": "Try and hide.",
+     "pts": {
+      "Timid": 2
+     }
+    },
+    {
+     "text": "Think of an excuse.",
+     "pts": {
+      "Naive": 4,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "Drop down and play dead!",
+     "pts": {
+      "Rash": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q154",
+   "games": [
+    "EoS"
+   ],
+   "text": "You notice that a toy you bought for full price yesterday is marked down to half price today! How do you feel?",
+   "answers": [
+    {
+     "text": "Heartbroken...",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Aaaargh!",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Bad timing, I guess...",
+     "pts": {
+      "Bold": 4,
+      "Calm": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q155",
+   "games": [
+    "EoS"
+   ],
+   "text": "You see a big and comfortable bed. Your first reaction is to...",
+   "answers": [
+    {
+     "text": "Jump on it!",
+     "pts": {
+      "Hasty": 2,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "Belly flop!",
+     "pts": {
+      "Impish": 4
+     }
+    },
+    {
+     "text": "Curl up.",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q156",
+   "games": [
+    "EoS"
+   ],
+   "text": "You take off your shoes to realize your socks are two different colors! What do you do?",
+   "answers": [
+    {
+     "text": "Get embarrassed!",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Again?!",
+     "pts": {
+      "Rash": 4
+     }
+    },
+    {
+     "text": "I meant to do that!",
+     "pts": {
+      "Jolly": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q157",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're about to buy a popular game when someone else gets the last copy! How do you feel?",
+   "answers": [
+    {
+     "text": "Whatever.",
+     "pts": {
+      "Calm": 4
+     }
+    },
+    {
+     "text": "Annoyed. I was here first!",
+     "pts": {
+      "Jolly": 4,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "I shed a few tears.",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q158",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're at a movie theater. What are you there to see?",
+   "answers": [
+    {
+     "text": "An action movie.",
+     "pts": {
+      "Impish": 4,
+      "Sassy": 2
+     }
+    },
+    {
+     "text": "A drama.",
+     "pts": {
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "A romantic movie.",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q159",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're eating at a very fancy restaurant known for its food. Which course do you select?",
+   "answers": [
+    {
+     "text": "Seared steak.",
+     "pts": {
+      "Impish": 4,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Healthy fish.",
+     "pts": {
+      "Hardy": 2
+     }
+    },
+    {
+     "text": "Anything! It's all good!",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q160",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're hiking up a mountain when you reach diverging paths. Which kind do you take?",
+   "answers": [
+    {
+     "text": "Narrow.",
+     "pts": {
+      "Impish": 4,
+      "Naive": 2
+     }
+    },
+    {
+     "text": "Wide.",
+     "pts": {
+      "Quirky": 4,
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q161",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're in a completely silent assembly when you suddenly hear someone pass gas! How do you react?",
+   "answers": [
+    {
+     "text": "Roll on the floor laughing!",
+     "pts": {
+      "Jolly": 4,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Just let it go by...",
+     "pts": {
+      "Docile": 2,
+      "Impish": 2
+     }
+    },
+    {
+     "text": "Who was that?!",
+     "pts": {
+      "Brave": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q162",
+   "games": [
+    "EoS"
+   ],
+   "text": "You're running a marathon, and at the start you fall flat on your face! What will you do?",
+   "answers": [
+    {
+     "text": "I'm not giving up yet!",
+     "pts": {
+      "Brave": 2,
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Just give up.",
+     "pts": {
+      "Quirky": 4
+     }
+    },
+    {
+     "text": "Shout, \"START OVER!\"",
+     "pts": {
+      "Bold": 4,
+      "Rash": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q163",
+   "games": [
+    "EoS"
+   ],
+   "text": "You've been asked to do a difficult task. What will you do?",
+   "answers": [
+    {
+     "text": "Do it myself.",
+     "pts": {
+      "Brave": 2,
+      "Hardy": 4
+     }
+    },
+    {
+     "text": "Ask someone to help.",
+     "pts": {
+      "Docile": 2
+     }
+    },
+    {
+     "text": "Make someone else do it!",
+     "pts": {
+      "Bold": 4,
+      "Sassy": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q164",
+   "games": [
+    "EoS"
+   ],
+   "text": "You've been handed a large bag as a souvenir. What do you do?",
+   "answers": [
+    {
+     "text": "Wait until I get home to open it.",
+     "pts": {
+      "Docile": 4
+     }
+    },
+    {
+     "text": "Shake it!",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "Open it!",
+     "pts": {
+      "Rash": 4
+     }
+    },
+    {
+     "text": "It's smaller than everyone else's...",
+     "pts": {
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q165",
+   "games": [
+    "EoS"
+   ],
+   "text": "You've been invited to a wonderful party. It's time for the party to start, but there's nobody there! You think...?",
+   "answers": [
+    {
+     "text": "Did something happen?",
+     "pts": {
+      "Docile": 4,
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Maybe I have the day wrong?",
+     "pts": {
+      "Jolly": 4,
+      "Relaxed": 4
+     }
+    },
+    {
+     "text": "Let's get this party started!",
+     "pts": {
+      "Bold": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q166",
+   "games": [
+    "EoS"
+   ],
+   "text": "You've won big on a raffle ticket! You say...",
+   "answers": [
+    {
+     "text": "Woo-hoo!",
+     "pts": {
+      "Jolly": 2,
+      "Naive": 4
+     }
+    },
+    {
+     "text": "I can't believe it...",
+     "pts": {
+      "Timid": 2
+     }
+    },
+    {
+     "text": "This is my little secret.",
+     "pts": {
+      "Quiet": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q167",
+   "games": [
+    "EoS"
+   ],
+   "text": "Your friend has made a meal that tastes terrible. They ask, \"How is it?\" You say...?",
+   "answers": [
+    {
+     "text": "\"Terrible!\"",
+     "pts": {
+      "Brave": 2,
+      "Quiet": 2
+     }
+    },
+    {
+     "text": "Just smile.",
+     "pts": {
+      "Calm": 4,
+      "Lonely": 2
+     }
+    },
+    {
+     "text": "\"Um, it's...good.\"",
+     "pts": {
+      "Rash": 2,
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q168",
+   "games": [
+    "EoS"
+   ],
+   "text": "Your friend is running a little late to meet you. Is that OK?",
+   "answers": [
+    {
+     "text": "Yes.",
+     "pts": {
+      "Bold": 4,
+      "Relaxed": 2
+     }
+    },
+    {
+     "text": "Not at all!",
+     "pts": {
+      "Hasty": 2,
+      "Lonely": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q169",
+   "games": [
+    "EoS"
+   ],
+   "text": "Your friend offers to treat you to dinner. What do you do?",
+   "answers": [
+    {
+     "text": "I'm there!",
+     "pts": {
+      "Bold": 4
+     }
+    },
+    {
+     "text": "Allow me.",
+     "pts": {
+      "Jolly": 4
+     }
+    },
+    {
+     "text": "Thanks...",
+     "pts": {
+      "Quirky": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q170",
+   "games": [
+    "EoS"
+   ],
+   "text": "Your friend suddenly won't listen to you, when everything was fine yesterday. What happened?",
+   "answers": [
+    {
+     "text": "Maybe they're sick.",
+     "pts": {
+      "Hasty": 4
+     }
+    },
+    {
+     "text": "They're lost in thought.",
+     "pts": {
+      "Quiet": 4
+     }
+    },
+    {
+     "text": "What?! Why?!",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q171",
+   "games": [
+    "EoS"
+   ],
+   "text": "Your friends seem to be making plans to hang out, just out of earshot. You think...",
+   "answers": [
+    {
+     "text": "I want to go too!",
+     "pts": {
+      "Naive": 4
+     }
+    },
+    {
+     "text": "No big deal.",
+     "pts": {
+      "Lonely": 4
+     }
+    },
+    {
+     "text": "Will they invite me?",
+     "pts": {
+      "Timid": 2
+     }
+    }
+   ]
+  }
+ ],
+ "results": {
+  "Hardy": {
+   "female": "Treecko",
+   "male": "Torchic"
+  },
+  "Docile": {
+   "female": "Bulbasaur",
+   "male": "Charmander"
+  },
+  "Brave": {
+   "female": "Charmander",
+   "male": "Pikachu"
+  },
+  "Jolly": {
+   "female": "Eevee",
+   "male": "Totodile"
+  },
+  "Impish": {
+   "female": "Chimchar",
+   "male": "Piplup"
+  },
+  "Naive": {
+   "female": "Skitty",
+   "male": "Chimchar"
+  },
+  "Timid": {
+   "male": "Cyndaquil",
+   "female": "Turtwig"
+  },
+  "Hasty": {
+   "female": "Pikachu",
+   "male": "Shinx"
+  },
+  "Sassy": {
+   "female": "Totodile",
+   "male": "Riolu"
+  },
+  "Calm": {
+   "male": "Chikorita",
+   "female": "Cyndaquil"
+  },
+  "Relaxed": {
+   "female": "Vulpix",
+   "male": "Phanpy"
+  },
+  "Lonely": {
+   "male": "Bulbasaur",
+   "female": "Mudkip"
+  },
+  "Quirky": {
+   "male": "Squirtle",
+   "female": "Piplup"
+  },
+  "Bold": {
+   "female": "Squirtle",
+   "male": "Turtwig"
+  },
+  "Quiet": {
+   "female": "Chikorita",
+   "male": "Treecko"
+  },
+  "Rash": {
+   "female": "Torchic",
+   "male": "Mudkip"
+  }
+ }
+}
