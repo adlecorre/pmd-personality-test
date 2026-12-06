@@ -1,0 +1,60 @@
+.video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Split view: the video covers the right half, the procedural background shows on the left. */
+.video[data-view='split'] {
+  clip-path: inset(0 0 0 50%);
+}
+
+.divider {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--night);
+}
+
+.panel {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--dialog-bg);
+  border: var(--pixel) solid var(--dialog-border);
+  font-size: var(--text-sm);
+}
+
+.heading {
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.file input {
+  display: block;
+  margin-top: 4px;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+
+.views {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 8px 8px;
+  border: 2px solid var(--dialog-border-inner);
+  border-radius: 8px;
+}
+
+.views:disabled {
+  opacity: 0.5;
+}

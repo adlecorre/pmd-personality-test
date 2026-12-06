@@ -12,5 +12,5 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Raw reference video (218 MB, over GitHub's 100 MB limit) - kept locally only
-public/media/*.mp4
+# Raw reference video (218 MB, over GitHub's 100 MB limit, never deployed) - kept locally only
+docs/reference/*.mp4

@@ -1,0 +1,110 @@
+/*
+ * PKMN Mystery Dungeon (Extended), © N0tHumqn 2022, Open Font License.
+ * The glyphs sit on a 9 px-per-em grid: sizes that are multiples of 9 px render crisp.
+ */
+@font-face {
+  font-family: 'PMD';
+  src:
+    url('/fonts/pkmn-mystery-dungeon-extended.woff2') format('woff2'),
+    url('/fonts/pkmn-mystery-dungeon-extended.otf') format('opentype');
+  font-display: swap;
+}
+
+:root {
+  --font-pixel: 'PMD', 'Courier New', ui-monospace, monospace;
+  --text-sm: 18px;
+  --text-md: 18px;
+  --text-lg: 27px;
+  --text-xl: 36px;
+
+  --ink: #ffffff;
+  --ink-muted: #c9d6ff;
+  --accent: #ffd84a; /* nature names, cursor */
+  --accent-2: #8fb8ff; /* secondary emphasis, bars */
+  --night: rgb(14 26 61); /* #0e1a3d */
+  --dialog-bg: rgb(14 26 61 / 88%);
+  --dialog-border: #f2f6ff;
+  --dialog-border-inner: #6f8fd8;
+  --focus: #ffd84a;
+
+  --radius: 14px;
+  --gap: 12px;
+  --pixel: 3px;
+
+  color-scheme: dark;
+  font-family: var(--font-pixel);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--night);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --text-md: 27px;
+    --text-lg: 36px;
+    --text-xl: 54px;
+    --gap: 18px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: normal;
+}
+
+:focus-visible {
+  outline: var(--pixel) solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
