@@ -58,8 +58,16 @@ describe('the real quiz data', () => {
 
   it('keeps known quirks of the source data untouched', () => {
     // Reported to the maintainer, intentionally not "fixed" here.
-    expect(QUESTIONS_BY_ID.get('Q138')?.answers).toHaveLength(1);
     expect(QUESTIONS_BY_ID.get('Q084')?.answers[1]?.pts).toEqual({ Quirky: 3, Timid: 2 });
+  });
+
+  it('adds the missing answer of Q138 at load time, leaving the file as it is', () => {
+    const fromFile = parseQuizData(raw).questions.find((q) => q.id === 'Q138');
+    expect(fromFile?.answers).toHaveLength(1);
+    expect(QUESTIONS_BY_ID.get('Q138')?.answers).toEqual([
+      { text: 'Yes.', pts: { Lonely: 4, Relaxed: 4 } },
+      { text: 'No.', pts: { Hardy: 2 } },
+    ]);
   });
 });
 

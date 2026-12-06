@@ -134,10 +134,11 @@ Nature and Pokémon names follow the French games.
 
 ### Data notes
 
-`data/pmd_quiz.json` is kept as provided. These differences with other sources were found and left as
-they are:
+`data/pmd_quiz.json` is kept as provided. One gap is filled when the data loads, in
+[`src/domain/data-fixes.ts`](src/domain/data-fixes.ts): Q138 has a single answer ("Yes"), so the app adds
+the "No" that Pokébip lists (Hardy +2). These other differences with other sources were found and left
+as they are:
 
-- Q138 has a single answer; Pokébip lists a second one ("No", Hardy +2).
 - Q084 gives Quirky 3 points; Pokébip says 4. 17 point values differ in total.
 - Q052 lists its answers in a different order on Pokébip.
 
