@@ -9,6 +9,15 @@ that reproduces the reference Python engine game for game.
 
 **Play it:** https://adlecorre.github.io/pmd-personality-test/
 
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Home page: the title, a strip of Pokémon portraits and the three modes" width="49%" />
+  <img src="docs/screenshots/result-epic.png" alt="An Epic result in the All-Stars mode: Lickitung's portrait card above the action bar" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/home-phone.png" alt="Home page on a phone" width="30%" />
+</p>
+<p align="center"><sub>Home page and an Epic All-Stars result on a desktop, home page on a phone (French interface).</sub></p>
+
 ## Tech stack
 
 | Area          | Tools                                                                        |
@@ -179,14 +188,17 @@ Claude Code wrote most of the code, step by step, with tests and a build at ever
 links, English and French, keyboard/touch/screen-reader support, music and sound effects, automatic
 deployment.
 
-**Version 1.1** (current): the All-Stars mode (335 Pokémon, rarity tiers and tier reveals), a result
-card with an action bar and a score window, and a phone layout pass.
+**Version 1.1**: the All-Stars mode (335 Pokémon, rarity tiers and tier reveals), a result card with
+an action bar and a score window, and a phone layout pass.
+
+**Version 1.2** (current): faster first paint (Lighthouse mobile: performance 96, accessibility,
+best practices and SEO 100), a title-screen home page, the Every Pokémon mode renamed All-Stars, the
+missing answer of Q138 added at load time, a favicon and screenshots.
 
 Next:
 
 - [ ] End-to-end tests with Playwright, run in CI.
-- [ ] Accessibility audit (axe) and Lighthouse score ≥ 90 in every category.
-- [ ] Screenshots in this README.
+- [ ] Accessibility audit with axe.
 - [ ] Sharing: a social preview image for links (Open Graph), and the result as a PNG (the portrait
       and the final dialog box).
 - [ ] Partner choice, as in the games: after the result, pick a partner among the starters, not of
