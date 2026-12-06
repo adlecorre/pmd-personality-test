@@ -54,3 +54,62 @@
     transform: translateX(4px);
   }
 }
+
+/* Row of buttons (result actions): an icon above each label, the selected one framed. */
+.list[data-layout='row'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.list[data-layout='row'] .choice {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 6px;
+  border: 2px solid transparent;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.list[data-layout='row'] .choice[data-selected='true'] {
+  border-color: var(--accent);
+}
+
+.icon {
+  font-size: 1.3em;
+  color: var(--accent-2);
+}
+
+.choice[data-selected='true'] .icon {
+  color: var(--accent);
+}
+
+/* Choice with a short description under it (home menu). */
+.label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.detail {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 720px) {
+  .detail {
+    font-size: 18px;
+  }
+}
+
+/* Short screens: action buttons with the icon beside the label. */
+@media (max-height: 700px) {
+  .list[data-layout='row'] .choice {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+  }
+}

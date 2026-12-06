@@ -1,8 +1,16 @@
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faChartSimple,
+  faHouse,
+  faRotateRight,
+  faShareNodes,
+} from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { DialogBox } from '../components/DialogBox.tsx';
-import { Portrait } from '../components/Portrait.tsx';
+import { Portrait, portraitSrc } from '../components/Portrait.tsx';
 import { ChoiceList } from '../components/ChoiceList.tsx';
+import { TierReveal, suspenseMs, useSuspense } from '../components/TierReveal.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
 import type { QuizMode } from '../domain/config.ts';
@@ -14,10 +22,10 @@ import { natureName } from '../i18n/content.ts';
 import { useI18n } from '../i18n/I18nContext.tsx';
 import type { Locale } from '../i18n/locale.ts';
 import type { Messages } from '../i18n/messages.ts';
-import { pokemonName } from '../i18n/names.ts';
+import { resultPokemonName } from '../i18n/names.ts';
 import { NATURE_TEXT } from '../i18n/natures-text.ts';
 import { Credits } from './Credits.tsx';
-import { ScoreChart } from './ScoreChart.tsx';
+import { ScoreDialog } from './ScoreDialog.tsx';
 import styles from './Screens.module.css';
 
 interface RevealScreenProps {
@@ -30,11 +38,11 @@ interface RevealScreenProps {
 }
 
 /** The pages of the reveal, typed one after the other. */
-function pagesFor({ nature, pokemon }: QuizResult, locale: Locale, t: Messages): TextSegment[][] {
+function pagesFor(result: QuizResult, locale: Locale, t: Messages): TextSegment[][] {
   return [
-    t.revealNature(natureName(nature, locale)),
-    ...NATURE_TEXT[locale][nature].map((line) => [{ text: line }]),
-    t.revealPokemon(pokemonName(pokemon, locale)),
+    t.revealNature(natureName(result.nature, locale)),
+    ...NATURE_TEXT[locale][result.nature].map((line) => [{ text: line }]),
+    t.revealPokemon(resultPokemonName(result, locale)),
   ];
 }
 
@@ -50,14 +58,20 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   const { locale, t } = useI18n();
   const pages = pagesFor(result, locale, t);
   const nature = natureName(result.nature, locale);
-  const pokemon = pokemonName(result.pokemon, locale);
+  const pokemon = resultPokemonName(result, locale);
+  const tier = result.every && {
+    id: result.every.tier,
+    label: t.tierLabel(t.tiers[result.every.tier]),
+  };
   const [page, setPage] = useState(0);
-  const [view, setView] = useState<'story' | 'scores'>('story');
+  const [scoresOpen, setScoresOpen] = useState(false);
   const [shareStatus, setShareStatus] = useState<Status>('idle');
-  const segments = pages[page] ?? [];
-  const { count, done, finish } = useTypewriter(plainText(segments), reduced);
   const lastPage = page === pages.length - 1;
-  const finished = lastPage && done;
+  // Legendary and Mythical: a pause before the last page, so the name is not typed early.
+  const waiting = useSuspense(lastPage ? suspenseMs(tier?.id, reduced) : 0);
+  const segments = waiting ? [] : (pages[page] ?? []);
+  const { count, done, finish } = useTypewriter(plainText(segments), reduced);
+  const finished = lastPage && done && !waiting;
 
   const advance = () => {
     if (!done) finish();
@@ -99,19 +113,21 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
 
   const fullText = pages.map(plainText).join(' ');
 
-  const actions: { label: string; run: () => void }[] = [
+  const actions: { label: string; icon: IconDefinition; run: () => void }[] = [
     ...(score
       ? [
           {
-            label: view === 'scores' ? t.back : t.scoreDetails,
+            label: t.scoreDetails,
+            icon: faChartSimple,
             run: () => {
-              setView(view === 'scores' ? 'story' : 'scores');
+              setScoresOpen(true);
             },
           },
         ]
       : []),
     {
       label: t.share,
+      icon: faShareNodes,
       run: () => {
         void share();
       },
@@ -120,21 +136,26 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
       ? [
           {
             label: t.playAgain,
+            icon: faRotateRight,
             run: () => {
               onReplay(mode);
             },
           },
-          { label: t.changeMode, run: onHome },
+          { label: t.changeMode, icon: faHouse, run: onHome },
         ]
-      : [{ label: t.takeTest, run: onHome }]),
+      : [{ label: t.takeTest, icon: faHouse, run: onHome }]),
   ];
+
+  const card = (
+    <Portrait src={portraitSrc(result)} name={pokemon} nature={t.natureLine(nature)} tier={tier} />
+  );
 
   return (
     <>
       <TopBar />
       {/* Everything at once for screen readers; the typed dialog is decorative for them. */}
       <p role="status" className="sr-only">
-        {t.resultStatus(nature)} {fullText}
+        {t.resultStatus(nature)} {fullText} {tier?.label}
       </p>
 
       {!reduced && (
@@ -148,49 +169,62 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
       )}
 
       <div className={styles.revealStage}>
-        <AnimatePresence>
-          {lastPage && view === 'story' && (
-            <Portrait key="portrait" pokemon={result.pokemon} name={pokemon} />
-          )}
-        </AnimatePresence>
-        {view === 'scores' && score && (
-          <DialogBox className={styles.scores}>
-            <ScoreChart score={score} winner={result.nature} />
-          </DialogBox>
-        )}
+        <div className={styles.resultSlot}>
+          <AnimatePresence>
+            {lastPage &&
+              (tier ? (
+                <TierReveal key="portrait" tier={tier.id} waiting={waiting}>
+                  {card}
+                </TierReveal>
+              ) : (
+                <div key="portrait">{card}</div>
+              ))}
+          </AnimatePresence>
+        </div>
+        {/* Always laid out, shown once the text is done: nothing moves when it appears. */}
+        <DialogBox
+          variant="menu"
+          className={`${styles.revealActions} ${finished ? '' : styles.waitingMenu}`}
+          aria-hidden={!finished}
+          inert={!finished}
+        >
+          <ChoiceList
+            kind="menu"
+            layout="row"
+            label={t.actions}
+            active={finished && !scoresOpen}
+            choices={actions.map((action) => action.label)}
+            icons={actions.map((action) => action.icon)}
+            onConfirm={(index) => {
+              actions[index]?.run();
+            }}
+          />
+          <p role="status" className={styles.shareStatus}>
+            {shareStatus === 'copied' && t.linkCopied}
+            {shareStatus === 'failed' && t.shareFailed}
+          </p>
+        </DialogBox>
       </div>
 
-      <div className={styles.revealPanel}>
-        {view === 'story' && (
-          <DialogBox
-            className={styles.revealDialog}
-            showNext={!finished}
-            onClick={finished ? undefined : advance}
-            aria-hidden="true"
-          >
-            <p>
-              <TypedText segments={segments} count={count} />
-            </p>
-          </DialogBox>
-        )}
-        {finished && (
-          <DialogBox variant="menu" className={styles.revealMenu}>
-            <ChoiceList
-              kind="menu"
-              label={t.actions}
-              active
-              choices={actions.map((action) => action.label)}
-              onConfirm={(index) => {
-                actions[index]?.run();
-              }}
-            />
-            <p role="status" className={styles.shareStatus}>
-              {shareStatus === 'copied' && t.linkCopied}
-              {shareStatus === 'failed' && t.shareFailed}
-            </p>
-          </DialogBox>
-        )}
-      </div>
+      <DialogBox
+        className={styles.revealDialog}
+        showNext={!finished}
+        onClick={finished ? undefined : advance}
+        aria-hidden="true"
+      >
+        <p>
+          <TypedText segments={segments} count={count} />
+        </p>
+      </DialogBox>
+      {scoresOpen && score && (
+        <ScoreDialog
+          score={score}
+          winner={result.nature}
+          onClose={() => {
+            setScoresOpen(false);
+          }}
+        />
+      )}
       <Credits />
     </>
   );

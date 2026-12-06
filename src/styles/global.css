@@ -57,6 +57,25 @@
   box-sizing: border-box;
 }
 
+/* Quick clicks through the dialogs would select text: a game UI, so no selection, except the credits. */
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+details,
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+summary {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 html,
 body,
 #root {
@@ -106,4 +125,24 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Rarity tiers of the Every Pokémon mode, set on any element with data-tier. Usual loot colours. */
+[data-tier] {
+  --tier-color: #e8e8e8;
+}
+[data-tier='uncommon'] {
+  --tier-color: #7ee07e;
+}
+[data-tier='rare'] {
+  --tier-color: #6cb4ff;
+}
+[data-tier='epic'] {
+  --tier-color: #c78bff;
+}
+[data-tier='legendary'] {
+  --tier-color: #ffc23d;
+}
+[data-tier='mythical'] {
+  --tier-color: #ff7ad9;
 }

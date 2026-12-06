@@ -1,21 +1,30 @@
+import { everyPokemon, canGet, groupOf } from './every-pool.ts';
 import { pokemonFor, type QuizResult } from './scoring.ts';
 import { GENDERS, NATURES, type Gender, type Nature } from './types.ts';
 
-/** Query parameter holding a shared result, e.g. `?r=Hardy-male`. */
+/** Query parameter holding a shared result: `?r=Hardy-male`, or `?r=Hardy-male-zorua` in the Every Pokémon mode. */
 export const RESULT_PARAM = 'r';
 
-export function encodeResult(result: Pick<QuizResult, 'nature' | 'gender'>): string {
-  return `${result.nature}-${result.gender}`;
+export function encodeResult(result: Pick<QuizResult, 'nature' | 'gender' | 'every'>): string {
+  const base = `${result.nature}-${result.gender}`;
+  return result.every ? `${base}-${result.every.slug}` : base;
 }
 
-/** Parses `Nature-gender` (case-insensitive). Returns null for anything else. */
+/**
+ * Parses `Nature-gender` or `Nature-gender-slug` (case-insensitive). Returns null for anything
+ * else, including a Pokémon that this nature and gender cannot get.
+ */
 export function decodeResult(value: string | null): QuizResult | null {
-  const match = /^([a-z]+)-([a-z]+)$/i.exec(value?.trim() ?? '');
+  const match = /^([a-z]+)-([a-z]+)(?:-([a-z0-9-]+))?$/i.exec(value?.trim() ?? '');
   if (!match) return null;
-  const [, rawNature = '', rawGender = ''] = match;
+  const [, rawNature = '', rawGender = '', slug] = match;
   const nature = NATURES.find((n) => n.toLowerCase() === rawNature.toLowerCase());
   const gender = GENDERS.find((g) => g === rawGender.toLowerCase());
-  return nature && gender ? resultFor(nature, gender) : null;
+  if (!nature || !gender) return null;
+  if (slug === undefined) return resultFor(nature, gender);
+  const every = everyPokemon(slug.toLowerCase());
+  if (!every || every.group !== groupOf(nature) || !canGet(every, gender)) return null;
+  return { nature, gender, pokemon: every.name.en, every };
 }
 
 export function resultFor(nature: Nature, gender: Gender): QuizResult {

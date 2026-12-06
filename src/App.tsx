@@ -1,8 +1,9 @@
 import { useEffect, useReducer } from 'react';
 import { SoundProvider } from './audio/SoundContext.tsx';
 import { Background } from './background/Background.tsx';
+import type { QuizMode } from './domain/config.ts';
 import { randomSeed } from './domain/rng.ts';
-import { resultFromUrl, urlWithResult } from './domain/share.ts';
+import { encodeResult, resultFromUrl, urlWithResult } from './domain/share.ts';
 import { I18nProvider } from './i18n/I18nContext.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { QuizScreen } from './screens/QuizScreen.tsx';
@@ -26,7 +27,7 @@ export function App() {
     if (url !== window.location.href) window.history.replaceState(null, '', url);
   }, [shownResult]);
 
-  const start = (mode: 'classic' | 'full') => {
+  const start = (mode: QuizMode) => {
     dispatch({ type: 'start', mode, seed: randomSeed() });
   };
   const home = () => {
@@ -56,7 +57,7 @@ export function App() {
           )}
           {state.phase === 'reveal' && (
             <RevealScreen
-              key={`${state.result.nature}-${state.result.gender}`}
+              key={encodeResult(state.result)}
               result={state.result}
               mode={state.mode}
               score={state.score}

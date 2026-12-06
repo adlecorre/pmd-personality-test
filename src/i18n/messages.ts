@@ -1,4 +1,5 @@
 import type { TextSegment } from '../components/TypedText.tsx';
+import type { Tier } from '../domain/every-pool.ts';
 import type { Gender } from '../domain/types.ts';
 import type { Locale } from './locale.ts';
 
@@ -9,9 +10,19 @@ export interface Messages {
   documentTitle: string;
   kicker: string;
   title: string;
-  intro: (classic: number, full: number) => string;
+  intro: string;
   modeClassic: (count: number) => string;
   modeFull: (count: number) => string;
+  modeEvery: (count: number) => string;
+  /** One line under each mode on the home menu. */
+  modeClassicDetail: string;
+  modeFullDetail: string;
+  modeEveryDetail: (pool: number) => string;
+  /** Rarity tier names, Every Pokémon mode. */
+  tiers: Readonly<Record<Tier, string>>;
+  tierLabel: (tier: string) => string;
+  /** The player's nature on the result card. */
+  natureLine: (nature: string) => string;
   sound: string;
   soundOn: string;
   soundOff: string;
@@ -62,12 +73,24 @@ const en: Messages = {
   documentTitle: 'PMD Personality Test',
   kicker: 'Pokémon Mystery Dungeon',
   title: 'Personality Test',
-  intro: (classic, full) =>
-    'Welcome! Before your adventure begins, answer a few questions honestly. ' +
-    `The classic test asks ${classic} questions, like the games. ` +
-    `The full test asks ${full}, for a more reliable result.`,
+  intro:
+    'Welcome! Before your adventure begins, answer a few questions honestly. Which test will you take?',
   modeClassic: (count) => `Classic (${count} questions)`,
   modeFull: (count) => `Full (${count} questions)`,
+  modeEvery: (count) => `Every Pokémon (${count} questions)`,
+  modeClassicDetail: 'Like the games.',
+  modeFullDetail: 'For a more reliable result.',
+  modeEveryDetail: (pool) => `You could be any of ${pool} Pokémon.`,
+  tiers: {
+    common: 'Common',
+    uncommon: 'Uncommon',
+    rare: 'Rare',
+    epic: 'Epic',
+    legendary: 'Legendary',
+    mythical: 'Mythical',
+  },
+  tierLabel: (tier) => `Rarity: ${tier}`,
+  natureLine: (nature) => `${nature} nature`,
   sound: 'Sound',
   soundOn: 'Sound on',
   soundOff: 'Sound off',
@@ -116,7 +139,7 @@ const en: Messages = {
   creditsQuestions:
     'Questions from the Pokémon Mystery Dungeon games, via the Pokémon Wiki (English) and Pokébip (French).',
   creditsPortraits:
-    'Portraits: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Original art by Spike Chunsoft, with contributions by Emboarger, Emmuffin and Fearless-Quit.',
+    'Portraits: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Original art by Spike Chunsoft, with contributions by Emboarger, Emmuffin and Fearless-Quit. Every Pokémon mode: artists listed in portraits/every/CREDITS.md.',
   creditsIcons: 'Icons: Font Awesome Free, CC BY 4.0.',
   credits: 'Credits & legal',
   actions: 'What next?',
@@ -126,12 +149,23 @@ const fr: Messages = {
   documentTitle: 'Test de personnalité PDM',
   kicker: 'Pokémon Donjon Mystère',
   title: 'Test de personnalité',
-  intro: (classic, full) =>
-    `Bienvenue${NB}! Avant que votre aventure ne commence, répondez sincèrement à quelques questions. ` +
-    `Le test classique en compte ${classic}, comme dans les jeux. ` +
-    `Le test complet en compte ${full}, pour un résultat plus fiable.`,
+  intro: `Bienvenue${NB}! Avant que votre aventure ne commence, répondez sincèrement à quelques questions. Quel test choisissez-vous${NB}?`,
   modeClassic: (count) => `Classique (${count} questions)`,
   modeFull: (count) => `Complet (${count} questions)`,
+  modeEvery: (count) => `Tous les Pokémon (${count} questions)`,
+  modeClassicDetail: 'Comme dans les jeux.',
+  modeFullDetail: 'Pour un résultat plus fiable.',
+  modeEveryDetail: (pool) => `Vous pourriez être l’un des ${pool} Pokémon.`,
+  tiers: {
+    common: 'Commun',
+    uncommon: 'Peu commun',
+    rare: 'Rare',
+    epic: 'Épique',
+    legendary: 'Légendaire',
+    mythical: 'Mythique',
+  },
+  tierLabel: (tier) => `Rareté${NB}: ${tier}`,
+  natureLine: (nature) => `Type ${nature}`,
   sound: 'Son',
   soundOn: 'Son activé',
   soundOff: 'Son coupé',
@@ -180,7 +214,7 @@ const fr: Messages = {
   creditsFont: `Police${NB}: PKMN Mystery Dungeon (Extended) par N0tHumqn, Open Font License.`,
   creditsQuestions:
     'Questions issues des jeux Pokémon Donjon Mystère, via Pokébip (français) et le Pokémon Wiki (anglais).',
-  creditsPortraits: `Portraits${NB}: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Dessins originaux de Spike Chunsoft, avec des contributions d’Emboarger, Emmuffin et Fearless-Quit.`,
+  creditsPortraits: `Portraits${NB}: PMD Sprite Repository (sprites.pmdcollab.org), CC BY-NC 4.0. Dessins originaux de Spike Chunsoft, avec des contributions d’Emboarger, Emmuffin et Fearless-Quit. Mode Tous les Pokémon${NB}: artistes listés dans portraits/every/CREDITS.md.`,
   creditsIcons: `Icônes${NB}: Font Awesome Free, CC BY 4.0.`,
   credits: 'Crédits et mentions légales',
   actions: `Et maintenant${NB}?`,

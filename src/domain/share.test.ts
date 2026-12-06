@@ -30,6 +30,17 @@ describe('result sharing', () => {
     },
   );
 
+  it('round-trips an Every Pokémon result and checks it against the nature and gender', () => {
+    const shared = decodeResult('Relaxed-female-slowpoke');
+    expect(shared).toMatchObject({ nature: 'Relaxed', pokemon: 'Slowpoke' });
+    expect(shared?.every?.tier).toBeDefined();
+    expect(shared && encodeResult(shared)).toBe('Relaxed-female-slowpoke');
+    expect(decodeResult('Hardy-male-tyrogue')?.every?.slug).toBe('tyrogue');
+    expect(decodeResult('Hardy-female-tyrogue')).toBeNull(); // Tyrogue is always male
+    expect(decodeResult('Jolly-female-slowpoke')).toBeNull(); // Slowpoke is not Jolly
+    expect(decodeResult('Relaxed-female-missingno')).toBeNull();
+  });
+
   it('reads and writes the query string without touching other parameters', () => {
     const shared = urlWithResult('https://example.org/app/?lang=en', decodeResult('Rash-female'));
     expect(shared).toBe('https://example.org/app/?lang=en&r=Rash-female');

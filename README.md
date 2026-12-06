@@ -1,7 +1,8 @@
 # PMD Personality Test
 
 A fan-made web version of the personality quiz that opens the **Pokémon Mystery Dungeon** games: answer a
-few questions, get one of 16 natures, and find out which Pokémon you would be.
+few questions, get one of 16 natures, and find out which Pokémon you would be: one of the games' starters,
+or any of 335 Pokémon in the _Every Pokémon_ mode.
 
 Built with Vite, React 19 and strict TypeScript. The quiz logic is a pure, seedable, tested domain layer
 that reproduces the reference Python engine game for game.
@@ -24,19 +25,23 @@ that reproduces the reference Python engine game for game.
 
 ## Features
 
-- **Two modes**: _Classic_ (8 questions, like the games) and _Full_ (24 questions, for a steadier result),
-  then the boy/girl question. Follow-up questions don't count toward the total.
+- **Three modes**: _Classic_ (8 questions, like the games), _Full_ (24 questions, for a steadier result)
+  and _Every Pokémon_ (24 questions, see [below](#every-pokémon-mode)), then the boy/girl question.
+  Follow-up questions don't count toward the total.
 - **Balanced draw**: question weights are calibrated by simulation so that every nature comes out about
   as often as the others (see [below](#a-balanced-draw)).
 - **Game-like presentation**: typewriter dialogue (skippable), cursor menus, pixel font, an animated
   procedural background, music and sound effects.
-- **Staged reveal**: flash, nature, a two-line portrait of the nature, then the Pokémon and its portrait.
-  A score chart shows the points per nature and explains ties.
-- **Sharing**: `?r=Hardy-male` links open straight on the result; Web Share API with a copy-link
-  fallback.
+- **Staged reveal**: flash, nature, a two-line portrait of the nature, then a result card with the
+  Pokémon's portrait. A score chart shows the points per nature and explains ties. In the Every Pokémon
+  mode the reveal grows with the Pokémon's rarity tier, from a plain card to a Mythical's suspense,
+  shock waves, rainbow and confetti.
+- **Sharing**: `?r=Hardy-male` (or `?r=Relaxed-female-slowpoke`) links open straight on the result; Web
+  Share API with a copy-link fallback.
 - **English and French**: the French questions use the games' own French wording where it is known.
-- **Keyboard, mouse and touch**: arrow keys, Enter/Space, click or tap everywhere. Screen readers get
-  each question and the full result at once instead of the typing effect.
+- **Keyboard, mouse and touch**: arrow keys, Enter/Space, click or tap everywhere, laid out for phones
+  down to 360×640. Screen readers get each question and the full result at once instead of the typing
+  effect.
 - **Preferences remembered**: language, sound, and whether to show which game a question comes from.
 
 ## Getting started
@@ -67,7 +72,8 @@ side by side.
 
 ```
 data/              Quiz data, reference engine and scraper (read-only, never edited)
-scripts/           Offline tools: parity fixtures, weight calibration, French text, web font
+docs/              Every Pokémon mode: method, calculations and the pool table
+scripts/           Offline tools: parity fixtures, weight calibration, French text, web font, pool
 src/domain/        Pure logic: parsing, RNG, draw, scoring, sharing. No React, no DOM.
 src/state/         Quiz state machine (a reducer): home → quiz → gender → reveal
 src/components/    Dialog box, cursor menu, typed text, toolbar, portrait, progress bar
@@ -101,6 +107,22 @@ games, the max/min ratio drops to about **1.2**, and every nature stays above 5.
 perfect).
 
 Everything random takes a seed, so any game can be replayed exactly in tests.
+
+### Every Pokémon mode
+
+The pool is the 335 base-stage Pokémon that evolve, legendary and mythical ones included. Each one gets
+a nature from its base stats: every nature raises one stat and lowers another in the main games (Bold:
++Defense, −Attack), so a Pokémon belongs to the nature that best matches its stat shape, or to a
+balanced group for flat stats. Species of a single gender only go to players of that gender.
+
+At the end of the quiz, the player gets one Pokémon drawn at random, with equal chances, among those of
+their nature's group that their gender allows. Rarity plays no part in the draw: it only sets the tier
+shown on the card (Common to Mythical, 25/25/20/15/10/5 % of the pool), from a score combining capture
+rate and egg cycles.
+
+[`docs/every-pokemon-mode.md`](docs/every-pokemon-mode.md) details every step and formula, and
+[`docs/every-pokemon/pool.csv`](docs/every-pokemon/pool.csv) lists the pool with its stats, groups and
+tiers. `scripts/build_every_pool.py` builds both, along with the app's data and the portraits.
 
 ### Translations
 
@@ -137,7 +159,9 @@ Pokémon and Pokémon Mystery Dungeon are trademarks of their respective owners.
 - **Questions**: from the Pokémon Mystery Dungeon games, via the Pokémon Wiki (English) and
   [Pokébip](https://www.pokebip.com/) (French).
 - **Portraits**: [PMD Sprite Repository](https://sprites.pmdcollab.org/), CC BY-NC 4.0. Details in
-  [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md).
+  [`public/portraits/CREDITS.md`](public/portraits/CREDITS.md), and per portrait for the Every Pokémon
+  mode in [`public/portraits/every/CREDITS.md`](public/portraits/every/CREDITS.md).
+- **Pokémon data** (Every Pokémon mode): [PokéAPI](https://pokeapi.co/).
 - **Font**: PKMN Mystery Dungeon (Extended) by N0tHumqn, SIL Open Font License.
 - **Icons**: [Font Awesome Free](https://fontawesome.com/), CC BY 4.0.
 
@@ -150,9 +174,12 @@ Claude Code wrote most of the code, step by step, with tests and a build at ever
 
 ## Roadmap
 
-**Version 1.0** (current): both quiz modes with a balanced draw, staged reveal and score chart, shareable
+**Version 1.0**: both quiz modes with a balanced draw, staged reveal and score chart, shareable
 links, English and French, keyboard/touch/screen-reader support, music and sound effects, automatic
 deployment.
+
+**Version 1.1** (current): the Every Pokémon mode (335 Pokémon, rarity tiers and tier reveals), a result
+card with an action bar and a score window, and a phone layout pass.
 
 Next:
 
@@ -160,7 +187,3 @@ Next:
 - [ ] Accessibility audit (axe) and Lighthouse score ≥ 90 in every category.
 - [ ] Favicon, social preview image, screenshots in this README.
 - [ ] Share the result as an image: the portrait and the final dialog box, as a PNG.
-- [ ] **Every Pokémon mode**: any of the 453 base-stage, non-legendary Pokémon as a result. Each nature
-      raises one stat and lowers another in the main games (Bold: +Defense, −Attack); the nature scores
-      would become a stat profile, matched against each Pokémon's base stats, with a few new questions on
-      type affinity and a random pick among the closest matches.

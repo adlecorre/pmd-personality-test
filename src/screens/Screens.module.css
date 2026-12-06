@@ -69,6 +69,9 @@
   border-radius: 10px;
   border: 2px solid var(--dialog-border-inner);
   background: rgb(14 26 61 / 96%);
+  /* Small phones: scroll inside the panel rather than past the top of the screen. */
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
 }
 
 .flash {
@@ -79,41 +82,110 @@
   pointer-events: none;
 }
 
+/* Result: the card in the middle, the actions right under it, the dialog box at the bottom. */
 .revealStage {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  padding: 8px 0 var(--gap);
+}
+
+.resultSlot {
   display: grid;
   place-items: center;
-  padding: 16px 0;
+}
+
+.revealActions {
+  position: relative;
+  width: min(100%, 640px);
 }
 
 .revealDialog {
   cursor: pointer;
 }
 
+/* Score details: a window over the result. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(6 12 30 / 60%);
+}
+
+.scoreWindow {
+  width: min(100%, 720px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
 .scores {
-  width: 100%;
   padding: 16px 18px;
 }
 
-.revealPanel {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: var(--gap);
+/* Room for the close button next to the title and the tie note. */
+.scores caption {
+  padding-right: 52px;
 }
 
-.revealMenu {
-  align-self: flex-end;
-  min-width: min(100%, 320px);
-  max-width: 100%;
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--dialog-border-inner);
+  border-radius: 8px;
+  background: transparent;
+  font-size: var(--text-md);
+  cursor: pointer;
 }
 
-.shareStatus {
-  margin-top: 4px;
-  padding-left: 28px;
-  font-size: var(--text-sm);
+.close:hover,
+.close:focus-visible {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
+/* Hidden until the reveal text is done, but keeping its place. */
+.waitingMenu {
+  visibility: hidden;
+}
+
+/* Under the actions, over the dialog box, so that showing it does not change the layout. */
+.shareStatus {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  z-index: 1;
+  translate: -50% 0;
+  padding: 2px 12px;
+  border-radius: 8px;
+  background: var(--dialog-bg);
+  font-size: var(--text-sm);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 .shareStatus:empty {
-  margin: 0;
+  display: none;
+}
+
+/* Short screens (small phones): tighter title and result, so everything fits without scrolling. */
+@media (max-height: 700px) {
+  .hero {
+    padding: 8px 0;
+  }
+
+  .revealStage {
+    gap: 8px;
+    padding: 0 0 8px;
+  }
 }

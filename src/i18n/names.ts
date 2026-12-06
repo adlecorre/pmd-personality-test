@@ -1,3 +1,4 @@
+import type { QuizResult } from '../domain/scoring.ts';
 import type { GameId, Nature } from '../domain/types.ts';
 import type { Locale } from './locale.ts';
 
@@ -66,6 +67,11 @@ const POKEMON_FR: Readonly<Record<string, string>> = {
 
 export function pokemonName(pokemon: string, locale: Locale): string {
   return locale === 'fr' ? (POKEMON_FR[pokemon] ?? pokemon) : pokemon;
+}
+
+/** Name of the result's Pokémon: from the pool in the Every Pokémon mode, else from the grid. */
+export function resultPokemonName(result: Pick<QuizResult, 'pokemon' | 'every'>, locale: Locale) {
+  return result.every ? result.every.name[locale] : pokemonName(result.pokemon, locale);
 }
 
 export const POKEMON_FR_NAMES = POKEMON_FR;
