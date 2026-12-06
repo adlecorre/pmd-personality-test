@@ -188,6 +188,21 @@ The reveal grows with the tier, on top of the current one (flash, nature, Pokém
 With reduced motion, every tier keeps only its coloured frame and its name; the tier is also part of
 the result announced to screen readers. Sounds play only when sound is on.
 
+The effects live in `src/components/TierReveal.tsx`. To see each tier, open a shared result (with
+`npm run dev`, or on the deployed site) and press Enter until the Pokémon shows:
+
+| Tier      | Link                        |
+| --------- | --------------------------- |
+| Common    | `/?r=Naive-male-caterpie`   |
+| Uncommon  | `/?r=Brave-female-paras`    |
+| Rare      | `/?r=Calm-male-vulpix`      |
+| Epic      | `/?r=Bold-female-exeggcute` |
+| Legendary | `/?r=Impish-male-onix`      |
+| Mythical  | `/?r=Brave-female-larvitar` |
+
+Reduced motion can be checked from the browser's developer tools (Chrome: Rendering, "Emulate CSS
+media feature prefers-reduced-motion").
+
 ## 5. Pick
 
 ### 5.1 Gender filter

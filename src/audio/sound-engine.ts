@@ -1,6 +1,38 @@
 import { MUSIC_SRC, MUSIC_VOLUME } from '../app-config.ts';
 
-export type Sfx = 'move' | 'confirm';
+export type Sfx = 'move' | 'confirm' | 'chime' | 'fanfare' | 'jingle';
+
+/** Square-wave notes per effect: [frequency in Hz, start in s, length in s]. */
+const SFX_NOTES: Readonly<Record<Sfx, readonly (readonly [number, number, number])[]>> = {
+  /** A soft tick. */
+  move: [[880, 0, 0.05]],
+  /** A rising chirp. */
+  confirm: [
+    [660, 0, 0.06],
+    [990, 0.06, 0.09],
+  ],
+  /** Rare and Epic reveal: two bright notes (E6, A6). */
+  chime: [
+    [1319, 0, 0.1],
+    [1760, 0.1, 0.3],
+  ],
+  /** Legendary reveal: a C major arpeggio held at the top. */
+  fanfare: [
+    [523, 0, 0.1],
+    [659, 0.1, 0.1],
+    [784, 0.2, 0.1],
+    [1047, 0.3, 0.5],
+  ],
+  /** Mythical reveal: a quick run up, a dip, and a long high note. */
+  jingle: [
+    [784, 0, 0.07],
+    [988, 0.07, 0.07],
+    [1175, 0.14, 0.07],
+    [1568, 0.21, 0.07],
+    [1319, 0.32, 0.1],
+    [1568, 0.44, 0.6],
+  ],
+};
 
 const FADE_IN = 1.2;
 const FADE_OUT = 0.6;
@@ -40,15 +72,7 @@ export class SoundEngine {
     if (!this.enabled || !this.unlocked) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
-    // Two short square-wave blips: a soft tick for moves, a rising chirp for confirms.
-    const notes =
-      kind === 'move'
-        ? [[880, 0, 0.05]]
-        : [
-            [660, 0, 0.06],
-            [990, 0.06, 0.09],
-          ];
-    for (const [freq = 0, start = 0, length = 0] of notes) {
+    for (const [freq, start, length] of SFX_NOTES[kind]) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       const t = ctx.currentTime + start;

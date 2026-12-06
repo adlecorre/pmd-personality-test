@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { DialogBox } from '../components/DialogBox.tsx';
 import { Portrait, portraitSrc } from '../components/Portrait.tsx';
 import { ChoiceList } from '../components/ChoiceList.tsx';
+import { TierReveal, hasSuspense, useSuspense } from '../components/TierReveal.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
 import type { QuizMode } from '../domain/config.ts';
@@ -58,10 +59,12 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   const [page, setPage] = useState(0);
   const [view, setView] = useState<'story' | 'scores'>('story');
   const [shareStatus, setShareStatus] = useState<Status>('idle');
-  const segments = pages[page] ?? [];
-  const { count, done, finish } = useTypewriter(plainText(segments), reduced);
   const lastPage = page === pages.length - 1;
-  const finished = lastPage && done;
+  // Legendary and Mythical: a pause before the last page, so the name is not typed early.
+  const waiting = useSuspense(lastPage && hasSuspense(tier?.id, reduced));
+  const segments = waiting ? [] : (pages[page] ?? []);
+  const { count, done, finish } = useTypewriter(plainText(segments), reduced);
+  const finished = lastPage && done && !waiting;
 
   const advance = () => {
     if (!done) finish();
@@ -153,9 +156,15 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
 
       <div className={styles.revealStage}>
         <AnimatePresence>
-          {lastPage && view === 'story' && (
-            <Portrait key="portrait" src={portraitSrc(result)} name={pokemon} tier={tier} />
-          )}
+          {lastPage &&
+            view === 'story' &&
+            (tier ? (
+              <TierReveal key="portrait" tier={tier.id} waiting={waiting}>
+                <Portrait src={portraitSrc(result)} name={pokemon} tier={tier} />
+              </TierReveal>
+            ) : (
+              <Portrait key="portrait" src={portraitSrc(result)} name={pokemon} />
+            ))}
         </AnimatePresence>
         {view === 'scores' && score && (
           <DialogBox className={styles.scores}>
