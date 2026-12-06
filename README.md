@@ -186,5 +186,7 @@ Next:
 
 - [ ] End-to-end tests with Playwright, run in CI.
 - [ ] Accessibility audit (axe) and Lighthouse score ≥ 90 in every category.
-- [ ] Favicon, social preview image, screenshots in this README.
+- [ ] Social preview image, screenshots in this README.
 - [ ] Share the result as an image: the portrait and the final dialog box, as a PNG.
+- [ ] Music picker: the title theme of each game generation (Rescue Team, Explorers, and later
+      ones), remembered between visits.
