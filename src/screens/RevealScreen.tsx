@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { DialogBox } from '../components/DialogBox.tsx';
-import { Portrait } from '../components/Portrait.tsx';
+import { Portrait, portraitSrc } from '../components/Portrait.tsx';
 import { ChoiceList } from '../components/ChoiceList.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { TypedText, plainText, type TextSegment } from '../components/TypedText.tsx';
@@ -14,7 +14,7 @@ import { natureName } from '../i18n/content.ts';
 import { useI18n } from '../i18n/I18nContext.tsx';
 import type { Locale } from '../i18n/locale.ts';
 import type { Messages } from '../i18n/messages.ts';
-import { pokemonName } from '../i18n/names.ts';
+import { resultPokemonName } from '../i18n/names.ts';
 import { NATURE_TEXT } from '../i18n/natures-text.ts';
 import { Credits } from './Credits.tsx';
 import { ScoreChart } from './ScoreChart.tsx';
@@ -30,11 +30,11 @@ interface RevealScreenProps {
 }
 
 /** The pages of the reveal, typed one after the other. */
-function pagesFor({ nature, pokemon }: QuizResult, locale: Locale, t: Messages): TextSegment[][] {
+function pagesFor(result: QuizResult, locale: Locale, t: Messages): TextSegment[][] {
   return [
-    t.revealNature(natureName(nature, locale)),
-    ...NATURE_TEXT[locale][nature].map((line) => [{ text: line }]),
-    t.revealPokemon(pokemonName(pokemon, locale)),
+    t.revealNature(natureName(result.nature, locale)),
+    ...NATURE_TEXT[locale][result.nature].map((line) => [{ text: line }]),
+    t.revealPokemon(resultPokemonName(result, locale)),
   ];
 }
 
@@ -50,7 +50,11 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
   const { locale, t } = useI18n();
   const pages = pagesFor(result, locale, t);
   const nature = natureName(result.nature, locale);
-  const pokemon = pokemonName(result.pokemon, locale);
+  const pokemon = resultPokemonName(result, locale);
+  const tier = result.every && {
+    id: result.every.tier,
+    label: t.tierLabel(t.tiers[result.every.tier]),
+  };
   const [page, setPage] = useState(0);
   const [view, setView] = useState<'story' | 'scores'>('story');
   const [shareStatus, setShareStatus] = useState<Status>('idle');
@@ -134,7 +138,7 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
       <TopBar />
       {/* Everything at once for screen readers; the typed dialog is decorative for them. */}
       <p role="status" className="sr-only">
-        {t.resultStatus(nature)} {fullText}
+        {t.resultStatus(nature)} {fullText} {tier?.label}
       </p>
 
       {!reduced && (
@@ -150,7 +154,7 @@ export function RevealScreen({ result, mode, score, onReplay, onHome }: RevealSc
       <div className={styles.revealStage}>
         <AnimatePresence>
           {lastPage && view === 'story' && (
-            <Portrait key="portrait" pokemon={result.pokemon} name={pokemon} />
+            <Portrait key="portrait" src={portraitSrc(result)} name={pokemon} tier={tier} />
           )}
         </AnimatePresence>
         {view === 'scores' && score && (

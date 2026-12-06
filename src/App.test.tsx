@@ -17,12 +17,13 @@ afterEach(() => {
 });
 
 describe('App', () => {
-  it('opens on the home screen with both modes', () => {
+  it('opens on the home screen with the three modes', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: /personality test/i })).toBeInTheDocument();
     const modes = within(screen.getByRole('radiogroup'));
     expect(modes.getByRole('radio', { name: 'Classic (8 questions)' })).toBeChecked();
     expect(modes.getByRole('radio', { name: 'Full (24 questions)' })).toBeInTheDocument();
+    expect(modes.getByRole('radio', { name: 'Every Pokémon (24 questions)' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -109,6 +110,21 @@ describe('App', () => {
     await user.keyboard('{ArrowDown}{Enter}');
     expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Résultat\s*: type \S+\./);
     expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Vous serez un \S+/);
+  });
+
+  it('opens a shared Every Pokémon result with its portrait and tier', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/?r=Relaxed-female-slowpoke');
+    render(<App />);
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('You will be a Slowpoke!');
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('Rarity: Uncommon');
+    await readReveal(user);
+    expect(screen.getByRole('figure')).toHaveTextContent('SlowpokeRarity: Uncommon');
+    expect(screen.getByRole('figure').querySelector('img')).toHaveAttribute(
+      'src',
+      '/portraits/every/slowpoke.png',
+    );
+    expect(window.location.search).toBe('?r=Relaxed-female-slowpoke');
   });
 
   it('ignores a malformed shared result', () => {

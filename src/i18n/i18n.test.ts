@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import { EVERY_POOL } from '../domain/every-pool.ts';
 import { QUIZ } from '../domain/quiz-data.ts';
 import { NATURES } from '../domain/types.ts';
 import { questionText } from './content.ts';
 import frQuestions from './questions.fr.json';
 import { detectLocale, LOCALES } from './locale.ts';
 import { MESSAGES } from './messages.ts';
-import { GAME_NAMES, NATURE_NAMES, POKEMON_FR_NAMES, pokemonName } from './names.ts';
+import {
+  GAME_NAMES,
+  NATURE_NAMES,
+  POKEMON_FR_NAMES,
+  pokemonName,
+  resultPokemonName,
+} from './names.ts';
 import { NATURE_TEXT } from './natures-text.ts';
 
 /** Characters the web font draws (checked against its cmap; scripts/build_font.py adds U+00A0). */
@@ -81,6 +88,15 @@ describe('UI texts', () => {
     expect(Object.keys(POKEMON_FR_NAMES).sort()).toEqual([...pokemon].sort());
     expect(pokemonName('Charmander', 'fr')).toBe('Salamèche');
     expect(pokemonName('Charmander', 'en')).toBe('Charmander');
+  });
+
+  it('name the Every Pokémon pool within the font, apart from ♀ and ♂ (fallback font)', () => {
+    for (const { name } of EVERY_POOL) {
+      for (const s of [name.en, name.fr]) expect(s.replace(/[♀♂]/g, '')).toMatch(FONT_CHARS);
+    }
+    const zorua = EVERY_POOL.find((p) => p.slug === 'zorua');
+    expect(zorua && resultPokemonName({ pokemon: 'Zorua', every: zorua }, 'fr')).toBe('Zorua');
+    expect(resultPokemonName({ pokemon: 'Charmander' }, 'fr')).toBe('Salamèche');
   });
 });
 
