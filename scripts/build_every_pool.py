@@ -11,8 +11,14 @@ For each species, the table gives what the mode will use:
 - capture rate and egg cycles, and the share of players it would get from rarity alone;
 - whether a PMD Sprite Repository portrait exists.
 
-Sources: PokéAPI (GraphQL), PMDCollab/SpriteCollab tracker.json.
-Usage: python scripts/build_every_pool.py  ->  docs/every-pokemon/pool.csv
+It also writes what the app needs: the pool data, the portraits and their credits.
+
+Sources: PokéAPI (GraphQL), PMDCollab/SpriteCollab (tracker, portraits, credits).
+Usage: python scripts/build_every_pool.py
+  -> docs/every-pokemon/pool.csv          review table
+  -> src/domain/every-pool.json           data read by the app
+  -> public/portraits/every/<slug>.png    "Normal" portraits (downloaded once)
+  -> public/portraits/every/CREDITS.md    portrait credits
 """
 import csv
 import json
@@ -22,9 +28,14 @@ import statistics
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "every-pokemon", "pool.csv")
+OUT_JSON = os.path.join(ROOT, "src", "domain", "every-pool.json")
+PORTRAITS = os.path.join(ROOT, "public", "portraits", "every")
+SPRITECOLLAB = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master"
+PNG_SIGNATURE = bytes([0x89]) + b"PNG"
 POKEAPI = "https://graphql.pokeapi.co/v1beta2"
 TRACKER = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/tracker.json"
 USER_AGENT = "pmd-personality-test-data-script"
@@ -93,26 +104,27 @@ TYPE_FR = {"normal": "Normal", "fire": "Feu", "water": "Eau", "grass": "Plante",
 QUERY = """{ species: pokemonspecies(limit: 2000) {
   id name evolution_chain_id capture_rate hatch_counter gender_rate is_baby is_legendary is_mythical generation_id evolves_from_species_id
   names: pokemonspeciesnames(where: {language_id: {_eq: 5}}) { name }
+  names_en: pokemonspeciesnames(where: {language_id: {_eq: 9}}) { name }
   pokemons(where: {is_default: {_eq: true}}) {
     pokemonstats { base_stat stat { name } }
     pokemontypes(order_by: {slot: asc}) { type { name } }
   } } }"""
 
 
-def fetch(url, data=None):
+def fetch(url, data=None, raw=False, timeout=120):
     headers = {"User-Agent": USER_AGENT}
     if data is not None:
         headers["Content-Type"] = "application/json"
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=120) as r:
-                return json.load(r)
+            with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=timeout) as r:
+                return r.read() if raw else json.load(r)
         except urllib.error.HTTPError as error:
             if error.code != 429:
                 raise
         except (TimeoutError, urllib.error.URLError):
             pass
-        time.sleep(20 * (attempt + 1))  # rate limited or timed out: back off and retry
+        time.sleep(min(20, timeout) * (attempt + 1))  # rate limited or timed out: back off and retry
     raise RuntimeError(f"{url}: no answer after 6 attempts")
 
 
@@ -214,6 +226,103 @@ def main():
     tiers = [name for name, _ in TIER_SHARES]
     print("tier sizes:", {t: sum(1 for s in pool if s["tier"] == t) for t in tiers})
     print("players per tier:", {t: f"{100 * sum(s['share'] for s in pool if s['tier'] == t):.1f}%" for t in tiers})
+
+    write_app_data(pool)
+    write_portraits(pool)
+
+
+# Keys used by the app: English nature names, "balanced" for the neutral group, tier ids.
+NATURE_KEY = {fr: en for en, fr in NATURE_FR.items()}
+TIER_KEY = {"Commun": "common", "Peu commun": "uncommon", "Rare": "rare", "Épique": "epic",
+            "Légendaire": "legendary", "Mythique": "mythical"}
+
+
+def write_app_data(pool):
+    entries = [{
+        "dex": s["id"],
+        "slug": s["name"],
+        "name": {"en": s["names_en"][0]["name"], "fr": s["names"][0]["name"]},
+        "group": NATURE_KEY.get(s["group"], "balanced"),
+        "boy": s["gender"][1],
+        "girl": s["gender"][2],
+        "tier": TIER_KEY[s["tier"]],
+    } for s in pool]
+    NL = "\n"
+    with open(OUT_JSON, "w", encoding="utf-8", newline=NL) as f:
+        f.write('{"generatedBy": "scripts/build_every_pool.py", "source": "PokéAPI", "pokemon": [' + NL)
+        f.write(("," + NL).join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entries))
+        f.write(NL + "]}" + NL)
+    print(f"{len(entries)} entries written to {os.path.relpath(OUT_JSON, ROOT)}")
+
+
+def credit_names():
+    """Discord id -> display name, from SpriteCollab's credit_names.txt."""
+    lines = fetch(f"{SPRITECOLLAB}/credit_names.txt", raw=True).decode("utf-8").splitlines()[1:]
+    names = {}
+    for line in lines:
+        cells = line.split("\t")
+        if len(cells) >= 2:
+            names[cells[1]] = cells[0]
+    return names
+
+
+def portrait_authors(dex, names):
+    """Current and earlier authors of the "Normal" portrait, from the species' credits.txt."""
+    text = fetch(f"{SPRITECOLLAB}/portrait/{dex:04d}/credits.txt", raw=True, timeout=15).decode("utf-8")
+    current, earlier = [], []
+    for line in text.splitlines():
+        cells = line.split("\t")
+        if len(cells) < 5 or "Normal" not in cells[4].split(","):
+            continue
+        who = names.get(cells[1]) or "unnamed contributor (Discord " + cells[1].strip("<@!>") + ")"
+        who = "Spike Chunsoft" if who == "CHUNSOFT" else who
+        target = current if cells[2] == "CUR" else earlier
+        if who not in target:
+            target.append(who)
+    earlier = [w for w in earlier if w not in current]
+    return current, earlier
+
+
+def write_portraits(pool):
+    os.makedirs(PORTRAITS, exist_ok=True)
+    names = credit_names()
+
+    def one(s):
+        path = os.path.join(PORTRAITS, f"{s['name']}.png")
+        if not os.path.exists(path):  # downloaded once; delete a file to fetch it again
+            data = fetch(f"{SPRITECOLLAB}/portrait/{s['id']:04d}/Normal.png", raw=True, timeout=15)
+            if not data.startswith(PNG_SIGNATURE):
+                raise RuntimeError(f"{s['name']}: not a PNG")
+            with open(path + ".part", "wb") as f:
+                f.write(data)
+            os.replace(path + ".part", path)
+        current, earlier = portrait_authors(s["id"], names)
+        credit = ", ".join(current) + (f"; earlier: {', '.join(earlier)}" if earlier else "")
+        return f"{s['name']}.png", f"{s['id']:04d}", credit
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        rows = list(executor.map(one, pool))
+    width = [max(len(r[i]) for r in rows) for i in range(3)]
+    header = ("File", "Dex", "Authors of the Normal portrait")
+    width = [max(w, len(h)) for w, h in zip(width, header)]
+    lines = [
+        "# Portrait credits: Every Pokémon mode",
+        "",
+        "Source: [PMD Sprite Repository](https://sprites.pmdcollab.org/) "
+        "([PMDCollab/SpriteCollab](https://github.com/PMDCollab/SpriteCollab)),",
+        "licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Files are the unmodified",
+        "`portrait/<dex>/Normal.png` (40×40), renamed after the Pokémon. Authors come from each species'",
+        "`credits.txt`; Spike Chunsoft portraits are original artwork from the Pokémon Mystery Dungeon",
+        "games (© Nintendo, Creatures, GAME FREAK, Spike Chunsoft). Generated by",
+        "`scripts/build_every_pool.py`.",
+        "",
+        "| " + " | ".join(h.ljust(w) for h, w in zip(header, width)) + " |",
+        "| " + " | ".join("-" * w for w in width) + " |",
+        *("| " + " | ".join(c.ljust(w) for c, w in zip(r, width)) + " |" for r in rows),
+    ]
+    with open(os.path.join(PORTRAITS, "CREDITS.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"{len(rows)} portraits and credits in {os.path.relpath(PORTRAITS, ROOT)}")
 
 
 if __name__ == "__main__":
