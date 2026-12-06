@@ -10,13 +10,14 @@ that reproduces the reference Python engine game for game.
 **Play it:** https://adlecorre.github.io/pmd-personality-test/
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Home page: the title, a strip of Pokémon portraits and the three modes" width="49%" />
-  <img src="docs/screenshots/result-epic.png" alt="An Epic result in the All-Stars mode: Lickitung's portrait card above the action bar" width="49%" />
+  <img src="docs/screenshots/home.gif" alt="Home page: the title, a strip of Pokémon portraits scrolling by, the three modes and the shifting background" width="49%" />
+  <img src="docs/screenshots/mythical-reveal.gif" alt="A Mythical reveal in the All-Stars mode: light gathers, a flash, then Dratini's card under a rainbow and confetti" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/home-phone.png" alt="Home page on a phone" width="30%" />
+  <img src="docs/screenshots/result-epic.png" alt="An Epic result in the All-Stars mode: Lickitung's portrait card above the action bar" width="49%" />
+  <img src="docs/screenshots/home-phone.png" alt="Home page on a phone" width="23%" />
 </p>
-<p align="center"><sub>Home page and an Epic All-Stars result on a desktop, home page on a phone (French interface).</sub></p>
+<p align="center"><sub>Home page, a Mythical reveal and an Epic result on a desktop; home page on a phone (French interface).</sub></p>
 
 ## Tech stack
 
